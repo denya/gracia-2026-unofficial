@@ -24,4 +24,6 @@ Fable inspected the current source, the booted iPhone 17 Pro Max simulator, and 
 - Legend colors matched map markers and state survived cold relaunch.
 - Primary controls met 44-point targets after increasing legend chip padding from 7 to 8 points.
 
-Automated suite at judgment time: 2 passed, 0 failed.
+The final release review also inspected the four 1320 x 2868 App Store screenshots and a fresh live-simulator capture. It confirmed that the Progrés cluster is understandable through both nearby labels and grouped search results, the custom arrows use audited GPS bearings, the photo detail exposes its author, license, source, and resize disclosure, and the legal sheet clearly states privacy, non-affiliation, MIT, and OSM/ODbL terms.
+
+Automated suite at final judgment: 2 passed, 0 failed. App Store screenshot validation: 4 ready, 0 errors, 0 warnings.
