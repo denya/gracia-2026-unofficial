@@ -1,0 +1,12 @@
+.DS_Store
+.asc/
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+release/signing/
+release/ExportOptions.plist
+release/screenshots/
+docs/screenshots/
+docs/verification.md
+research/

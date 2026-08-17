@@ -1,0 +1,7 @@
+{
+  "description": "An independent, unofficial map for Festa Major de Gràcia 2026.\n\n• 23 decorated streets and squares on real GPS coordinates\n• Entrance arrows and decorated sections derived from the linked 2026 map\n• Optional numbered labels and a live name/theme legend\n• Search by street, theme, group, or independent summary\n• Favorites, visited streets, and complete map-state restoration\n• Location access only when requested\n\nNo accounts, advertising, analytics, tracking, developer server, or background location. The code is public under the MIT license. Third-party names, marks, maps, and linked pages remain their owners' property.\n\nNot affiliated with the Fundació Festa Major de Gràcia, betevé, Barcelona City Council, or Apple.",
+  "keywords": "Barcelona,Gràcia,festival,map,streets,festes,travel,GPS,Festa Major,decorations",
+  "promotionalText": "An open-source, independent map of the 23 decorated streets of Gràcia 2026.",
+  "supportUrl": "https://github.com/denya/gracia-2026-unofficial/issues",
+  "marketingUrl": "https://github.com/denya/gracia-2026-unofficial"
+}

@@ -1,0 +1,1277 @@
+{
+  "edition": "Festa Major de Gràcia 2026",
+  "sourceURL": "https://beteve.cat/cultura/carrers-guarnits-festa-major-gracia-decoracions/",
+  "places": [
+    {
+      "id": "berga",
+      "number": 1,
+      "name": "Carrer de Berga",
+      "shortName": "Berga",
+      "theme": "Anem a ca la iaia",
+      "group": null,
+      "description": "A trip back to childhood through a visit to grandma's house.",
+      "officialURL": "https://festamajordegracia.cat/comission/berga/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4008332,
+          "longitude": 2.1527983
+        },
+        {
+          "latitude": 41.4008281,
+          "longitude": 2.1528041
+        },
+        {
+          "latitude": 41.4002478,
+          "longitude": 2.1534626
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4005405,
+        "longitude": 2.1531305
+      },
+      "entrance": {
+        "latitude": 41.4002478,
+        "longitude": 2.1534626
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "Recommended entrance at Cigne (south end); follow the official arrow north.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "ciudad-real",
+      "number": 2,
+      "name": "Carrer de Ciudad Real",
+      "shortName": "Ciudad Real",
+      "theme": "Ens queda la paraula",
+      "group": null,
+      "description": "A tribute to poets persecuted during the Spanish Civil War and Francoism, on the 90th anniversary of the military uprising.",
+      "officialURL": "https://festamajordegracia.cat/comission/ciudad-real/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4036849,
+          "longitude": 2.1591721
+        },
+        {
+          "latitude": 41.403656,
+          "longitude": 2.1592035
+        },
+        {
+          "latitude": 41.4032355,
+          "longitude": 2.1596603
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4034602,
+        "longitude": 2.1594162
+      },
+      "entrance": {
+        "latitude": 41.4032355,
+        "longitude": 2.1596603
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "Recommended entrance at Ramón y Cajal (south end); follow the official arrow north.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "fraternitat-baix",
+      "number": 3,
+      "name": "Carrer de Fraternitat de Baix",
+      "shortName": "Fraternitat de Baix",
+      "theme": "El bosc de Fratergon",
+      "group": "El Senyor dels Anells",
+      "description": "The Fratergon forest, one chapter of the five-street Middle-earth route.",
+      "officialURL": "https://festamajordegracia.cat/comission/fraternitat-de-baix/",
+      "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
+      "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
+      "path": [
+        {
+          "latitude": 41.4007186,
+          "longitude": 2.1603108
+        },
+        {
+          "latitude": 41.400704,
+          "longitude": 2.1603298
+        },
+        {
+          "latitude": 41.4006801,
+          "longitude": 2.1603667
+        },
+        {
+          "latitude": 41.4003384,
+          "longitude": 2.1607994
+        },
+        {
+          "latitude": 41.4003159,
+          "longitude": 2.1608279
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4005187,
+        "longitude": 2.1605711
+      },
+      "entrance": {
+        "latitude": 41.4003159,
+        "longitude": 2.1608279
+      },
+      "entranceBearing": 315.0,
+      "entranceNote": "Recommended entrance at Josep Torres (south end); follow the official arrow northwest.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "fraternitat-dalt",
+      "number": 4,
+      "name": "Carrer de Fraternitat de Dalt",
+      "shortName": "Fraternitat de Dalt",
+      "theme": "La comarca de Dalt – La fraternitat dels anells",
+      "group": "El Senyor dels Anells",
+      "description": "The Shire and Fellowship, one chapter of the five-street Middle-earth route.",
+      "officialURL": "https://festamajordegracia.cat/comission/fraternitat-de-dalt/",
+      "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
+      "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
+      "path": [
+        {
+          "latitude": 41.4007186,
+          "longitude": 2.1603108
+        },
+        {
+          "latitude": 41.4010926,
+          "longitude": 2.1598482
+        },
+        {
+          "latitude": 41.4011052,
+          "longitude": 2.1598326
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4009119,
+        "longitude": 2.1600717
+      },
+      "entrance": {
+        "latitude": 41.4011052,
+        "longitude": 2.1598326
+      },
+      "entranceBearing": 180.0,
+      "entranceNote": "Recommended entrance at Siracusa (north end); follow the official arrow south.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "joan-blanques-baix",
+      "number": 5,
+      "name": "Carrer de Joan Blanques de Baix",
+      "shortName": "Joan Blanques de Baix",
+      "theme": "Brigada Joan Blanques",
+      "group": null,
+      "description": "A tribute to firefighters.",
+      "officialURL": "https://festamajordegracia.cat/comission/joan-blanques-de-baix/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4053972,
+          "longitude": 2.1602668
+        },
+        {
+          "latitude": 41.4054107,
+          "longitude": 2.1602537
+        },
+        {
+          "latitude": 41.4054551,
+          "longitude": 2.1602079
+        },
+        {
+          "latitude": 41.4060296,
+          "longitude": 2.1596147
+        },
+        {
+          "latitude": 41.4060559,
+          "longitude": 2.1595876
+        },
+        {
+          "latitude": 41.4060858,
+          "longitude": 2.1595644
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4057404,
+        "longitude": 2.1599134
+      },
+      "entrance": {
+        "latitude": 41.4060858,
+        "longitude": 2.1595644
+      },
+      "entranceBearing": 180.0,
+      "entranceNote": "Recommended entrance at Encarnació (north end); follow the official arrow south.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "joan-blanques-baix-tot",
+      "number": 6,
+      "name": "Carrer de Joan Blanques de Baix de tot",
+      "shortName": "Joan Blanques de Baix de tot",
+      "theme": "Un mar de meduses",
+      "group": null,
+      "description": "A sea of jellyfish reflecting on the fragility of marine ecosystems.",
+      "officialURL": "https://festamajordegracia.cat/comission/joan-blanques-de-baix-de-tot/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4038743,
+          "longitude": 2.161754
+        },
+        {
+          "latitude": 41.4038888,
+          "longitude": 2.1617407
+        },
+        {
+          "latitude": 41.4039095,
+          "longitude": 2.1617202
+        },
+        {
+          "latitude": 41.4042375,
+          "longitude": 2.1613958
+        },
+        {
+          "latitude": 41.4042518,
+          "longitude": 2.1613816
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4040632,
+        "longitude": 2.1615681
+      },
+      "entrance": {
+        "latitude": 41.4042518,
+        "longitude": 2.1613816
+      },
+      "entranceBearing": 180.0,
+      "entranceNote": "Recommended entrance at Ramón y Cajal (north end); follow the official arrow south.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "perla",
+      "number": 7,
+      "name": "Carrer de la Perla",
+      "shortName": "Perla",
+      "theme": "La Perla Negra",
+      "group": null,
+      "description": "A journey into the world of Pirates of the Caribbean.",
+      "officialURL": "https://festamajordegracia.cat/comission/perla/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4028948,
+          "longitude": 2.1563422
+        },
+        {
+          "latitude": 41.4029191,
+          "longitude": 2.1563754
+        },
+        {
+          "latitude": 41.4031899,
+          "longitude": 2.1567985
+        },
+        {
+          "latitude": 41.4034874,
+          "longitude": 2.1572597
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4031913,
+        "longitude": 2.1568007
+      },
+      "entrance": {
+        "latitude": 41.4034874,
+        "longitude": 2.1572597
+      },
+      "entranceBearing": 270.0,
+      "entranceNote": "Recommended entrance at Verdi (east end); follow the official arrow west.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "llibertat",
+      "number": 8,
+      "name": "Carrer de la Llibertat",
+      "shortName": "Llibertat",
+      "theme": "Argonath, Aranyerra i Mòrdor",
+      "group": "El Senyor dels Anells",
+      "description": "Argonath, Shelob and Mordor, one chapter of the five-street Middle-earth route.",
+      "officialURL": "https://festamajordegracia.cat/comission/llibertat/",
+      "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
+      "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
+      "path": [
+        {
+          "latitude": 41.3998531,
+          "longitude": 2.1614256
+        },
+        {
+          "latitude": 41.3995093,
+          "longitude": 2.1609707
+        },
+        {
+          "latitude": 41.3992415,
+          "longitude": 2.1605958
+        },
+        {
+          "latitude": 41.3992332,
+          "longitude": 2.1605842
+        },
+        {
+          "latitude": 41.3991988,
+          "longitude": 2.1605366
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.3995215,
+        "longitude": 2.1609868
+      },
+      "entrance": {
+        "latitude": 41.3991988,
+        "longitude": 2.1605366
+      },
+      "entranceBearing": 90.0,
+      "entranceNote": "Recommended entrance at Torrent de l'Olla (west end); follow the official arrow east.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "lluis-vives",
+      "number": 9,
+      "name": "Carrer de Lluís Vives",
+      "shortName": "Lluís Vives",
+      "theme": "La calçotada",
+      "group": null,
+      "description": "A communal calçot feast that invites visitors to find a place at the table.",
+      "officialURL": "https://festamajordegracia.cat/comission/lluis-vives/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4002416,
+          "longitude": 2.1626206
+        },
+        {
+          "latitude": 41.3999336,
+          "longitude": 2.1630091
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4000876,
+        "longitude": 2.1628149
+      },
+      "entrance": {
+        "latitude": 41.4002416,
+        "longitude": 2.1626206
+      },
+      "entranceBearing": 180.0,
+      "entranceNote": "Recommended entrance at Perill (north end); follow the official arrow south.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "mozart",
+      "number": 10,
+      "name": "Carrer de Mozart",
+      "shortName": "Mozart",
+      "theme": "L'hivernacle encantat",
+      "group": null,
+      "description": "An enchanted greenhouse recalling when Ciutadella's shade house became a ballroom.",
+      "officialURL": "https://festamajordegracia.cat/comission/mozart/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.3998831,
+          "longitude": 2.1576543
+        },
+        {
+          "latitude": 41.3994054,
+          "longitude": 2.1581929
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.3996442,
+        "longitude": 2.1579236
+      },
+      "entrance": {
+        "latitude": 41.3994054,
+        "longitude": 2.1581929
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "Recommended entrance at Jesús (south end); follow the official arrow north.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "perill",
+      "number": 11,
+      "name": "Carrer del Perill",
+      "shortName": "Perill",
+      "theme": "Perill en flor",
+      "group": null,
+      "description": "A floral tribute to La Rambla's flower sellers and the boulevard's Modernisme.",
+      "officialURL": "https://festamajordegracia.cat/comission/perill/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.3998038,
+          "longitude": 2.1620293
+        },
+        {
+          "latitude": 41.3998269,
+          "longitude": 2.1620629
+        },
+        {
+          "latitude": 41.4002416,
+          "longitude": 2.1626206
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4000222,
+        "longitude": 2.1623256
+      },
+      "entrance": {
+        "latitude": 41.3998038,
+        "longitude": 2.1620293
+      },
+      "entranceBearing": 90.0,
+      "entranceNote": "Recommended entrance at Venus (west end); follow the official arrow east.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "poble-gitano",
+      "number": 12,
+      "name": "Plaça del Poble Gitano",
+      "shortName": "Poble Gitano",
+      "theme": "Aniversari",
+      "group": null,
+      "description": "Celebrating ten years of the Romanipe's Roma association and its decorated square.",
+      "officialURL": "https://festamajordegracia.cat/comission/placa-del-poble-gitano/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4018925,
+          "longitude": 2.1610659
+        },
+        {
+          "latitude": 41.4019575,
+          "longitude": 2.1609892
+        },
+        {
+          "latitude": 41.4019405,
+          "longitude": 2.1609599
+        },
+        {
+          "latitude": 41.401943,
+          "longitude": 2.1609576
+        },
+        {
+          "latitude": 41.4019205,
+          "longitude": 2.1609195
+        },
+        {
+          "latitude": 41.4019161,
+          "longitude": 2.1609232
+        },
+        {
+          "latitude": 41.4019051,
+          "longitude": 2.1609045
+        },
+        {
+          "latitude": 41.401957,
+          "longitude": 2.1608423
+        },
+        {
+          "latitude": 41.4020192,
+          "longitude": 2.1607676
+        },
+        {
+          "latitude": 41.4020364,
+          "longitude": 2.1607471
+        },
+        {
+          "latitude": 41.4020345,
+          "longitude": 2.1607434
+        },
+        {
+          "latitude": 41.4021186,
+          "longitude": 2.1606407
+        },
+        {
+          "latitude": 41.4020415,
+          "longitude": 2.1605118
+        },
+        {
+          "latitude": 41.4019731,
+          "longitude": 2.1603976
+        },
+        {
+          "latitude": 41.4019033,
+          "longitude": 2.1602809
+        },
+        {
+          "latitude": 41.4018726,
+          "longitude": 2.1603136
+        },
+        {
+          "latitude": 41.4018624,
+          "longitude": 2.1603244
+        },
+        {
+          "latitude": 41.401761,
+          "longitude": 2.1601503
+        },
+        {
+          "latitude": 41.401624,
+          "longitude": 2.1602937
+        },
+        {
+          "latitude": 41.4014396,
+          "longitude": 2.1599806
+        },
+        {
+          "latitude": 41.4013236,
+          "longitude": 2.1601001
+        },
+        {
+          "latitude": 41.4014114,
+          "longitude": 2.1602458
+        },
+        {
+          "latitude": 41.401533,
+          "longitude": 2.1604539
+        },
+        {
+          "latitude": 41.4016686,
+          "longitude": 2.1606855
+        },
+        {
+          "latitude": 41.4017934,
+          "longitude": 2.1608965
+        },
+        {
+          "latitude": 41.4018143,
+          "longitude": 2.1609321
+        },
+        {
+          "latitude": 41.4018925,
+          "longitude": 2.1610659
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4018332,
+        "longitude": 2.1606165
+      },
+      "entrance": {
+        "latitude": 41.4018332,
+        "longitude": 2.1606165
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "The official 2026 map shows no recommended entrance arrow for this space.",
+      "hasOfficialEntrance": false
+    },
+    {
+      "id": "placa-vila",
+      "number": 13,
+      "name": "Plaça de la Vila de Gràcia",
+      "shortName": "Vila de Gràcia",
+      "theme": "Un guarnit de merda",
+      "group": null,
+      "description": "A playful tribute to scatological humour in Catalan culture.",
+      "officialURL": "https://festamajordegracia.cat/comission/placa-de-la-vila/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4005257,
+          "longitude": 2.157518
+        },
+        {
+          "latitude": 41.4004845,
+          "longitude": 2.1574541
+        },
+        {
+          "latitude": 41.4004495,
+          "longitude": 2.1574002
+        },
+        {
+          "latitude": 41.4004152,
+          "longitude": 2.1573455
+        },
+        {
+          "latitude": 41.4003808,
+          "longitude": 2.1572908
+        },
+        {
+          "latitude": 41.4003167,
+          "longitude": 2.1571953
+        },
+        {
+          "latitude": 41.4003103,
+          "longitude": 2.1572027
+        },
+        {
+          "latitude": 41.3999212,
+          "longitude": 2.1576501
+        },
+        {
+          "latitude": 41.3999096,
+          "longitude": 2.1576312
+        },
+        {
+          "latitude": 41.3998855,
+          "longitude": 2.1576598
+        },
+        {
+          "latitude": 41.3998729,
+          "longitude": 2.1576748
+        },
+        {
+          "latitude": 41.39988,
+          "longitude": 2.1576851
+        },
+        {
+          "latitude": 41.3999117,
+          "longitude": 2.1577336
+        },
+        {
+          "latitude": 41.3999495,
+          "longitude": 2.1577914
+        },
+        {
+          "latitude": 41.4000193,
+          "longitude": 2.157896
+        },
+        {
+          "latitude": 41.4000535,
+          "longitude": 2.1579497
+        },
+        {
+          "latitude": 41.4000955,
+          "longitude": 2.1580135
+        },
+        {
+          "latitude": 41.4001029,
+          "longitude": 2.1580243
+        },
+        {
+          "latitude": 41.4001199,
+          "longitude": 2.1580048
+        },
+        {
+          "latitude": 41.4001382,
+          "longitude": 2.1579833
+        },
+        {
+          "latitude": 41.4001263,
+          "longitude": 2.1579632
+        },
+        {
+          "latitude": 41.4005046,
+          "longitude": 2.1575281
+        },
+        {
+          "latitude": 41.4005084,
+          "longitude": 2.1575237
+        },
+        {
+          "latitude": 41.4005138,
+          "longitude": 2.1575319
+        },
+        {
+          "latitude": 41.4005257,
+          "longitude": 2.157518
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4001831,
+        "longitude": 2.1576521
+      },
+      "entrance": {
+        "latitude": 41.4001831,
+        "longitude": 2.1576521
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "The official 2026 map shows no recommended entrance arrow for this space.",
+      "hasOfficialEntrance": false
+    },
+    {
+      "id": "placa-nord",
+      "number": 14,
+      "name": "Plaça del Nord",
+      "shortName": "Nord",
+      "theme": "El jardí improbable",
+      "group": null,
+      "description": "A garden of imaginary flowers and plants with a maze for children.",
+      "officialURL": "https://festamajordegracia.cat/comission/placa-del-nord/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4070124,
+          "longitude": 2.1551078
+        },
+        {
+          "latitude": 41.4071167,
+          "longitude": 2.1553098
+        },
+        {
+          "latitude": 41.4072664,
+          "longitude": 2.155596
+        },
+        {
+          "latitude": 41.4069549,
+          "longitude": 2.1558845
+        },
+        {
+          "latitude": 41.4067002,
+          "longitude": 2.1553987
+        },
+        {
+          "latitude": 41.4070124,
+          "longitude": 2.1551078
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4070101,
+        "longitude": 2.1554594
+      },
+      "entrance": {
+        "latitude": 41.4070101,
+        "longitude": 2.1554594
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "The official 2026 map shows no recommended entrance arrow for this space.",
+      "hasOfficialEntrance": false
+    },
+    {
+      "id": "rovira-trias",
+      "number": 15,
+      "name": "Plaça de Rovira i Trias",
+      "shortName": "Rovira i Trias",
+      "theme": "Batiscaforoviruskas",
+      "group": null,
+      "description": "Celebrating 20 years of decorating the square and 20 years since Antònia Font's album 'Batiscafo Katiuscas'.",
+      "officialURL": "https://festamajordegracia.cat/comission/placa-rovira-i-tries/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4078641,
+          "longitude": 2.1584998
+        },
+        {
+          "latitude": 41.4076271,
+          "longitude": 2.1580845
+        },
+        {
+          "latitude": 41.4073301,
+          "longitude": 2.1583819
+        },
+        {
+          "latitude": 41.4075651,
+          "longitude": 2.1587956
+        },
+        {
+          "latitude": 41.4076965,
+          "longitude": 2.1586656
+        },
+        {
+          "latitude": 41.4077335,
+          "longitude": 2.158629
+        },
+        {
+          "latitude": 41.4078641,
+          "longitude": 2.1584998
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4076361,
+        "longitude": 2.1585094
+      },
+      "entrance": {
+        "latitude": 41.4076361,
+        "longitude": 2.1585094
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "The official 2026 map shows no recommended entrance arrow for this space.",
+      "hasOfficialEntrance": false
+    },
+    {
+      "id": "sant-miquel",
+      "number": 16,
+      "name": "Placeta de Sant Miquel i Rodalies",
+      "shortName": "Sant Miquel i Rodalies",
+      "theme": "L'abecedari de la Festa",
+      "group": null,
+      "description": "A tribute to letters, words and the literary universe.",
+      "officialURL": "https://festamajordegracia.cat/comission/placeta-de-sant-miquel/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.3990697,
+          "longitude": 2.1564002
+        },
+        {
+          "latitude": 41.3990287,
+          "longitude": 2.1563427
+        },
+        {
+          "latitude": 41.398996,
+          "longitude": 2.156292
+        },
+        {
+          "latitude": 41.3985655,
+          "longitude": 2.1555972
+        },
+        {
+          "latitude": 41.3985537,
+          "longitude": 2.1555786
+        },
+        {
+          "latitude": 41.3985349,
+          "longitude": 2.1555505
+        },
+        {
+          "latitude": 41.3984639,
+          "longitude": 2.1554383
+        },
+        {
+          "latitude": 41.3984398,
+          "longitude": 2.1554008
+        }
+      ],
+      "area": [
+        {
+          "latitude": 41.3985377,
+          "longitude": 2.1556373
+        },
+        {
+          "latitude": 41.3985655,
+          "longitude": 2.1555972
+        },
+        {
+          "latitude": 41.3986089,
+          "longitude": 2.1555347
+        },
+        {
+          "latitude": 41.3985991,
+          "longitude": 2.1555196
+        },
+        {
+          "latitude": 41.3984836,
+          "longitude": 2.1553411
+        },
+        {
+          "latitude": 41.3984398,
+          "longitude": 2.1554008
+        },
+        {
+          "latitude": 41.3984283,
+          "longitude": 2.1554128
+        },
+        {
+          "latitude": 41.3984288,
+          "longitude": 2.1554396
+        },
+        {
+          "latitude": 41.3984233,
+          "longitude": 2.1554672
+        },
+        {
+          "latitude": 41.3983706,
+          "longitude": 2.1556025
+        },
+        {
+          "latitude": 41.3983267,
+          "longitude": 2.1557112
+        },
+        {
+          "latitude": 41.3982883,
+          "longitude": 2.1557906
+        },
+        {
+          "latitude": 41.3981877,
+          "longitude": 2.1559868
+        },
+        {
+          "latitude": 41.3981967,
+          "longitude": 2.1559993
+        },
+        {
+          "latitude": 41.3982251,
+          "longitude": 2.1560423
+        },
+        {
+          "latitude": 41.3982803,
+          "longitude": 2.1561258
+        },
+        {
+          "latitude": 41.3983692,
+          "longitude": 2.1560234
+        },
+        {
+          "latitude": 41.3983153,
+          "longitude": 2.1559414
+        },
+        {
+          "latitude": 41.3985377,
+          "longitude": 2.1556373
+        }
+      ],
+      "labelCoordinate": {
+        "latitude": 41.398754,
+        "longitude": 2.1559014
+      },
+      "entrance": {
+        "latitude": 41.3990697,
+        "longitude": 2.1564002
+      },
+      "entranceBearing": 270.0,
+      "entranceNote": "Recommended entrance at Gran de Gràcia (east end of Luis Antúnez); follow the official arrow west.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "progres",
+      "number": 17,
+      "name": "Carrer del Progrés",
+      "shortName": "Progrés",
+      "theme": "Progrés dels Anells: el retorn del veïnat",
+      "group": "El Senyor dels Anells",
+      "description": "The neighbours' return, one chapter of the five-street Middle-earth route.",
+      "officialURL": "https://festamajordegracia.cat/comission/progres/",
+      "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
+      "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
+      "path": [
+        {
+          "latitude": 41.4003647,
+          "longitude": 2.1598954
+        },
+        {
+          "latitude": 41.4003521,
+          "longitude": 2.1599112
+        },
+        {
+          "latitude": 41.3995219,
+          "longitude": 2.1609571
+        },
+        {
+          "latitude": 41.3995093,
+          "longitude": 2.1609707
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.3999374,
+        "longitude": 2.1604336
+      },
+      "entrance": {
+        "latitude": 41.3999374,
+        "longitude": 2.1604336
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "The official 2026 map shows no recommended entrance arrow for this space.",
+      "hasOfficialEntrance": false
+    },
+    {
+      "id": "providencia",
+      "number": 18,
+      "name": "Carrer de la Providència",
+      "shortName": "Providència",
+      "theme": "Floridència",
+      "group": null,
+      "description": "A Ciutadella-style greenhouse filled with plants and flowers of many sizes and colours.",
+      "officialURL": "https://festamajordegracia.cat/comission/providencia/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4063422,
+          "longitude": 2.1564951
+        },
+        {
+          "latitude": 41.40637,
+          "longitude": 2.1565416
+        },
+        {
+          "latitude": 41.4064706,
+          "longitude": 2.1566946
+        },
+        {
+          "latitude": 41.4067348,
+          "longitude": 2.1570965
+        },
+        {
+          "latitude": 41.4067681,
+          "longitude": 2.1571476
+        },
+        {
+          "latitude": 41.4071505,
+          "longitude": 2.1577347
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4067466,
+        "longitude": 2.1571146
+      },
+      "entrance": {
+        "latitude": 41.4063422,
+        "longitude": 2.1564951
+      },
+      "entranceBearing": 90.0,
+      "entranceNote": "Recommended entrance at Alzina (west end); follow the official arrow east.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "puigmarti",
+      "number": 19,
+      "name": "Carrer de Puigmartí",
+      "shortName": "Puigmartí",
+      "theme": "Viet Fest",
+      "group": null,
+      "description": "A recreation of popular festivals from Vietnamese culture.",
+      "officialURL": "https://festamajordegracia.cat/comission/puigmarti/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4011559,
+          "longitude": 2.158559
+        },
+        {
+          "latitude": 41.401622,
+          "longitude": 2.1593043
+        },
+        {
+          "latitude": 41.4021354,
+          "longitude": 2.1601555
+        },
+        {
+          "latitude": 41.4025453,
+          "longitude": 2.1608176
+        },
+        {
+          "latitude": 41.402556,
+          "longitude": 2.1608367
+        },
+        {
+          "latitude": 41.4025712,
+          "longitude": 2.1608681
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4018668,
+        "longitude": 2.1597102
+      },
+      "entrance": {
+        "latitude": 41.4011559,
+        "longitude": 2.158559
+      },
+      "entranceBearing": 90.0,
+      "entranceNote": "Recommended entrance at Torrent de l'Olla / Mercat de l'Abaceria side (west end); follow the official arrow east.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "sant-pere-martir",
+      "number": 20,
+      "name": "Carrer de Sant Pere Màrtir",
+      "shortName": "Sant Pere Màrtir",
+      "theme": "Pot baixar Jesús a jugar?",
+      "group": null,
+      "description": "Children's play without gender roles, where what matters is playing rather than gender.",
+      "officialURL": "https://festamajordegracia.cat/comission/jesus/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.3990853,
+          "longitude": 2.1577062
+        },
+        {
+          "latitude": 41.3985292,
+          "longitude": 2.1582678
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.3988073,
+        "longitude": 2.157987
+      },
+      "entrance": {
+        "latitude": 41.3985292,
+        "longitude": 2.1582678
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "Recommended entrance at Pla de Salmerón (south end); follow the official arrow north.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "tordera",
+      "number": 21,
+      "name": "Carrer de Tordera",
+      "shortName": "Tordera",
+      "theme": "Tordelfs-Rivendel",
+      "group": "El Senyor dels Anells",
+      "description": "Rivendell and its elves, one chapter of the five-street Middle-earth route.",
+      "officialURL": "https://festamajordegracia.cat/comission/tordera/",
+      "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
+      "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
+      "path": [
+        {
+          "latitude": 41.4001395,
+          "longitude": 2.1595987
+        },
+        {
+          "latitude": 41.4001696,
+          "longitude": 2.1596347
+        },
+        {
+          "latitude": 41.4001926,
+          "longitude": 2.1596665
+        },
+        {
+          "latitude": 41.4002027,
+          "longitude": 2.1596805
+        },
+        {
+          "latitude": 41.4003528,
+          "longitude": 2.1598782
+        },
+        {
+          "latitude": 41.4003647,
+          "longitude": 2.1598954
+        },
+        {
+          "latitude": 41.4003756,
+          "longitude": 2.1599093
+        },
+        {
+          "latitude": 41.4006884,
+          "longitude": 2.1603086
+        },
+        {
+          "latitude": 41.400704,
+          "longitude": 2.1603298
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4004202,
+        "longitude": 2.1599663
+      },
+      "entrance": {
+        "latitude": 41.4001395,
+        "longitude": 2.1595987
+      },
+      "entranceBearing": 90.0,
+      "entranceNote": "Recommended entrance at Torrent de l'Olla (west end); follow the official arrow east.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "travessia-sant-antoni",
+      "number": 22,
+      "name": "Travessia de Sant Antoni",
+      "shortName": "Sant Antoni",
+      "theme": "Can Travessia",
+      "group": null,
+      "description": "An abandoned traditional Catalan farmhouse overtaken by vegetation.",
+      "officialURL": "https://festamajordegracia.cat/comission/travessia-de-sant-antoni/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4029942,
+          "longitude": 2.1537413
+        },
+        {
+          "latitude": 41.4025037,
+          "longitude": 2.154266
+        },
+        {
+          "latitude": 41.4024634,
+          "longitude": 2.1543096
+        },
+        {
+          "latitude": 41.4019875,
+          "longitude": 2.1548033
+        },
+        {
+          "latitude": 41.4019631,
+          "longitude": 2.1548286
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4024816,
+        "longitude": 2.1542899
+      },
+      "entrance": {
+        "latitude": 41.4029942,
+        "longitude": 2.1537413
+      },
+      "entranceBearing": 180.0,
+      "entranceNote": "Recommended entrance at Astúries (north end); follow the official arrow south.",
+      "hasOfficialEntrance": true
+    },
+    {
+      "id": "verdi",
+      "number": 23,
+      "name": "Carrer de Verdi",
+      "shortName": "Verdi",
+      "theme": "Metamorfosi",
+      "group": null,
+      "description": "The transformation from caterpillar to butterfly through a flower-filled garden.",
+      "officialURL": "https://festamajordegracia.cat/comission/verdi/",
+      "communityURL": null,
+      "visitorNote": null,
+      "path": [
+        {
+          "latitude": 41.4048911,
+          "longitude": 2.1557294
+        },
+        {
+          "latitude": 41.404856,
+          "longitude": 2.1557673
+        },
+        {
+          "latitude": 41.4044959,
+          "longitude": 2.156156
+        }
+      ],
+      "area": null,
+      "labelCoordinate": {
+        "latitude": 41.4046935,
+        "longitude": 2.1559427
+      },
+      "entrance": {
+        "latitude": 41.4044959,
+        "longitude": 2.156156
+      },
+      "entranceBearing": 0.0,
+      "entranceNote": "Recommended entrance at Astúries (south end); follow the official arrow north.",
+      "hasOfficialEntrance": true
+    }
+  ]
+}

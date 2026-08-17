@@ -1,0 +1,584 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00C729DE38165B92F0B7F954 /* GraciaMapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F63347E5A1C669B18FC3AF8 /* GraciaMapApp.swift */; };
+		136AE95A418711FFCC9C883C /* LocationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3C29DC8B28B79AC1BC8F40E /* LocationController.swift */; };
+		20EEFBD899EFB276C3A10DFD /* FestivalMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E75A28227E0DB8D3BC4299C /* FestivalMapView.swift */; };
+		3DE4BDD29980A1EE68D0E344 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B2E119AB58ACD6DF4F19DECE /* Assets.xcassets */; };
+		7B0111C49688740BE3E24165 /* FestivalPlace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD6A4C385E91E2EB4F92634 /* FestivalPlace.swift */; };
+		7EFC39CDEB896CEE0BDE43EE /* GraciaMapUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7900101D8331151168B2E593 /* GraciaMapUITests.swift */; };
+		91F84143BB0595B71E006490 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C1AF7C376A6EE491B6110A7D /* CoreLocation.framework */; };
+		95C91C1323A4C8193CE54E36 /* FestivalData.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D7E0AEAABF074A486A46EF2 /* FestivalData.json */; };
+		9D08B8BE15379A7519F4D4B1 /* FestivalAppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5114BA20E14C553140FEB188 /* FestivalAppState.swift */; };
+		B45BB30EDADCDB0F6DEA17D9 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2D7592220778F0AEFA0894D /* MapKit.framework */; };
+		D6DFC2B36BF70DC0B01477D9 /* GraciaMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		10A0EE6BEBF790772FF1D4FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6D62414EDE215B8BFFC1F85D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 74EC180909B48DC979979CB8;
+			remoteInfo = GraciaMap;
+		};
+		39FADFAC06186E5D640A7E89 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6D62414EDE215B8BFFC1F85D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 74EC180909B48DC979979CB8;
+			remoteInfo = GraciaMap;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3CD05D40309BD29F0A354A7B /* GraciaMapTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GraciaMapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3F43FE9F2A9A85A17B61553A /* GraciaMapUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GraciaMapUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapTests.swift; sourceTree = "<group>"; };
+		4D7E0AEAABF074A486A46EF2 /* FestivalData.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = FestivalData.json; sourceTree = "<group>"; };
+		4E24BDC348A182F12078A123 /* GraciaMap.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GraciaMap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4F63347E5A1C669B18FC3AF8 /* GraciaMapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapApp.swift; sourceTree = "<group>"; };
+		5114BA20E14C553140FEB188 /* FestivalAppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalAppState.swift; sourceTree = "<group>"; };
+		5E75A28227E0DB8D3BC4299C /* FestivalMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalMapView.swift; sourceTree = "<group>"; };
+		7900101D8331151168B2E593 /* GraciaMapUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapUITests.swift; sourceTree = "<group>"; };
+		8CD6A4C385E91E2EB4F92634 /* FestivalPlace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalPlace.swift; sourceTree = "<group>"; };
+		A2D7592220778F0AEFA0894D /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
+		B2E119AB58ACD6DF4F19DECE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C1AF7C376A6EE491B6110A7D /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		D3C29DC8B28B79AC1BC8F40E /* LocationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationController.swift; sourceTree = "<group>"; };
+		D6652026521A4CE76ED537A9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A5B81CAE87516D89FA694490 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B45BB30EDADCDB0F6DEA17D9 /* MapKit.framework in Frameworks */,
+				91F84143BB0595B71E006490 /* CoreLocation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		079921AC5C19F6979AC1A73E /* GraciaMapUITests */ = {
+			isa = PBXGroup;
+			children = (
+				7900101D8331151168B2E593 /* GraciaMapUITests.swift */,
+			);
+			path = GraciaMapUITests;
+			sourceTree = "<group>";
+		};
+		0FBA55C473F7A66E7E6B30CE /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				5114BA20E14C553140FEB188 /* FestivalAppState.swift */,
+				8CD6A4C385E91E2EB4F92634 /* FestivalPlace.swift */,
+				D3C29DC8B28B79AC1BC8F40E /* LocationController.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		23890E22145509BCBE0D2641 = {
+			isa = PBXGroup;
+			children = (
+				3B4F310FB3AB30792A126094 /* GraciaMap */,
+				BD10220785749642F67F2D17 /* GraciaMapTests */,
+				079921AC5C19F6979AC1A73E /* GraciaMapUITests */,
+				7B1E9894ED51E928F14AA161 /* Frameworks */,
+				2F318C66F36B68A16017C4E4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2F318C66F36B68A16017C4E4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4E24BDC348A182F12078A123 /* GraciaMap.app */,
+				3CD05D40309BD29F0A354A7B /* GraciaMapTests.xctest */,
+				3F43FE9F2A9A85A17B61553A /* GraciaMapUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3B4F310FB3AB30792A126094 /* GraciaMap */ = {
+			isa = PBXGroup;
+			children = (
+				7E137AE261DC4762689FE613 /* App */,
+				6054E2DE71B20A688848FE5A /* Features */,
+				0FBA55C473F7A66E7E6B30CE /* Models */,
+				8B55070785CCED8BD0541125 /* Resources */,
+			);
+			path = GraciaMap;
+			sourceTree = "<group>";
+		};
+		6054E2DE71B20A688848FE5A /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				5E75A28227E0DB8D3BC4299C /* FestivalMapView.swift */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		7B1E9894ED51E928F14AA161 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C1AF7C376A6EE491B6110A7D /* CoreLocation.framework */,
+				A2D7592220778F0AEFA0894D /* MapKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		7E137AE261DC4762689FE613 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4F63347E5A1C669B18FC3AF8 /* GraciaMapApp.swift */,
+				D6652026521A4CE76ED537A9 /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8B55070785CCED8BD0541125 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B2E119AB58ACD6DF4F19DECE /* Assets.xcassets */,
+				4D7E0AEAABF074A486A46EF2 /* FestivalData.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		BD10220785749642F67F2D17 /* GraciaMapTests */ = {
+			isa = PBXGroup;
+			children = (
+				48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */,
+			);
+			path = GraciaMapTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0C06DF3BE7B526CAFC3C9EF3 /* GraciaMapTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 83E3166B7BC3A3D24E3A3956 /* Build configuration list for PBXNativeTarget "GraciaMapTests" */;
+			buildPhases = (
+				9CCE47BFA72DFBF7AAB1C6D2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				069D2168D51F5A9FF3AFC2EC /* PBXTargetDependency */,
+			);
+			name = GraciaMapTests;
+			packageProductDependencies = (
+			);
+			productName = GraciaMapTests;
+			productReference = 3CD05D40309BD29F0A354A7B /* GraciaMapTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		74EC180909B48DC979979CB8 /* GraciaMap */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C9538FA7DAA0C748E4AFDCC /* Build configuration list for PBXNativeTarget "GraciaMap" */;
+			buildPhases = (
+				1D82E9D1800BC6AE509FA28F /* Sources */,
+				3CBB7CBFB659594C4E868C63 /* Resources */,
+				A5B81CAE87516D89FA694490 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GraciaMap;
+			packageProductDependencies = (
+			);
+			productName = GraciaMap;
+			productReference = 4E24BDC348A182F12078A123 /* GraciaMap.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9BEC9567C5BB1661B2523B57 /* GraciaMapUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CE73F448A153FEF3DB28CD89 /* Build configuration list for PBXNativeTarget "GraciaMapUITests" */;
+			buildPhases = (
+				11C7D207B706C6C16F739109 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7C13242735CDB48832B07C58 /* PBXTargetDependency */,
+			);
+			name = GraciaMapUITests;
+			packageProductDependencies = (
+			);
+			productName = GraciaMapUITests;
+			productReference = 3F43FE9F2A9A85A17B61553A /* GraciaMapUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6D62414EDE215B8BFFC1F85D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					74EC180909B48DC979979CB8 = {
+						ProvisioningStyle = Automatic;
+					};
+					9BEC9567C5BB1661B2523B57 = {
+						TestTargetID = 74EC180909B48DC979979CB8;
+					};
+				};
+			};
+			buildConfigurationList = 82DC9CD6ED375560F580C4C3 /* Build configuration list for PBXProject "GraciaMap" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 23890E22145509BCBE0D2641;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2F318C66F36B68A16017C4E4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				74EC180909B48DC979979CB8 /* GraciaMap */,
+				0C06DF3BE7B526CAFC3C9EF3 /* GraciaMapTests */,
+				9BEC9567C5BB1661B2523B57 /* GraciaMapUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3CBB7CBFB659594C4E868C63 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DE4BDD29980A1EE68D0E344 /* Assets.xcassets in Resources */,
+				95C91C1323A4C8193CE54E36 /* FestivalData.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		11C7D207B706C6C16F739109 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7EFC39CDEB896CEE0BDE43EE /* GraciaMapUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1D82E9D1800BC6AE509FA28F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9D08B8BE15379A7519F4D4B1 /* FestivalAppState.swift in Sources */,
+				20EEFBD899EFB276C3A10DFD /* FestivalMapView.swift in Sources */,
+				7B0111C49688740BE3E24165 /* FestivalPlace.swift in Sources */,
+				00C729DE38165B92F0B7F954 /* GraciaMapApp.swift in Sources */,
+				136AE95A418711FFCC9C883C /* LocationController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9CCE47BFA72DFBF7AAB1C6D2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D6DFC2B36BF70DC0B01477D9 /* GraciaMapTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		069D2168D51F5A9FF3AFC2EC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 74EC180909B48DC979979CB8 /* GraciaMap */;
+			targetProxy = 39FADFAC06186E5D640A7E89 /* PBXContainerItemProxy */;
+		};
+		7C13242735CDB48832B07C58 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 74EC180909B48DC979979CB8 /* GraciaMap */;
+			targetProxy = 10A0EE6BEBF790772FF1D4FC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5A46776C86A489A5D5FB762D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GraciaMap.app/GraciaMap";
+			};
+			name = Debug;
+		};
+		749585F715109A74EB53DBAA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = GraciaMap/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		98F698B5F11D309DBE4E11BE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9D3D121018CAF50AD766F6F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = GraciaMap/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		9F9BA14D55E037393A869704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GraciaMap.app/GraciaMap";
+			};
+			name = Release;
+		};
+		A6A544D1452E9696DE4C9F4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CDF586AD3A194DA747DC140C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GraciaMap;
+			};
+			name = Release;
+		};
+		EE6BE5D2860153174FABD66E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GraciaMap;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5C9538FA7DAA0C748E4AFDCC /* Build configuration list for PBXNativeTarget "GraciaMap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				749585F715109A74EB53DBAA /* Debug */,
+				9D3D121018CAF50AD766F6F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		82DC9CD6ED375560F580C4C3 /* Build configuration list for PBXProject "GraciaMap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6A544D1452E9696DE4C9F4A /* Debug */,
+				98F698B5F11D309DBE4E11BE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		83E3166B7BC3A3D24E3A3956 /* Build configuration list for PBXNativeTarget "GraciaMapTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A46776C86A489A5D5FB762D /* Debug */,
+				9F9BA14D55E037393A869704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CE73F448A153FEF3DB28CD89 /* Build configuration list for PBXNativeTarget "GraciaMapUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE6BE5D2860153174FABD66E /* Debug */,
+				CDF586AD3A194DA747DC140C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6D62414EDE215B8BFFC1F85D /* Project object */;
+}
