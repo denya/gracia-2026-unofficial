@@ -15,6 +15,7 @@
 		20EEFBD899EFB276C3A10DFD /* FestivalMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E75A28227E0DB8D3BC4299C /* FestivalMapView.swift */; };
 		3DE4BDD29980A1EE68D0E344 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B2E119AB58ACD6DF4F19DECE /* Assets.xcassets */; };
 		48DAC4C30E95427F45F84FF4 /* placa-nord.jpg in Resources */ = {isa = PBXBuildFile; fileRef = ADC49A8F7BB1F25B7C58D71A /* placa-nord.jpg */; };
+		4F0EFCE568B65F21E3AE9347 /* DatasetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C066E7CD9E177B17C13E2C /* DatasetStore.swift */; };
 		7B0111C49688740BE3E24165 /* FestivalPlace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD6A4C385E91E2EB4F92634 /* FestivalPlace.swift */; };
 		7EFC39CDEB896CEE0BDE43EE /* GraciaMapUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7900101D8331151168B2E593 /* GraciaMapUITests.swift */; };
 		91F84143BB0595B71E006490 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C1AF7C376A6EE491B6110A7D /* CoreLocation.framework */; };
@@ -23,6 +24,7 @@
 		9E5AD1667CDF92E4A2CD76DC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EE25C4A42503813212BD18A0 /* PrivacyInfo.xcprivacy */; };
 		AEFB077027C9A00D7D7F157B /* joan-blanques-baix-tot.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2254A5EA56DB304F38097731 /* joan-blanques-baix-tot.jpg */; };
 		B45BB30EDADCDB0F6DEA17D9 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2D7592220778F0AEFA0894D /* MapKit.framework */; };
+		C7EB9F04E0A47668C10D3DC5 /* DatasetStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393823F8EDE621DB00FF9958 /* DatasetStoreTests.swift */; };
 		CB19B5856C69F3C6B82D785C /* travessia-sant-antoni.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FF34F9DEB0DD6D8FC9120E72 /* travessia-sant-antoni.jpg */; };
 		D6DFC2B36BF70DC0B01477D9 /* GraciaMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */; };
 		DD8DB471469238524188D9F2 /* sant-miquel.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 152707940608134C33193680 /* sant-miquel.jpg */; };
@@ -50,8 +52,10 @@
 /* Begin PBXFileReference section */
 		152707940608134C33193680 /* sant-miquel.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "sant-miquel.jpg"; sourceTree = "<group>"; };
 		2254A5EA56DB304F38097731 /* joan-blanques-baix-tot.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "joan-blanques-baix-tot.jpg"; sourceTree = "<group>"; };
+		27C066E7CD9E177B17C13E2C /* DatasetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatasetStore.swift; sourceTree = "<group>"; };
 		32999B8A2A7FDF7BA30B27F8 /* poble-gitano.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "poble-gitano.jpg"; sourceTree = "<group>"; };
 		34634A66A4A27B826B4685CC /* verdi.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = verdi.jpg; sourceTree = "<group>"; };
+		393823F8EDE621DB00FF9958 /* DatasetStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatasetStoreTests.swift; sourceTree = "<group>"; };
 		3CD05D40309BD29F0A354A7B /* GraciaMapTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GraciaMapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F43FE9F2A9A85A17B61553A /* GraciaMapUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GraciaMapUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapTests.swift; sourceTree = "<group>"; };
@@ -99,6 +103,7 @@
 		0FBA55C473F7A66E7E6B30CE /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				27C066E7CD9E177B17C13E2C /* DatasetStore.swift */,
 				5114BA20E14C553140FEB188 /* FestivalAppState.swift */,
 				8CD6A4C385E91E2EB4F92634 /* FestivalPlace.swift */,
 				D3C29DC8B28B79AC1BC8F40E /* LocationController.swift */,
@@ -194,6 +199,7 @@
 		BD10220785749642F67F2D17 /* GraciaMapTests */ = {
 			isa = PBXGroup;
 			children = (
+				393823F8EDE621DB00FF9958 /* DatasetStoreTests.swift */,
 				48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */,
 			);
 			path = GraciaMapTests;
@@ -330,6 +336,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4F0EFCE568B65F21E3AE9347 /* DatasetStore.swift in Sources */,
 				9D08B8BE15379A7519F4D4B1 /* FestivalAppState.swift in Sources */,
 				20EEFBD899EFB276C3A10DFD /* FestivalMapView.swift in Sources */,
 				7B0111C49688740BE3E24165 /* FestivalPlace.swift in Sources */,
@@ -342,6 +349,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C7EB9F04E0A47668C10D3DC5 /* DatasetStoreTests.swift in Sources */,
 				D6DFC2B36BF70DC0B01477D9 /* GraciaMapTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -394,6 +402,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = org.gracia2026.unofficial;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) REMOTE_DATASET_UPDATES";
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;

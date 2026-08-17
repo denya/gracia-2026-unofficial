@@ -15,6 +15,10 @@ struct GeoPoint: Codable, Hashable {
             && (-90...90).contains(latitude)
             && (-180...180).contains(longitude)
     }
+
+    var isInGracia: Bool {
+        (41.39...41.42).contains(latitude) && (2.14...2.18).contains(longitude)
+    }
 }
 
 struct LicensedPhoto: Codable, Hashable, Identifiable {
@@ -31,6 +35,9 @@ struct LicensedPhoto: Codable, Hashable, Identifiable {
     var isValid: Bool {
         !fileName.isEmpty && !caption.isEmpty && !author.isEmpty
             && !licenseName.isEmpty && !modification.isEmpty
+            && URL(fileURLWithPath: fileName).lastPathComponent == fileName
+            && sourceURL.scheme?.lowercased() == "https"
+            && licenseURL.scheme?.lowercased() == "https"
     }
 }
 
@@ -58,11 +65,16 @@ struct FestivalPlace: Codable, Hashable, Identifiable {
     var licensedPhotos: [LicensedPhoto] { photos ?? [] }
 
     var isValid: Bool {
-        !id.isEmpty && (1...23).contains(number) && !shortName.isEmpty
-            && path.count >= 2 && path.allSatisfy(\.isValid)
-            && (area == nil || (area?.count ?? 0) >= 4 && area?.allSatisfy(\.isValid) == true)
-            && labelCoordinate.isValid && entrance.isValid
+        !id.isEmpty && id.allSatisfy { $0.isLowercase || $0.isNumber || $0 == "-" }
+            && (1...23).contains(number) && !name.isEmpty && !shortName.isEmpty && !theme.isEmpty
+            && !entranceNote.isEmpty
+            && path.count >= 2 && path.allSatisfy { $0.isValid && $0.isInGracia }
+            && (area == nil || (area?.count ?? 0) >= 4 && area?.allSatisfy { $0.isValid && $0.isInGracia } == true)
+            && labelCoordinate.isValid && labelCoordinate.isInGracia
+            && entrance.isValid && entrance.isInGracia
             && entranceBearing.isFinite && (0..<360).contains(entranceBearing)
+            && officialURL?.scheme?.lowercased() == "https"
+            && (communityURL == nil || communityURL?.scheme?.lowercased() == "https")
             && licensedPhotos.allSatisfy(\.isValid)
     }
 
@@ -83,17 +95,34 @@ extension MKCoordinateRegion {
 }
 
 struct FestivalCatalog: Codable {
+    static let supportedSchemaVersion = 1
+
+    let schemaVersion: Int
+    let dataVersion: Int
     let edition: String
     let sourceURL: URL
     let places: [FestivalPlace]
 
-    static func load() throws -> FestivalCatalog {
-        guard let url = Bundle.main.url(forResource: "FestivalData", withExtension: "json") else {
+    static func load(bundle: Bundle = .main) throws -> FestivalCatalog {
+        guard let url = bundle.url(forResource: "FestivalData", withExtension: "json") else {
             throw CatalogError.missingResource
         }
-        let catalog = try JSONDecoder().decode(FestivalCatalog.self, from: Data(contentsOf: url))
-        guard catalog.places.count == 23,
+        return try decode(Data(contentsOf: url))
+    }
+
+    static func decode(_ data: Data, allowedPhotoNames: Set<String>? = nil) throws -> FestivalCatalog {
+        let catalog = try JSONDecoder().decode(FestivalCatalog.self, from: data)
+        guard catalog.schemaVersion == supportedSchemaVersion,
+              catalog.dataVersion > 0,
+              !catalog.edition.isEmpty,
+              catalog.sourceURL.scheme?.lowercased() == "https",
+              catalog.places.count == 23,
               Set(catalog.places.map(\.id)).count == catalog.places.count,
+              Set(catalog.places.map(\.number)) == Set(1...23),
+              catalog.places.filter(\.hasOfficialEntrance).count == 18,
+              allowedPhotoNames.map({ allowed in
+                  catalog.places.flatMap(\.licensedPhotos).allSatisfy { allowed.contains($0.fileName) }
+              }) ?? true,
               catalog.places.allSatisfy(\.isValid) else {
             throw CatalogError.invalidData
         }
