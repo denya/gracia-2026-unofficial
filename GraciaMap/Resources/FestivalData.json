@@ -9,7 +9,7 @@
       "shortName": "Berga",
       "theme": "Anem a ca la iaia",
       "group": null,
-      "description": "A trip back to childhood through a visit to grandma's house.",
+      "description": "A life-size grandmother knitting beside familiar furniture sets up a warm, nostalgic trip back to childhood.",
       "officialURL": "https://festamajordegracia.cat/comission/berga/",
       "communityURL": null,
       "visitorNote": null,
@@ -36,9 +36,20 @@
         "latitude": 41.4002478,
         "longitude": 2.1534626
       },
-      "entranceBearing": 0.0,
+      "entranceBearing": 319.6,
       "entranceNote": "Recommended entrance at Cigne (south end); follow the official arrow north.",
-      "hasOfficialEntrance": true
+      "hasOfficialEntrance": true,
+      "photos": [
+        {
+          "fileName": "berga.jpg",
+          "caption": "The decorated entrance to Carrer de Berga, with its grandmother figure and knitted details.",
+          "author": "KRLS",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Festa_Major_de_Gr%C3%A0cia_2026_-_Carrer_Berga_-_01.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+          "modification": "Resized from the original."
+        }
+      ]
     },
     {
       "id": "ciudad-real",
@@ -47,7 +58,7 @@
       "shortName": "Ciudad Real",
       "theme": "Ens queda la paraula",
       "group": null,
-      "description": "A tribute to poets persecuted during the Spanish Civil War and Francoism, on the 90th anniversary of the military uprising.",
+      "description": "Hanging pages and sculpted readers turn the street into a memorial to poets persecuted during the Spanish Civil War and Franco’s dictatorship.",
       "officialURL": "https://festamajordegracia.cat/comission/ciudad-real/",
       "communityURL": null,
       "visitorNote": null,
@@ -74,7 +85,7 @@
         "latitude": 41.4032355,
         "longitude": 2.1596603
       },
-      "entranceBearing": 0.0,
+      "entranceBearing": 320.8,
       "entranceNote": "Recommended entrance at Ramón y Cajal (south end); follow the official arrow north.",
       "hasOfficialEntrance": true
     },
@@ -85,7 +96,7 @@
       "shortName": "Fraternitat de Baix",
       "theme": "El bosc de Fratergon",
       "group": "El Senyor dels Anells",
-      "description": "The Fratergon forest, one chapter of the five-street Middle-earth route.",
+      "description": "A dense green canopy introduces Fratergon, the forest chapter of the five-street fantasy route.",
       "officialURL": "https://festamajordegracia.cat/comission/fraternitat-de-baix/",
       "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
       "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
@@ -120,7 +131,7 @@
         "latitude": 41.4003159,
         "longitude": 2.1608279
       },
-      "entranceBearing": 315.0,
+      "entranceBearing": 316.5,
       "entranceNote": "Recommended entrance at Josep Torres (south end); follow the official arrow northwest.",
       "hasOfficialEntrance": true
     },
@@ -131,7 +142,7 @@
       "shortName": "Fraternitat de Dalt",
       "theme": "La comarca de Dalt – La fraternitat dels anells",
       "group": "El Senyor dels Anells",
-      "description": "The Shire and Fellowship, one chapter of the five-street Middle-earth route.",
+      "description": "A storybook village and inn open the shared five-street fantasy journey, where a band of neighbours sets off together.",
       "officialURL": "https://festamajordegracia.cat/comission/fraternitat-de-dalt/",
       "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
       "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
@@ -158,7 +169,7 @@
         "latitude": 41.4011052,
         "longitude": 2.1598326
       },
-      "entranceBearing": 180.0,
+      "entranceBearing": 137.1,
       "entranceNote": "Recommended entrance at Siracusa (north end); follow the official arrow south.",
       "hasOfficialEntrance": true
     },
@@ -169,7 +180,7 @@
       "shortName": "Joan Blanques de Baix",
       "theme": "Brigada Joan Blanques",
       "group": null,
-      "description": "A tribute to firefighters.",
+      "description": "A fire engine, rescue equipment, a flame-filled ceiling and a water-dropping aircraft build a playful tribute to firefighters and fire safety.",
       "officialURL": "https://festamajordegracia.cat/comission/joan-blanques-de-baix/",
       "communityURL": null,
       "visitorNote": null,
@@ -208,7 +219,7 @@
         "latitude": 41.4060858,
         "longitude": 2.1595644
       },
-      "entranceBearing": 180.0,
+      "entranceBearing": 142.6,
       "entranceNote": "Recommended entrance at Encarnació (north end); follow the official arrow south.",
       "hasOfficialEntrance": true
     },
@@ -219,7 +230,7 @@
       "shortName": "Joan Blanques de Baix de tot",
       "theme": "Un mar de meduses",
       "group": null,
-      "description": "A sea of jellyfish reflecting on the fragility of marine ecosystems.",
+      "description": "More than 160 illuminated jellyfish float overhead between a thriving seascape and a damaged one, pointing to marine fragility.",
       "officialURL": "https://festamajordegracia.cat/comission/joan-blanques-de-baix-de-tot/",
       "communityURL": null,
       "visitorNote": null,
@@ -254,9 +265,20 @@
         "latitude": 41.4042518,
         "longitude": 2.1613816
       },
-      "entranceBearing": 180.0,
+      "entranceBearing": 143.4,
       "entranceNote": "Recommended entrance at Ramón y Cajal (north end); follow the official arrow south.",
-      "hasOfficialEntrance": true
+      "hasOfficialEntrance": true,
+      "photos": [
+        {
+          "fileName": "joan-blanques-baix-tot.jpg",
+          "caption": "Illuminated jellyfish form the entrance to Joan Blanques de Baix de tot.",
+          "author": "KRLS",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Festa_Major_de_Gr%C3%A0cia_2026_-_Carrer_Joan_Blanques_de_baix_de_tot_-_01.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+          "modification": "Resized from the original."
+        }
+      ]
     },
     {
       "id": "perla",
@@ -265,7 +287,7 @@
       "shortName": "Perla",
       "theme": "La Perla Negra",
       "group": null,
-      "description": "A journey into the world of Pirates of the Caribbean.",
+      "description": "An oversized pirate ship fills the street with decks, cannons, a lookout mast and sea-monster tentacles.",
       "officialURL": "https://festamajordegracia.cat/comission/perla/",
       "communityURL": null,
       "visitorNote": null,
@@ -296,7 +318,7 @@
         "latitude": 41.4034874,
         "longitude": 2.1572597
       },
-      "entranceBearing": 270.0,
+      "entranceBearing": 229.3,
       "entranceNote": "Recommended entrance at Verdi (east end); follow the official arrow west.",
       "hasOfficialEntrance": true
     },
@@ -307,7 +329,7 @@
       "shortName": "Llibertat",
       "theme": "Argonath, Aranyerra i Mòrdor",
       "group": "El Senyor dels Anells",
-      "description": "Argonath, Shelob and Mordor, one chapter of the five-street Middle-earth route.",
+      "description": "Monumental river guardians lead into a giant-spider passage and a fiery dark-land finale on the shared fantasy route.",
       "officialURL": "https://festamajordegracia.cat/comission/llibertat/",
       "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
       "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
@@ -342,7 +364,7 @@
         "latitude": 41.3991988,
         "longitude": 2.1605366
       },
-      "entranceBearing": 90.0,
+      "entranceBearing": 46.4,
       "entranceNote": "Recommended entrance at Torrent de l'Olla (west end); follow the official arrow east.",
       "hasOfficialEntrance": true
     },
@@ -353,7 +375,7 @@
       "shortName": "Lluís Vives",
       "theme": "La calçotada",
       "group": null,
-      "description": "A communal calçot feast that invites visitors to find a place at the table.",
+      "description": "A market-style entrance and long shared table turn the street into a neighbourhood calçot feast, with props recalling its traditional ingredients.",
       "officialURL": "https://festamajordegracia.cat/comission/lluis-vives/",
       "communityURL": null,
       "visitorNote": null,
@@ -376,9 +398,20 @@
         "latitude": 41.4002416,
         "longitude": 2.1626206
       },
-      "entranceBearing": 180.0,
+      "entranceBearing": 136.6,
       "entranceNote": "Recommended entrance at Perill (north end); follow the official arrow south.",
-      "hasOfficialEntrance": true
+      "hasOfficialEntrance": true,
+      "photos": [
+        {
+          "fileName": "lluis-vives.jpg",
+          "caption": "The market-style Calçotada entrance at Carrer de Lluís Vives.",
+          "author": "KRLS",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Festa_Major_de_Gr%C3%A0cia_2026_-_Carrer_de_Llu%C3%ADs_Vives_-_02.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+          "modification": "Resized from the original."
+        }
+      ]
     },
     {
       "id": "mozart",
@@ -387,7 +420,7 @@
       "shortName": "Mozart",
       "theme": "L'hivernacle encantat",
       "group": null,
-      "description": "An enchanted greenhouse recalling when Ciutadella's shade house became a ballroom.",
+      "description": "Greenery and colourful birds reimagine Ciutadella’s Umbracle during its use as a ballroom for the 1888 Universal Exhibition.",
       "officialURL": "https://festamajordegracia.cat/comission/mozart/",
       "communityURL": null,
       "visitorNote": null,
@@ -410,7 +443,7 @@
         "latitude": 41.3994054,
         "longitude": 2.1581929
       },
-      "entranceBearing": 0.0,
+      "entranceBearing": 319.8,
       "entranceNote": "Recommended entrance at Jesús (south end); follow the official arrow north.",
       "hasOfficialEntrance": true
     },
@@ -421,7 +454,7 @@
       "shortName": "Perill",
       "theme": "Perill en flor",
       "group": null,
-      "description": "A floral tribute to La Rambla's flower sellers and the boulevard's Modernisme.",
+      "description": "Flower stalls, umbrellas and familiar Rambla details celebrate its florists and Barcelona’s Modernista streetscape.",
       "officialURL": "https://festamajordegracia.cat/comission/perill/",
       "communityURL": null,
       "visitorNote": null,
@@ -448,7 +481,7 @@
         "latitude": 41.3998038,
         "longitude": 2.1620293
       },
-      "entranceBearing": 90.0,
+      "entranceBearing": 45.4,
       "entranceNote": "Recommended entrance at Venus (west end); follow the official arrow east.",
       "hasOfficialEntrance": true
     },
@@ -459,7 +492,7 @@
       "shortName": "Poble Gitano",
       "theme": "Aniversari",
       "group": null,
-      "description": "Celebrating ten years of the Romanipe's Roma association and its decorated square.",
+      "description": "A giant birthday cake and ribbons of colourful fabric celebrate ten years of the local RROMANIPE’S association decorating the square.",
       "officialURL": "https://festamajordegracia.cat/comission/placa-del-poble-gitano/",
       "communityURL": null,
       "visitorNote": null,
@@ -584,7 +617,18 @@
       },
       "entranceBearing": 0.0,
       "entranceNote": "The official 2026 map shows no recommended entrance arrow for this space.",
-      "hasOfficialEntrance": false
+      "hasOfficialEntrance": false,
+      "photos": [
+        {
+          "fileName": "poble-gitano.jpg",
+          "caption": "Colourful fabric and anniversary decorations in Plaça del Poble Gitano.",
+          "author": "KRLS",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Festa_Major_de_Gr%C3%A0cia_2026_-_Pla%C3%A7a_del_Poble_Gitano_-_01.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+          "modification": "Resized from the original."
+        }
+      ]
     },
     {
       "id": "placa-vila",
@@ -593,7 +637,7 @@
       "shortName": "Vila de Gràcia",
       "theme": "Un guarnit de merda",
       "group": null,
-      "description": "A playful tribute to scatological humour in Catalan culture.",
+      "description": "Oversized comic poop symbols, flies and Catalan folk references turn the square into a deliberately irreverent celebration of scatological humour.",
       "officialURL": "https://festamajordegracia.cat/comission/placa-de-la-vila/",
       "communityURL": null,
       "visitorNote": null,
@@ -719,7 +763,7 @@
       "shortName": "Nord",
       "theme": "El jardí improbable",
       "group": null,
-      "description": "A garden of imaginary flowers and plants with a maze for children.",
+      "description": "Imaginary plants spill from a monumental flower fountain, with a small maze tucked into the garden for children.",
       "officialURL": "https://festamajordegracia.cat/comission/placa-del-nord/",
       "communityURL": null,
       "visitorNote": null,
@@ -760,7 +804,18 @@
       },
       "entranceBearing": 0.0,
       "entranceNote": "The official 2026 map shows no recommended entrance arrow for this space.",
-      "hasOfficialEntrance": false
+      "hasOfficialEntrance": false,
+      "photos": [
+        {
+          "fileName": "placa-nord.jpg",
+          "caption": "The imaginary garden installation spreads through Plaça del Nord.",
+          "author": "KRLS",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Festa_Major_de_Gr%C3%A0cia_2026_-_Pla%C3%A7a_del_Nord_-_01.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+          "modification": "Resized from the original."
+        }
+      ]
     },
     {
       "id": "rovira-trias",
@@ -769,7 +824,7 @@
       "shortName": "Rovira i Trias",
       "theme": "Batiscaforoviruskas",
       "group": null,
-      "description": "Celebrating 20 years of decorating the square and 20 years since Antònia Font's album 'Batiscafo Katiuscas'.",
+      "description": "A one-person submarine turns the square into a sea of memories, marking twenty years of decorated editions and nodding to Antònia Font’s Batiscafo Katiuscas.",
       "officialURL": "https://festamajordegracia.cat/comission/placa-rovira-i-tries/",
       "communityURL": null,
       "visitorNote": null,
@@ -823,7 +878,7 @@
       "shortName": "Sant Miquel i Rodalies",
       "theme": "L'abecedari de la Festa",
       "group": null,
-      "description": "A tribute to letters, words and the literary universe.",
+      "description": "Books hang overhead while more than two thousand handmade letters assemble into words, illustrations and literary totems.",
       "officialURL": "https://festamajordegracia.cat/comission/placeta-de-sant-miquel/",
       "communityURL": null,
       "visitorNote": null,
@@ -947,9 +1002,20 @@
         "latitude": 41.3990697,
         "longitude": 2.1564002
       },
-      "entranceBearing": 270.0,
+      "entranceBearing": 230.1,
       "entranceNote": "Recommended entrance at Gran de Gràcia (east end of Luis Antúnez); follow the official arrow west.",
-      "hasOfficialEntrance": true
+      "hasOfficialEntrance": true,
+      "photos": [
+        {
+          "fileName": "sant-miquel.jpg",
+          "caption": "Giant illuminated letters introduce the literary installation at Sant Miquel i Rodalies.",
+          "author": "KRLS",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Festa_Major_de_Gr%C3%A0cia_2026_-_Placeta_de_Sant_Miquel_i_Luis_Ant%C3%BAnez_-_02.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+          "modification": "Resized from the original."
+        }
+      ]
     },
     {
       "id": "progres",
@@ -958,7 +1024,7 @@
       "shortName": "Progrés",
       "theme": "Progrés dels Anells: el retorn del veïnat",
       "group": "El Senyor dels Anells",
-      "description": "The neighbours' return, one chapter of the five-street Middle-earth route.",
+      "description": "A stone doorway leads through mines and a fire-lit confrontation before the route opens into a broad grassland scene.",
       "officialURL": "https://festamajordegracia.cat/comission/progres/",
       "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
       "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
@@ -1000,7 +1066,7 @@
       "shortName": "Providència",
       "theme": "Floridència",
       "group": null,
-      "description": "A Ciutadella-style greenhouse filled with plants and flowers of many sizes and colours.",
+      "description": "A porch, fountain, arched windows and flower garden reinterpret Ciutadella’s glasshouse as a colourful street greenhouse.",
       "officialURL": "https://festamajordegracia.cat/comission/providencia/",
       "communityURL": null,
       "visitorNote": null,
@@ -1039,9 +1105,20 @@
         "latitude": 41.4063422,
         "longitude": 2.1564951
       },
-      "entranceBearing": 90.0,
+      "entranceBearing": 49.4,
       "entranceNote": "Recommended entrance at Alzina (west end); follow the official arrow east.",
-      "hasOfficialEntrance": true
+      "hasOfficialEntrance": true,
+      "photos": [
+        {
+          "fileName": "providencia.jpg",
+          "caption": "The garden-and-glasshouse entrance at Carrer de la Providència.",
+          "author": "KRLS",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Festa_Major_de_Gr%C3%A0cia_2026_-_Carrer_Provid%C3%A8ncia_-_01.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+          "modification": "Resized from the original."
+        }
+      ]
     },
     {
       "id": "puigmarti",
@@ -1050,7 +1127,7 @@
       "shortName": "Puigmartí",
       "theme": "Viet Fest",
       "group": null,
-      "description": "A recreation of popular festivals from Vietnamese culture.",
+      "description": "Temple guardians welcome visitors beneath a lantern dragon, with festival masks and lights presenting several Vietnamese celebrations.",
       "officialURL": "https://festamajordegracia.cat/comission/puigmarti/",
       "communityURL": null,
       "visitorNote": null,
@@ -1089,7 +1166,7 @@
         "latitude": 41.4011559,
         "longitude": 2.158559
       },
-      "entranceBearing": 90.0,
+      "entranceBearing": 50.2,
       "entranceNote": "Recommended entrance at Torrent de l'Olla / Mercat de l'Abaceria side (west end); follow the official arrow east.",
       "hasOfficialEntrance": true
     },
@@ -1100,7 +1177,7 @@
       "shortName": "Sant Pere Màrtir",
       "theme": "Pot baixar Jesús a jugar?",
       "group": null,
-      "description": "Children's play without gender roles, where what matters is playing rather than gender.",
+      "description": "Colourful toys and familiar games challenge old gender labels and invite children to imagine freer ways to play.",
       "officialURL": "https://festamajordegracia.cat/comission/jesus/",
       "communityURL": null,
       "visitorNote": null,
@@ -1123,7 +1200,7 @@
         "latitude": 41.3985292,
         "longitude": 2.1582678
       },
-      "entranceBearing": 0.0,
+      "entranceBearing": 322.9,
       "entranceNote": "Recommended entrance at Pla de Salmerón (south end); follow the official arrow north.",
       "hasOfficialEntrance": true
     },
@@ -1134,7 +1211,7 @@
       "shortName": "Tordera",
       "theme": "Tordelfs-Rivendel",
       "group": "El Senyor dels Anells",
-      "description": "Rivendell and its elves, one chapter of the five-street Middle-earth route.",
+      "description": "A leafy elven settlement represents the shared route’s tranquil fantasy refuge and the gathering of its travelling company.",
       "officialURL": "https://festamajordegracia.cat/comission/tordera/",
       "communityURL": "https://www.reddit.com/r/lotr/comments/1vqfs3u/lotr_installation_at_fiesta_mayor_de_gracia_in/",
       "visitorNote": "One of five linked Middle-earth streets: Fraternitat de Dalt, Fraternitat de Baix, Tordera, Progrés and Llibertat. Turn on Labels to see them together.",
@@ -1185,7 +1262,7 @@
         "latitude": 41.4001395,
         "longitude": 2.1595987
       },
-      "entranceBearing": 90.0,
+      "entranceBearing": 44.5,
       "entranceNote": "Recommended entrance at Torrent de l'Olla (west end); follow the official arrow east.",
       "hasOfficialEntrance": true
     },
@@ -1196,7 +1273,7 @@
       "shortName": "Sant Antoni",
       "theme": "Can Travessia",
       "group": null,
-      "description": "An abandoned traditional Catalan farmhouse overtaken by vegetation.",
+      "description": "An ivy-covered gate, bougainvillea tunnel and overgrown farmhouse create the illusion of an abandoned Catalan rural home returning to community life.",
       "officialURL": "https://festamajordegracia.cat/comission/travessia-de-sant-antoni/",
       "communityURL": null,
       "visitorNote": null,
@@ -1231,9 +1308,20 @@
         "latitude": 41.4029942,
         "longitude": 2.1537413
       },
-      "entranceBearing": 180.0,
+      "entranceBearing": 141.3,
       "entranceNote": "Recommended entrance at Astúries (north end); follow the official arrow south.",
-      "hasOfficialEntrance": true
+      "hasOfficialEntrance": true,
+      "photos": [
+        {
+          "fileName": "travessia-sant-antoni.jpg",
+          "caption": "The ivy-and-bougainvillea farmhouse gate at Travessia de Sant Antoni.",
+          "author": "KRLS",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Festa_Major_de_Gr%C3%A0cia_2026_-_Travessia_de_Sant_Antoni_-_01.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+          "modification": "Resized from the original."
+        }
+      ]
     },
     {
       "id": "verdi",
@@ -1242,7 +1330,7 @@
       "shortName": "Verdi",
       "theme": "Metamorfosi",
       "group": null,
-      "description": "The transformation from caterpillar to butterfly through a flower-filled garden.",
+      "description": "A giant caterpillar, chrysalises and butterflies guide visitors through every stage of metamorphosis in a bright flower garden.",
       "officialURL": "https://festamajordegracia.cat/comission/verdi/",
       "communityURL": null,
       "visitorNote": null,
@@ -1269,9 +1357,20 @@
         "latitude": 41.4044959,
         "longitude": 2.156156
       },
-      "entranceBearing": 0.0,
+      "entranceBearing": 321.0,
       "entranceNote": "Recommended entrance at Astúries (south end); follow the official arrow north.",
-      "hasOfficialEntrance": true
+      "hasOfficialEntrance": true,
+      "photos": [
+        {
+          "fileName": "verdi.jpg",
+          "caption": "A giant butterfly and flowers mark the metamorphosis-themed entrance to Carrer de Verdi.",
+          "author": "KRLS",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Festa_Major_de_Gr%C3%A0cia_2026_-_Carrer_Verdi_-_01.jpg",
+          "licenseName": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+          "modification": "Resized from the original."
+        }
+      ]
     }
   ]
 }

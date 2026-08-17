@@ -2,6 +2,28 @@ import MapKit
 import SwiftUI
 import UIKit
 
+private enum Festa {
+    static let magenta = Color(red: 0.92, green: 0.12, blue: 0.45)
+    static let gold = Color(red: 1.00, green: 0.71, blue: 0.06)
+    static let mint = Color(red: 0.13, green: 0.76, blue: 0.51)
+    static let faded = Color(red: 0.56, green: 0.55, blue: 0.60)
+    static let ink = Color(red: 0.09, green: 0.07, blue: 0.12)
+    static let inkFill = ink.opacity(0.84)
+    static let hairline = Color.white.opacity(0.18)
+}
+
+private enum LabelTier: Equatable {
+    case far
+    case mid
+    case near
+
+    init(distance: Double) {
+        if distance < 1_100 { self = .near }
+        else if distance < 3_800 { self = .mid }
+        else { self = .far }
+    }
+}
+
 @MainActor
 struct FestivalMapView: View {
     @State private var state: FestivalAppState
@@ -36,7 +58,7 @@ private struct FestivalMapContent: View {
     let catalog: FestivalCatalog
     @Bindable var state: FestivalAppState
     @Bindable var location: LocationController
-    @State private var visiblePlaceIDs: Set<String> = []
+    @State private var tier = LabelTier(distance: 1_600)
     @State private var showsLegal = false
 
     private var visiblePlaces: [FestivalPlace] {
@@ -54,114 +76,125 @@ private struct FestivalMapContent: View {
         )
     }
 
-    private var visibleOnScreen: [FestivalPlace] {
-        return visiblePlaces
-            .filter { visiblePlaceIDs.contains($0.id) }
-            .sorted { $0.number < $1.number }
+    private var isBrowsing: Bool {
+        state.filter == .all && state.searchText.isEmpty
     }
 
     var body: some View {
         Map(position: $state.mapPosition, interactionModes: [.pan, .zoom]) {
             UserAnnotation()
             ForEach(visiblePlaces) { place in
+                let color = stateColor(for: place)
+                let isSelected = state.selectedPlaceID == place.id
+
+                if isSelected {
+                    MapPolyline(coordinates: place.path.map(\.coordinate))
+                        .stroke(.white, style: StrokeStyle(lineWidth: 11, lineCap: .round, lineJoin: .round))
+                }
                 MapPolyline(coordinates: place.path.map(\.coordinate))
                     .stroke(
-                        lineColor(for: place),
+                        color,
                         style: StrokeStyle(
-                            lineWidth: state.selectedPlaceID == place.id ? 9 : 6,
+                            lineWidth: isSelected ? 7 : 5,
                             lineCap: .round,
                             lineJoin: .round,
-                            dash: state.visitedIDs.contains(place.id) ? [8, 6] : []
+                            dash: state.visitedIDs.contains(place.id) ? [7, 7] : []
                         )
                     )
 
                 if let area = place.area {
                     MapPolyline(coordinates: area.map(\.coordinate))
-                        .stroke(lineColor(for: place), lineWidth: 4)
+                        .stroke(color.opacity(0.8), lineWidth: 3)
                 }
 
-                if state.showLabels {
-                    Annotation("\(place.number). \(place.shortName)", coordinate: place.labelCoordinate.coordinate, anchor: .center) {
-                        MapNumberMarker(
-                            place: place,
-                            color: lineColor(for: place),
-                            usesDarkText: state.favoriteIDs.contains(place.id)
-                        )
-                        .accessibilityHidden(true)
+                Annotation(place.name, coordinate: place.labelCoordinate.coordinate, anchor: .center) {
+                    StreetGlyph(
+                        place: place,
+                        color: color,
+                        tier: tier,
+                        visible: state.showLabels,
+                        isFavorite: state.favoriteIDs.contains(place.id),
+                        isVisited: state.visitedIDs.contains(place.id),
+                        isSelected: isSelected
+                    ) {
+                        state.selectedPlaceID = place.id
                     }
-                    .annotationTitles(.hidden)
+                    .accessibilityLabel(accessibilityLabel(for: place))
+                    .accessibilityHint("Opens the decorated street details")
+                    .accessibilityIdentifier("label.\(place.id)")
                 }
+                .annotationTitles(.hidden)
 
                 Annotation(place.name, coordinate: place.entrance.coordinate, anchor: .center) {
-                    Button {
+                    EntranceMarker(
+                        place: place,
+                        color: color,
+                        visible: tier == .near && place.hasOfficialEntrance,
+                        isFavorite: state.favoriteIDs.contains(place.id),
+                        isVisited: state.visitedIDs.contains(place.id),
+                        isSelected: isSelected
+                    ) {
                         state.selectedPlaceID = place.id
-                    } label: {
-                        EntranceMarker(
-                            place: place,
-                            isFavorite: state.favoriteIDs.contains(place.id),
-                            isVisited: state.visitedIDs.contains(place.id),
-                            isSelected: state.selectedPlaceID == place.id
-                        )
                     }
-                    .buttonStyle(.plain)
                     .accessibilityLabel(accessibilityLabel(for: place))
                     .accessibilityHint("Opens the decorated street details")
                     .accessibilityIdentifier("entrance.\(place.id)")
                 }
+                .annotationTitles(.hidden)
             }
         }
-        .id(state.showLabels)
-        .mapStyle(.standard(elevation: .realistic))
+        .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll, showsTraffic: false))
         .mapControls {
             MapScaleView()
         }
+        .onMapCameraChange(frequency: .continuous) { context in
+            let newTier = LabelTier(distance: context.camera.distance)
+            if newTier != tier { tier = newTier }
+        }
         .onMapCameraChange(frequency: .onEnd) { context in
-            var labelRegion = context.region
-            labelRegion.span.latitudeDelta *= 1.35
-            labelRegion.span.longitudeDelta *= 1.35
-            let newVisiblePlaceIDs = Set(visiblePlaces
-                .filter { labelRegion.contains($0.labelCoordinate.coordinate) }
-                .map(\.id))
-            if newVisiblePlaceIDs != visiblePlaceIDs {
-                visiblePlaceIDs = newVisiblePlaceIDs
-            }
             state.saveCamera(context.camera)
         }
-        .safeAreaInset(edge: .top, spacing: 0) {
-            SearchBar(
-                state: state,
-                location: location,
-                resultCount: visiblePlaces.count,
-                showLegal: { showsLegal = true }
-            )
-                .padding(.horizontal, 12)
-                .padding(.top, 8)
-                .padding(.bottom, 10)
-                .background(.ultraThinMaterial)
+        .overlay(alignment: .top) {
+            TopBar(state: state, showLegal: { showsLegal = true })
+                .padding(.horizontal, 14)
+                .padding(.top, 6)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if state.filter != .all || !state.searchText.isEmpty {
-                SearchResults(places: visiblePlaces, state: state)
-                    .frame(maxHeight: dynamicTypeSize.isAccessibilitySize ? 420 : 260)
-                    .background(.regularMaterial)
+        .overlay(alignment: .bottomTrailing) {
+            if isBrowsing {
+                VStack(spacing: 12) {
+                    InkIconButton(
+                        systemImage: "location.fill",
+                        label: "Locate me",
+                        identifier: "festival.locate"
+                    ) { location.locate() }
+
+                    InkIconButton(
+                        systemImage: state.showLabels ? "tag.fill" : "tag.slash",
+                        label: state.showLabels ? "Hide street labels" : "Show street labels",
+                        identifier: "festival.labels",
+                        isDimmed: !state.showLabels
+                    ) { state.showLabels.toggle() }
+                }
+                .padding(.trailing, 14)
+                .padding(.bottom, 32)
             }
         }
-        .overlay(alignment: .bottom) {
-            if state.filter == .all && state.searchText.isEmpty {
-                MapFooter(
-                    state: state,
+        .overlay(alignment: .bottomLeading) {
+            if isBrowsing {
+                StatsBadge(
                     total: catalog.places.count,
-                    visiblePlaces: visibleOnScreen
-                ) { place in
-                    state.selectedPlaceID = place.id
-                    state.mapPosition = .camera(MapCamera(
-                        centerCoordinate: place.labelCoordinate.coordinate,
-                        distance: 520,
-                        heading: 0,
-                        pitch: 0
-                    ))
-                }
-                .background(.regularMaterial)
+                    favorites: state.favoriteIDs.count,
+                    visited: state.visitedIDs.count
+                )
+                .padding(.leading, 14)
+                .padding(.bottom, 32)
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !isBrowsing {
+                ResultsPanel(places: visiblePlaces, state: state)
+                    .frame(maxHeight: dynamicTypeSize.isAccessibilitySize ? 430 : 300)
+                    .background(.regularMaterial)
             }
         }
         .sheet(item: selectedPlaceBinding) { place in
@@ -201,11 +234,10 @@ private struct FestivalMapContent: View {
         }
     }
 
-    private func lineColor(for place: FestivalPlace) -> Color {
-        if state.selectedPlaceID == place.id { return .blue }
-        if state.favoriteIDs.contains(place.id) { return .orange }
-        if state.visitedIDs.contains(place.id) { return .gray }
-        return .purple
+    private func stateColor(for place: FestivalPlace) -> Color {
+        if state.favoriteIDs.contains(place.id) { return Festa.gold }
+        if state.visitedIDs.contains(place.id) { return Festa.faded }
+        return Festa.magenta
     }
 
     private func accessibilityLabel(for place: FestivalPlace) -> String {
@@ -218,19 +250,23 @@ private struct FestivalMapContent: View {
     }
 }
 
-private struct SearchBar: View {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+private struct TopBar: View {
     @Bindable var state: FestivalAppState
-    let location: LocationController
-    let resultCount: Int
     let showLegal: () -> Void
 
     var body: some View {
-        VStack(spacing: 8) {
+        HStack(spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
-                    .foregroundStyle(.secondary)
-                TextField("Street or theme", text: $state.searchText)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.7))
+                TextField(
+                    "",
+                    text: $state.searchText,
+                    prompt: Text("Street or theme").foregroundStyle(.white.opacity(0.55))
+                )
+                    .foregroundStyle(.white)
+                    .tint(Festa.gold)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .accessibilityIdentifier("festival.search")
@@ -239,83 +275,239 @@ private struct SearchBar: View {
                         state.searchText = ""
                     }
                     .labelStyle(.iconOnly)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.7))
                 }
-                Divider().frame(height: 24)
-                Menu {
-                    Picker("Filter", selection: $state.filter) {
-                        ForEach(FestivalFilter.allCases) { filter in
-                            Label(filter.title, systemImage: filter.icon).tag(filter)
-                        }
-                    }
-                    Divider()
-                    Button("Unofficial, privacy & terms", systemImage: "info.circle", action: showLegal)
-                } label: {
-                    Image(systemName: state.filter == .all ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill")
-                        .frame(width: 44, height: 44)
-                }
-                .accessibilityLabel("Filter: \(state.filter.title)")
-                .accessibilityIdentifier("festival.filter")
-
-                Button {
-                    location.locate()
-                } label: {
-                    Image(systemName: "location.fill")
-                        .frame(width: 44, height: 44)
-                }
-                .accessibilityLabel("Locate me")
-                .accessibilityIdentifier("festival.locate")
             }
-            .padding(.leading, 12)
-            .padding(.trailing, 2)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .padding(.horizontal, 14)
+            .frame(height: 46)
+            .background(Festa.inkFill, in: Capsule())
+            .overlay(Capsule().strokeBorder(Festa.hairline))
+            .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
 
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Label("\(resultCount)", systemImage: "party.popper.fill")
-                            .font(.subheadline.weight(.semibold))
-                            .accessibilityLabel("\(resultCount) streets")
-                        Spacer()
-                        if state.filter != .all || !state.searchText.isEmpty {
-                            Button("Clear all") { state.clearFilters() }
-                                .font(.subheadline.weight(.bold))
-                                .accessibilityIdentifier("festival.clearFilters")
-                        }
-                    }
-                    if state.filter != .all {
-                        Text(state.filter.title)
-                            .font(.subheadline.weight(.medium))
+            Menu {
+                Picker("Filter", selection: $state.filter) {
+                    ForEach(FestivalFilter.allCases) { filter in
+                        Label(filter.title, systemImage: filter.icon).tag(filter)
                     }
                 }
-                .padding(.horizontal, 6)
-            } else {
-                HStack {
-                    Label("\(resultCount) streets", systemImage: "party.popper.fill")
-                        .font(.subheadline.weight(.semibold))
-                    Spacer()
-                    if state.filter != .all || !state.searchText.isEmpty {
-                        Text(state.filter.title)
-                            .font(.caption.weight(.medium))
-                        Button("Clear all") { state.clearFilters() }
-                            .font(.caption.weight(.bold))
-                            .accessibilityIdentifier("festival.clearFilters")
-                    } else {
-                        Text("15–21 August")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .padding(.horizontal, 6)
+                Divider()
+                Button("Unofficial, privacy & terms", systemImage: "info.circle", action: showLegal)
+            } label: {
+                Image(systemName: "line.3.horizontal.decrease")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 46, height: 46)
+                    .background(state.filter == .all ? Festa.inkFill : Festa.magenta, in: Circle())
+                    .overlay(Circle().strokeBorder(Festa.hairline))
+                    .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
             }
+            .accessibilityLabel("Filter: \(state.filter.title)")
+            .accessibilityIdentifier("festival.filter")
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+}
+
+private struct InkIconButton: View {
+    let systemImage: String
+    let label: String
+    let identifier: String
+    var isDimmed = false
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(isDimmed ? .white.opacity(0.55) : .white)
+                .frame(width: 46, height: 46)
+                .background(Festa.inkFill, in: Circle())
+                .overlay(Circle().strokeBorder(Festa.hairline))
+                .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
+        }
+        .accessibilityLabel(label)
+        .accessibilityIdentifier(identifier)
+    }
+}
+
+private struct StatsBadge: View {
+    let total: Int
+    let favorites: Int
+    let visited: Int
+
+    var body: some View {
+        HStack(spacing: 10) {
+            stat("map.fill", total, .white)
+            if favorites > 0 { stat("star.fill", favorites, Festa.gold) }
+            if visited > 0 { stat("checkmark.circle.fill", visited, Festa.mint) }
+        }
+        .padding(.horizontal, 13)
+        .frame(height: 34)
+        .background(Festa.inkFill, in: Capsule())
+        .overlay(Capsule().strokeBorder(Festa.hairline))
+        .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(total) streets, \(favorites) favorites, \(visited) visited")
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+
+    private func stat(_ icon: String, _ count: Int, _ color: Color) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: icon)
+                .font(.system(size: 11, weight: .bold))
+                .foregroundStyle(color)
+            Text("\(count)")
+                .font(.system(.caption, design: .rounded, weight: .heavy))
+                .monospacedDigit()
+                .foregroundStyle(.white)
         }
     }
 }
 
-private struct SearchResults: View {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+private struct StreetGlyph: View {
+    let place: FestivalPlace
+    let color: Color
+    let tier: LabelTier
+    let visible: Bool
+    let isFavorite: Bool
+    let isVisited: Bool
+    let isSelected: Bool
+    let select: () -> Void
+
+    var body: some View {
+        Button(action: select) {
+            content
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!visible)
+        .accessibilityHidden(!visible)
+        .opacity(visible ? 1 : 0)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch tier {
+        case .near:
+            HStack(spacing: 6) {
+                NumberDot(number: place.number, color: color, size: 21, invertText: isFavorite)
+                Text(place.shortName)
+                    .font(.system(.caption, design: .rounded, weight: .bold))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                if isFavorite {
+                    Image(systemName: "star.fill")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(Festa.gold)
+                }
+                if isVisited {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 9, weight: .black))
+                        .foregroundStyle(Festa.mint)
+                }
+            }
+            .padding(.leading, 4)
+            .padding(.trailing, 9)
+            .padding(.vertical, 4)
+            .background(Festa.inkFill, in: Capsule())
+            .overlay(Capsule().strokeBorder(isSelected ? AnyShapeStyle(color) : AnyShapeStyle(Festa.hairline), lineWidth: isSelected ? 2 : 1))
+            .shadow(color: .black.opacity(0.3), radius: 3, y: 2)
+            .opacity(isVisited && !isSelected && !isFavorite ? 0.72 : 1)
+            .scaleEffect(isSelected ? 1.1 : 1)
+
+        case .mid, .far:
+            NumberDot(
+                number: place.number,
+                color: color,
+                size: tier == .mid ? 27 : 21,
+                invertText: isFavorite
+            )
+            .overlay(Circle().strokeBorder(.white, lineWidth: tier == .mid ? 2 : 1.5))
+            .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
+            .opacity(isVisited && !isSelected && !isFavorite ? 0.72 : 1)
+            .scaleEffect(isSelected ? 1.2 : 1)
+        }
+    }
+}
+
+private struct NumberDot: View {
+    let number: Int
+    let color: Color
+    let size: CGFloat
+    var invertText = false
+
+    var body: some View {
+        Text("\(number)")
+            .font(.system(size: size * 0.52, weight: .heavy, design: .rounded))
+            .monospacedDigit()
+            .foregroundStyle(invertText ? Festa.ink : .white)
+            .frame(width: size, height: size)
+            .background(color, in: Circle())
+    }
+}
+
+private struct EntranceMarker: View {
+    let place: FestivalPlace
+    let color: Color
+    let visible: Bool
+    let isFavorite: Bool
+    let isVisited: Bool
+    let isSelected: Bool
+    let select: () -> Void
+
+    var body: some View {
+        Button(action: select) {
+            ZStack(alignment: .topTrailing) {
+                EntranceArrow()
+                    .fill(isFavorite ? Festa.ink : .white)
+                    .frame(width: isSelected ? 18 : 16, height: isSelected ? 24 : 21)
+                    .rotationEffect(.degrees(place.entranceBearing))
+                    .frame(width: isSelected ? 42 : 36, height: isSelected ? 42 : 36)
+                    .background(color, in: Circle())
+                    .overlay(Circle().strokeBorder(.white, lineWidth: 2.5))
+                    .shadow(color: .black.opacity(0.3), radius: 3, y: 2)
+
+                if isVisited {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 8, weight: .black))
+                        .foregroundStyle(Festa.mint)
+                        .frame(width: 16, height: 16)
+                        .background(.white, in: Circle())
+                        .offset(x: 2, y: -2)
+                }
+            }
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!visible)
+        .accessibilityHidden(!visible)
+        .accessibilityValue("Official entrance, \(Int(place.entranceBearing.rounded())) degrees clockwise from north")
+        .opacity(visible ? 1 : 0)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+    }
+}
+
+private struct EntranceArrow: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: rect.midX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + rect.height * 0.38))
+        path.addLine(to: CGPoint(x: rect.minX + rect.width * 0.64, y: rect.minY + rect.height * 0.38))
+        path.addLine(to: CGPoint(x: rect.minX + rect.width * 0.64, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.minX + rect.width * 0.36, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.minX + rect.width * 0.36, y: rect.minY + rect.height * 0.38))
+        path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + rect.height * 0.38))
+        path.closeSubpath()
+        return path
+    }
+}
+
+private struct ResultsPanel: View {
     let places: [FestivalPlace]
-    let state: FestivalAppState
+    @Bindable var state: FestivalAppState
 
     private var groups: [(String, [FestivalPlace])] {
         Dictionary(grouping: places, by: \.groupingTitle)
@@ -324,254 +516,111 @@ private struct SearchResults: View {
     }
 
     var body: some View {
-        if places.isEmpty {
-            ContentUnavailableView.search(text: state.searchText)
-                .frame(maxWidth: .infinity)
-                .accessibilityIdentifier("results.empty")
-        } else {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 8) {
-                    ForEach(groups, id: \.0) { group in
-                        Text(group.0)
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(.secondary)
-                            .padding(.top, 4)
-                        ForEach(group.1) { place in
-                            Button {
-                                state.selectedPlaceID = place.id
-                                state.mapPosition = .camera(MapCamera(
-                                    centerCoordinate: place.entrance.coordinate,
-                                    distance: 520,
-                                    heading: 0,
-                                    pitch: 0
-                                ))
-                            } label: {
-                                resultLabel(for: place)
-                                .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("result.\(place.id)")
-                        }
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-            }
-            .accessibilityIdentifier("festival.results")
-        }
-    }
-
-    @ViewBuilder
-    private func resultLabel(for place: FestivalPlace) -> some View {
-        let icon = state.visitedIDs.contains(place.id)
-            ? "checkmark.circle.fill"
-            : place.hasOfficialEntrance ? "arrow.up.circle.fill" : "mappin.circle.fill"
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: icon)
-                        .rotationEffect(.degrees(
-                            state.visitedIDs.contains(place.id) || !place.hasOfficialEntrance
-                                ? 0 : place.entranceBearing
-                        ))
-                        .foregroundStyle(state.favoriteIDs.contains(place.id) ? .orange : .purple)
-                    Text(place.name).font(.headline)
-                    Spacer(minLength: 4)
-                    if state.favoriteIDs.contains(place.id) {
-                        Image(systemName: "star.fill").foregroundStyle(.orange)
-                    }
-                }
-                Text(place.theme).font(.body).foregroundStyle(.secondary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.vertical, 8)
-        } else {
-            HStack(spacing: 10) {
-                Image(systemName: icon)
-                    .rotationEffect(.degrees(
-                        state.visitedIDs.contains(place.id) || !place.hasOfficialEntrance
-                            ? 0 : place.entranceBearing
-                    ))
-                    .foregroundStyle(state.favoriteIDs.contains(place.id) ? .orange : .purple)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(place.name).font(.subheadline.weight(.semibold))
-                    Text(place.theme).font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                if state.favoriteIDs.contains(place.id) {
-                    Image(systemName: "star.fill").foregroundStyle(.orange)
-                }
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-            }
-        }
-    }
-}
-
-private struct MapFooter: View {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Bindable var state: FestivalAppState
-    let total: Int
-    let visiblePlaces: [FestivalPlace]
-    let select: (FestivalPlace) -> Void
-
-    var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 16) {
-                Label("\(total)", systemImage: "map.fill")
-                Label("\(state.favoriteIDs.count)", systemImage: "star.fill").foregroundStyle(.orange)
-                Label("\(state.visitedIDs.count)", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-                if !state.showLabels {
-                    Label("Entrance", systemImage: "arrow.up.circle.fill")
-                        .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                Text("\(places.count) streets")
+                    .font(.system(.subheadline, design: .rounded, weight: .heavy))
+                if state.filter != .all {
+                    Text(state.filter.title)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Festa.magenta)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Festa.magenta.opacity(0.13), in: Capsule())
                 }
                 Spacer()
-                Button {
-                    state.showLabels.toggle()
-                } label: {
-                    Label(state.showLabels ? "Labels on" : "Labels", systemImage: state.showLabels ? "number.square.fill" : "number.square")
-                        .font(.caption.bold())
-                        .padding(.horizontal, 10)
-                        .frame(minHeight: 44)
-                        .background(.thinMaterial, in: Capsule())
-                }
-                .accessibilityLabel(state.showLabels ? "Hide street labels" : "Show street labels")
-                .accessibilityIdentifier("festival.labels")
+                Button("Clear all") { state.clearFilters() }
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(Festa.magenta)
+                    .accessibilityIdentifier("festival.clearFilters")
             }
-            .font(.caption.weight(.semibold))
-            .padding(.leading, 16)
-            .padding(.trailing, 6)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
 
-            if state.showLabels {
-                Divider()
-                if visiblePlaces.isEmpty {
-                    Text("Move the map to see numbered streets")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                } else {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        LazyHStack(spacing: 8) {
-                            ForEach(visiblePlaces) { place in
-                                Button {
-                                    select(place)
-                                } label: {
-                                    ViewportLegendChip(
-                                        place: place,
-                                        isFavorite: state.favoriteIDs.contains(place.id),
-                                        isVisited: state.visitedIDs.contains(place.id)
-                                    )
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityIdentifier("legend.\(place.id)")
+            Divider()
+
+            if places.isEmpty {
+                ContentUnavailableView.search(text: state.searchText)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("results.empty")
+            } else {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 2) {
+                        ForEach(groups, id: \.0) { group in
+                            Text(group.0.uppercased())
+                                .font(.caption2.weight(.heavy))
+                                .foregroundStyle(.secondary)
+                                .padding(.top, 10)
+                                .padding(.bottom, 2)
+                            ForEach(group.1) { place in
+                                ResultRow(place: place, state: state)
                             }
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
                     }
-                    .accessibilityIdentifier("festival.visibleLegend")
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 10)
                 }
+                .accessibilityIdentifier("festival.results")
             }
         }
-        .frame(
-            height: state.showLabels
-                ? (dynamicTypeSize.isAccessibilitySize ? 190 : 116)
-                : 56,
-            alignment: .top
-        )
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 }
 
-private struct ViewportLegendChip: View {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+private struct ResultRow: View {
     let place: FestivalPlace
-    let isFavorite: Bool
-    let isVisited: Bool
+    let state: FestivalAppState
 
     private var color: Color {
-        if isFavorite { return .orange }
-        if isVisited { return .gray }
-        return .purple
+        if state.favoriteIDs.contains(place.id) { return Festa.gold }
+        if state.visitedIDs.contains(place.id) { return Festa.faded }
+        return Festa.magenta
     }
 
     var body: some View {
-        HStack(spacing: 8) {
-            Text("\(place.number)")
-                .font(.caption.bold().monospacedDigit())
-                .foregroundStyle(isFavorite ? .black : .white)
-                .frame(width: 28, height: 28)
-                .background(color, in: Circle())
-            VStack(alignment: .leading, spacing: 1) {
-                Text(place.shortName)
-                    .font(.caption.bold())
-                Text(place.theme)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+        Button {
+            state.selectedPlaceID = place.id
+            state.mapPosition = .camera(MapCamera(
+                centerCoordinate: place.entrance.coordinate,
+                distance: 520,
+                heading: 0,
+                pitch: 0
+            ))
+        } label: {
+            HStack(spacing: 12) {
+                NumberDot(
+                    number: place.number,
+                    color: color,
+                    size: 26,
+                    invertText: state.favoriteIDs.contains(place.id)
+                )
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(place.name)
+                        .font(.subheadline.weight(.semibold))
+                    Text(place.theme)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 4)
+                if state.favoriteIDs.contains(place.id) {
+                    Image(systemName: "star.fill")
+                        .font(.caption)
+                        .foregroundStyle(Festa.gold)
+                }
+                if state.visitedIDs.contains(place.id) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.caption)
+                        .foregroundStyle(Festa.mint)
+                }
+                Image(systemName: "chevron.right")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.tertiary)
             }
+            .padding(.vertical, 7)
+            .contentShape(Rectangle())
         }
-        .frame(width: dynamicTypeSize.isAccessibilitySize ? 280 : 190, alignment: .leading)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-    }
-}
-
-private struct MapNumberMarker: View {
-    let place: FestivalPlace
-    let color: Color
-    let usesDarkText: Bool
-
-    var body: some View {
-        Text("\(place.number)")
-            .font(.caption2.bold().monospacedDigit())
-            .foregroundStyle(usesDarkText ? .black : .white)
-            .frame(width: 30, height: 30)
-            .background(color, in: Circle())
-            .overlay(Circle().stroke(.white, lineWidth: 2))
-            .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
-            .frame(width: 44, height: 44)
-    }
-}
-
-private struct EntranceMarker: View {
-    let place: FestivalPlace
-    let isFavorite: Bool
-    let isVisited: Bool
-    let isSelected: Bool
-
-    var body: some View {
-        ZStack(alignment: .topTrailing) {
-            Image(systemName: place.hasOfficialEntrance ? "arrow.up" : "mappin")
-                .font(.system(size: isSelected ? 19 : 16, weight: .black))
-                .rotationEffect(.degrees(place.hasOfficialEntrance ? place.entranceBearing : 0))
-                .frame(width: isSelected ? 48 : 42, height: isSelected ? 48 : 42)
-                .foregroundStyle(isFavorite ? .black : .white)
-                .background(isFavorite ? Color.orange : isVisited ? Color(uiColor: .systemGray) : Color.purple, in: Circle())
-                .overlay(Circle().stroke(.white, lineWidth: 3))
-                .shadow(color: .black.opacity(0.25), radius: 3, y: 2)
-
-            if isFavorite {
-                Image(systemName: "star.fill")
-                    .font(.system(size: 9, weight: .black))
-                    .foregroundStyle(.orange)
-                    .frame(width: 18, height: 18)
-                    .background(.white, in: Circle())
-                    .offset(x: 3, y: -3)
-            }
-
-            if isVisited {
-                Image(systemName: "checkmark")
-                    .font(.system(size: 9, weight: .black))
-                    .foregroundStyle(.green)
-                    .frame(width: 18, height: 18)
-                    .background(.white, in: Circle())
-                    .offset(x: 3, y: isFavorite ? 17 : -3)
-            }
-        }
-        .frame(minWidth: 44, minHeight: 44)
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("result.\(place.id)")
     }
 }
 
@@ -586,6 +635,10 @@ private struct StreetDetail: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    ForEach(place.licensedPhotos) { photo in
+                        LicensedPhotoCard(photo: photo)
+                    }
+
                     VStack(alignment: .leading, spacing: 6) {
                         Text(place.theme).font(.title2.bold())
                         if let group = place.group {
@@ -676,6 +729,49 @@ private struct StreetDetail: View {
     }
 }
 
+private struct LicensedPhotoCard: View {
+    let photo: LicensedPhoto
+
+    private var image: UIImage? {
+        guard let url = Bundle.main.url(forResource: photo.fileName, withExtension: nil) else { return nil }
+        return UIImage(contentsOfFile: url.path)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Group {
+                if let image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                } else {
+                    ContentUnavailableView("Photo unavailable", systemImage: "photo")
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .frame(minHeight: 180)
+            .background(.quaternary)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+            Text(photo.caption)
+                .font(.subheadline)
+
+            HStack(spacing: 4) {
+                Text("Photo by")
+                Link(photo.author, destination: photo.sourceURL)
+                Text("·")
+                Link(photo.licenseName, destination: photo.licenseURL)
+                Text("· \(photo.modification)")
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("\(photo.caption) Photo by \(photo.author), \(photo.licenseName). \(photo.modification)")
+        .accessibilityIdentifier("licensed-photo.\(photo.fileName)")
+    }
+}
+
 private struct LegalNotice: View {
     @Environment(\.dismiss) private var dismiss
 
@@ -687,17 +783,18 @@ private struct LegalNotice: View {
                     Text("Information, routes, and entrances may change. Verify important details with the linked sources.")
                 }
                 Section("Privacy") {
-                    Text("No accounts, analytics, ads, tracking, or developer server. Location is used on your device only after you request it. Favorites, visits, and map state stay on your device.")
+                    Text("No accounts, analytics, ads, tracking, or developer server. When location permission is granted, location is used only on your device. Revoke it in Settings. Favorites, visits, and map state stay on your device; deleting the app erases them.")
                 }
                 Section("Rights & terms") {
-                    Text("The code is open source under MIT. Third-party names, marks, maps, and linked pages remain their owners' property. This app contains factual summaries and links, not official photos or copied long-form descriptions. Provided without warranty.")
+                    Text("The code is open source under MIT. Third-party names, marks, maps, photos, and linked pages remain their owners' property. Bundled photos are used under their listed licenses and attribution. This app contains factual summaries, not copied long-form descriptions. Provided without warranty.")
+                    Link("© OpenStreetMap contributors · ODbL", destination: URL(string: "https://www.openstreetmap.org/copyright")!)
                 }
                 Section("Open source") {
                     Link("GitHub repository", destination: URL(string: "https://github.com/denya/gracia-2026-unofficial")!)
                     Link("Full short terms", destination: URL(string: "https://github.com/denya/gracia-2026-unofficial/blob/main/PRIVACY_AND_TERMS.md")!)
                 }
             }
-            .navigationTitle("Gràcia Unofficial")
+            .navigationTitle("Gràcia 2026 Map")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

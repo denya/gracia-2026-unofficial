@@ -1,6 +1,6 @@
 {
-  "name": "Gràcia 2026 Unofficial",
-  "subtitle": "Mapa festiu independent",
+  "name": "Gràcia 2026: Unofficial Map",
+  "subtitle": "Guarniments, temes i accessos",
   "privacyPolicyUrl": "https://github.com/denya/gracia-2026-unofficial/blob/main/PRIVACY_AND_TERMS.md",
-  "privacyPolicyText": "Sense comptes, analítica, publicitat, seguiment ni servidor propi. La ubicació només s'utilitza al dispositiu quan es demana. Els favorits, carrers visitats, filtres i posició del mapa romanen al dispositiu."
+  "privacyPolicyText": "Sense comptes, analítica, publicitat, seguiment ni servidor propi. Amb permís, la ubicació només s'utilitza al dispositiu i es pot revocar a Configuració. Favorits, carrers visitats, filtres i posició romanen al dispositiu. El desenvolupador no rep dades. En esborrar l'app s'esborra l'estat desat."
 }

@@ -8,16 +8,26 @@
 
 /* Begin PBXBuildFile section */
 		00C729DE38165B92F0B7F954 /* GraciaMapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F63347E5A1C669B18FC3AF8 /* GraciaMapApp.swift */; };
+		0B6815B61B90BCFDBE81E1C3 /* berga.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9750CE6D1A8B997B04130761 /* berga.jpg */; };
 		136AE95A418711FFCC9C883C /* LocationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3C29DC8B28B79AC1BC8F40E /* LocationController.swift */; };
+		1A7AD936285EFFC66008BD14 /* verdi.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 34634A66A4A27B826B4685CC /* verdi.jpg */; };
+		1C36EE7E7313204691C99FF3 /* lluis-vives.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5C435B030D8BFD324CE4A936 /* lluis-vives.jpg */; };
 		20EEFBD899EFB276C3A10DFD /* FestivalMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E75A28227E0DB8D3BC4299C /* FestivalMapView.swift */; };
 		3DE4BDD29980A1EE68D0E344 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B2E119AB58ACD6DF4F19DECE /* Assets.xcassets */; };
+		48DAC4C30E95427F45F84FF4 /* placa-nord.jpg in Resources */ = {isa = PBXBuildFile; fileRef = ADC49A8F7BB1F25B7C58D71A /* placa-nord.jpg */; };
 		7B0111C49688740BE3E24165 /* FestivalPlace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD6A4C385E91E2EB4F92634 /* FestivalPlace.swift */; };
 		7EFC39CDEB896CEE0BDE43EE /* GraciaMapUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7900101D8331151168B2E593 /* GraciaMapUITests.swift */; };
 		91F84143BB0595B71E006490 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C1AF7C376A6EE491B6110A7D /* CoreLocation.framework */; };
 		95C91C1323A4C8193CE54E36 /* FestivalData.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D7E0AEAABF074A486A46EF2 /* FestivalData.json */; };
 		9D08B8BE15379A7519F4D4B1 /* FestivalAppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5114BA20E14C553140FEB188 /* FestivalAppState.swift */; };
+		9E5AD1667CDF92E4A2CD76DC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EE25C4A42503813212BD18A0 /* PrivacyInfo.xcprivacy */; };
+		AEFB077027C9A00D7D7F157B /* joan-blanques-baix-tot.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2254A5EA56DB304F38097731 /* joan-blanques-baix-tot.jpg */; };
 		B45BB30EDADCDB0F6DEA17D9 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2D7592220778F0AEFA0894D /* MapKit.framework */; };
+		CB19B5856C69F3C6B82D785C /* travessia-sant-antoni.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FF34F9DEB0DD6D8FC9120E72 /* travessia-sant-antoni.jpg */; };
 		D6DFC2B36BF70DC0B01477D9 /* GraciaMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */; };
+		DD8DB471469238524188D9F2 /* sant-miquel.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 152707940608134C33193680 /* sant-miquel.jpg */; };
+		F73424BF3363F49BE4C66415 /* poble-gitano.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 32999B8A2A7FDF7BA30B27F8 /* poble-gitano.jpg */; };
+		F7CB5E4FA4C21DBBB777A32E /* providencia.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A25A15A6D439212CD22E5FC0 /* providencia.jpg */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -38,6 +48,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		152707940608134C33193680 /* sant-miquel.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "sant-miquel.jpg"; sourceTree = "<group>"; };
+		2254A5EA56DB304F38097731 /* joan-blanques-baix-tot.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "joan-blanques-baix-tot.jpg"; sourceTree = "<group>"; };
+		32999B8A2A7FDF7BA30B27F8 /* poble-gitano.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "poble-gitano.jpg"; sourceTree = "<group>"; };
+		34634A66A4A27B826B4685CC /* verdi.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = verdi.jpg; sourceTree = "<group>"; };
 		3CD05D40309BD29F0A354A7B /* GraciaMapTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GraciaMapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F43FE9F2A9A85A17B61553A /* GraciaMapUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GraciaMapUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapTests.swift; sourceTree = "<group>"; };
@@ -45,14 +59,20 @@
 		4E24BDC348A182F12078A123 /* GraciaMap.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GraciaMap.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4F63347E5A1C669B18FC3AF8 /* GraciaMapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapApp.swift; sourceTree = "<group>"; };
 		5114BA20E14C553140FEB188 /* FestivalAppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalAppState.swift; sourceTree = "<group>"; };
+		5C435B030D8BFD324CE4A936 /* lluis-vives.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "lluis-vives.jpg"; sourceTree = "<group>"; };
 		5E75A28227E0DB8D3BC4299C /* FestivalMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalMapView.swift; sourceTree = "<group>"; };
 		7900101D8331151168B2E593 /* GraciaMapUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapUITests.swift; sourceTree = "<group>"; };
 		8CD6A4C385E91E2EB4F92634 /* FestivalPlace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalPlace.swift; sourceTree = "<group>"; };
+		9750CE6D1A8B997B04130761 /* berga.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = berga.jpg; sourceTree = "<group>"; };
+		A25A15A6D439212CD22E5FC0 /* providencia.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = providencia.jpg; sourceTree = "<group>"; };
 		A2D7592220778F0AEFA0894D /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
+		ADC49A8F7BB1F25B7C58D71A /* placa-nord.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "placa-nord.jpg"; sourceTree = "<group>"; };
 		B2E119AB58ACD6DF4F19DECE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C1AF7C376A6EE491B6110A7D /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
 		D3C29DC8B28B79AC1BC8F40E /* LocationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationController.swift; sourceTree = "<group>"; };
 		D6652026521A4CE76ED537A9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		EE25C4A42503813212BD18A0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FF34F9DEB0DD6D8FC9120E72 /* travessia-sant-antoni.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "travessia-sant-antoni.jpg"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -118,6 +138,22 @@
 			path = GraciaMap;
 			sourceTree = "<group>";
 		};
+		4A17B8BAAD4CB299AFD45FFA /* Photos */ = {
+			isa = PBXGroup;
+			children = (
+				9750CE6D1A8B997B04130761 /* berga.jpg */,
+				2254A5EA56DB304F38097731 /* joan-blanques-baix-tot.jpg */,
+				5C435B030D8BFD324CE4A936 /* lluis-vives.jpg */,
+				ADC49A8F7BB1F25B7C58D71A /* placa-nord.jpg */,
+				32999B8A2A7FDF7BA30B27F8 /* poble-gitano.jpg */,
+				A25A15A6D439212CD22E5FC0 /* providencia.jpg */,
+				152707940608134C33193680 /* sant-miquel.jpg */,
+				FF34F9DEB0DD6D8FC9120E72 /* travessia-sant-antoni.jpg */,
+				34634A66A4A27B826B4685CC /* verdi.jpg */,
+			);
+			path = Photos;
+			sourceTree = "<group>";
+		};
 		6054E2DE71B20A688848FE5A /* Features */ = {
 			isa = PBXGroup;
 			children = (
@@ -149,6 +185,8 @@
 			children = (
 				B2E119AB58ACD6DF4F19DECE /* Assets.xcassets */,
 				4D7E0AEAABF074A486A46EF2 /* FestivalData.json */,
+				EE25C4A42503813212BD18A0 /* PrivacyInfo.xcprivacy */,
+				4A17B8BAAD4CB299AFD45FFA /* Photos */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -264,6 +302,16 @@
 			files = (
 				3DE4BDD29980A1EE68D0E344 /* Assets.xcassets in Resources */,
 				95C91C1323A4C8193CE54E36 /* FestivalData.json in Resources */,
+				9E5AD1667CDF92E4A2CD76DC /* PrivacyInfo.xcprivacy in Resources */,
+				0B6815B61B90BCFDBE81E1C3 /* berga.jpg in Resources */,
+				AEFB077027C9A00D7D7F157B /* joan-blanques-baix-tot.jpg in Resources */,
+				1C36EE7E7313204691C99FF3 /* lluis-vives.jpg in Resources */,
+				48DAC4C30E95427F45F84FF4 /* placa-nord.jpg in Resources */,
+				F73424BF3363F49BE4C66415 /* poble-gitano.jpg in Resources */,
+				F7CB5E4FA4C21DBBB777A32E /* providencia.jpg in Resources */,
+				DD8DB471469238524188D9F2 /* sant-miquel.jpg in Resources */,
+				CB19B5856C69F3C6B82D785C /* travessia-sant-antoni.jpg in Resources */,
+				1A7AD936285EFFC66008BD14 /* verdi.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

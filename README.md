@@ -1,4 +1,4 @@
-# Gràcia 2026 Unofficial
+# Gràcia 2026: Unofficial Map
 
 An independent, open-source iPhone map for the 23 decorated spaces at Festa Major de Gràcia 2026.
 
@@ -14,7 +14,7 @@ This project is unofficial and is not affiliated with the Fundació Festa Major 
 - Dynamic Type, increased contrast, light/dark mode, and VoiceOver labels
 - No accounts, analytics, ads, tracking, backend, or background location
 
-The app bundles factual festival data and independent short summaries. It links to source coverage and commission pages, but does not redistribute official photos, the official PDF, or copied long-form descriptions.
+The app bundles factual festival data, independent short summaries, and nine documentary photos by KRLS under CC BY 4.0 with per-photo source and license links. It does not redistribute betevé/Fundació photos, the official PDF, or copied long-form descriptions.
 
 ## Build
 

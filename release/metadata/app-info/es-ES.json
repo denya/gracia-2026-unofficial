@@ -1,6 +1,6 @@
 {
-  "name": "Gràcia 2026 Unofficial",
-  "subtitle": "Mapa festivo independiente",
+  "name": "Gràcia 2026: Unofficial Map",
+  "subtitle": "Decoración, temas y accesos",
   "privacyPolicyUrl": "https://github.com/denya/gracia-2026-unofficial/blob/main/PRIVACY_AND_TERMS.md",
-  "privacyPolicyText": "Sin cuentas, analítica, publicidad, seguimiento ni servidor propio. La ubicación solo se usa en el dispositivo cuando se solicita. Favoritos, calles visitadas, filtros y posición del mapa permanecen en el dispositivo."
+  "privacyPolicyText": "Sin cuentas, analítica, publicidad, seguimiento ni servidor propio. Con permiso, la ubicación solo se usa en el dispositivo y puede revocarse en Ajustes. Favoritos, calles visitadas, filtros y posición permanecen en el dispositivo. El desarrollador no recibe datos. Al borrar la app se borra el estado guardado."
 }

@@ -17,6 +17,23 @@ struct GeoPoint: Codable, Hashable {
     }
 }
 
+struct LicensedPhoto: Codable, Hashable, Identifiable {
+    let fileName: String
+    let caption: String
+    let author: String
+    let sourceURL: URL
+    let licenseName: String
+    let licenseURL: URL
+    let modification: String
+
+    var id: String { fileName }
+
+    var isValid: Bool {
+        !fileName.isEmpty && !caption.isEmpty && !author.isEmpty
+            && !licenseName.isEmpty && !modification.isEmpty
+    }
+}
+
 struct FestivalPlace: Codable, Hashable, Identifiable {
     let id: String
     let number: Int
@@ -25,6 +42,7 @@ struct FestivalPlace: Codable, Hashable, Identifiable {
     let theme: String
     let group: String?
     let description: String?
+    let photos: [LicensedPhoto]?
     let officialURL: URL?
     let communityURL: URL?
     let visitorNote: String?
@@ -37,12 +55,15 @@ struct FestivalPlace: Codable, Hashable, Identifiable {
     let hasOfficialEntrance: Bool
 
     var groupingTitle: String { group ?? theme }
+    var licensedPhotos: [LicensedPhoto] { photos ?? [] }
 
     var isValid: Bool {
         !id.isEmpty && (1...23).contains(number) && !shortName.isEmpty
             && path.count >= 2 && path.allSatisfy(\.isValid)
             && (area == nil || (area?.count ?? 0) >= 4 && area?.allSatisfy(\.isValid) == true)
-            && labelCoordinate.isValid && entrance.isValid && entranceBearing.isFinite
+            && labelCoordinate.isValid && entrance.isValid
+            && entranceBearing.isFinite && (0..<360).contains(entranceBearing)
+            && licensedPhotos.allSatisfy(\.isValid)
     }
 
     func matches(_ query: String) -> Bool {

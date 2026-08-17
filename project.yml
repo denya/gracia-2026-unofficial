@@ -17,6 +17,8 @@ targets:
     resources:
       - GraciaMap/Resources/Assets.xcassets
       - GraciaMap/Resources/FestivalData.json
+      - GraciaMap/Resources/PrivacyInfo.xcprivacy
+      - GraciaMap/Resources/Photos
     dependencies:
       - sdk: MapKit.framework
       - sdk: CoreLocation.framework
