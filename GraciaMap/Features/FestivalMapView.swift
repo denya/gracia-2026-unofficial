@@ -28,18 +28,18 @@ private enum LabelTier: Equatable {
 struct FestivalMapView: View {
     @State private var state: FestivalAppState
     @State private var location = LocationController()
-    private let catalogResult: Result<FestivalCatalog, Error>
+    private let datasetResult: Result<DatasetStore, Error>
 
     init() {
         let arguments = ProcessInfo.processInfo.arguments
         _state = State(initialValue: FestivalAppState(reset: arguments.contains("-reset-state")))
-        catalogResult = Result { try FestivalCatalog.load() }
+        datasetResult = Result { try DatasetStore() }
     }
 
     var body: some View {
-        switch catalogResult {
-        case .success(let catalog):
-            FestivalMapContent(catalog: catalog, state: state, location: location)
+        switch datasetResult {
+        case .success(let dataset):
+            FestivalMapContent(dataset: dataset, state: state, location: location)
         case .failure(let error):
             ContentUnavailableView(
                 "Map unavailable",
@@ -55,11 +55,14 @@ struct FestivalMapView: View {
 private struct FestivalMapContent: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    let catalog: FestivalCatalog
+    @Environment(\.scenePhase) private var scenePhase
+    @Bindable var dataset: DatasetStore
     @Bindable var state: FestivalAppState
     @Bindable var location: LocationController
     @State private var tier = LabelTier(distance: 1_600)
     @State private var showsLegal = false
+
+    private var catalog: FestivalCatalog { dataset.catalog }
 
     private var visiblePlaces: [FestivalPlace] {
         state.filteredPlaces(catalog.places)
@@ -203,7 +206,7 @@ private struct FestivalMapContent: View {
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showsLegal) {
-            LegalNotice()
+            LegalNotice(dataset: dataset)
         }
         .alert(
             "Location unavailable",
@@ -229,8 +232,15 @@ private struct FestivalMapContent: View {
                 pitch: 0
             ))
         }
-        .task {
+        .task(id: catalog.dataVersion) {
             state.reconcile(validIDs: Set(catalog.places.map(\.id)))
+        }
+        .task(id: scenePhase) {
+            if scenePhase == .active {
+                await dataset.checkForUpdates()
+            } else if scenePhase == .background {
+                dataset.cancelCheck()
+            }
         }
     }
 
@@ -774,6 +784,7 @@ private struct LicensedPhotoCard: View {
 
 private struct LegalNotice: View {
     @Environment(\.dismiss) private var dismiss
+    @Bindable var dataset: DatasetStore
 
     var body: some View {
         NavigationStack {
@@ -789,8 +800,32 @@ private struct LegalNotice: View {
                     Text("The code is open source under MIT. Third-party names, marks, maps, photos, and linked pages remain their owners' property. Bundled photos are used under their listed licenses and attribution. This app contains factual summaries, not copied long-form descriptions. Provided without warranty.")
                     Link("© OpenStreetMap contributors · ODbL", destination: URL(string: "https://www.openstreetmap.org/copyright")!)
                 }
+                #if REMOTE_DATASET_UPDATES
+                Section {
+                    LabeledContent("Bundled version", value: "\(dataset.bundledCatalog.dataVersion)")
+                        .accessibilityIdentifier("dataUpdates.bundledVersion")
+                    LabeledContent(
+                        "Current version",
+                        value: "\(dataset.catalog.dataVersion) · \(dataset.source.rawValue)"
+                    )
+                    .accessibilityIdentifier("dataUpdates.currentVersion")
+                    DatasetStatusRow(status: dataset.status)
+                        .accessibilityIdentifier("dataUpdates.status")
+                    Button("Check for Updates") {
+                        Task { await dataset.checkForUpdates() }
+                    }
+                    .disabled(dataset.isChecking)
+                    .accessibilityIdentifier("dataUpdates.check")
+                } header: {
+                    Text("Data updates")
+                } footer: {
+                    Text("Updates are checked only while the app is open and use no account or app identifier. © 2026 Denis Moskalets")
+                        .accessibilityIdentifier("dataUpdates.footer")
+                }
+                #endif
                 Section("Open source") {
                     Link("GitHub repository", destination: URL(string: "https://github.com/denya/gracia-2026-unofficial")!)
+                        .accessibilityIdentifier("legal.github")
                     Link("Full short terms", destination: URL(string: "https://github.com/denya/gracia-2026-unofficial/blob/main/PRIVACY_AND_TERMS.md")!)
                 }
             }
@@ -801,9 +836,42 @@ private struct LegalNotice: View {
                     Button("Done") { dismiss() }
                 }
             }
+            #if REMOTE_DATASET_UPDATES
+            .onChange(of: dataset.status) { oldStatus, newStatus in
+                guard newStatus != .idle else { return }
+                let message = if oldStatus == .updateAvailable && newStatus == .upToDate {
+                    "Update installed, now version \(dataset.catalog.dataVersion)"
+                } else if newStatus == .upToDate {
+                    "Up to date, version \(dataset.catalog.dataVersion)"
+                } else {
+                    newStatus.message
+                }
+                UIAccessibility.post(notification: .announcement, argument: message)
+            }
+            #endif
         }
     }
 }
+
+#if REMOTE_DATASET_UPDATES
+private struct DatasetStatusRow: View {
+    let status: DatasetUpdateStatus
+
+    var body: some View {
+        HStack(spacing: 10) {
+            if status == .checking || status == .updateAvailable {
+                ProgressView()
+            } else {
+                Image(systemName: status == .idle ? "circle.dashed" : status == .failed ? "exclamationmark.circle" : "checkmark.circle")
+                    .foregroundStyle(.secondary)
+            }
+            Text(status.message)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.updatesFrequently)
+    }
+}
+#endif
 
 private struct StateButton: View {
     let title: String

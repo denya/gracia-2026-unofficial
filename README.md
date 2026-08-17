@@ -12,7 +12,8 @@ This project is unofficial and is not affiliated with the Fundació Festa Major 
 - Search by street, theme, shared group, or independent summary
 - Favorites, visited streets, and complete map-state restoration
 - Dynamic Type, increased contrast, light/dark mode, and VoiceOver labels
-- No accounts, analytics, ads, tracking, backend, or background location
+- No accounts, analytics, ads, tracking, background location, or background transfer
+- Optional versioned public dataset checks in Debug; Release remains bundled-only behind `REMOTE_DATASET_UPDATES`
 
 The app bundles factual festival data, independent short summaries, and nine documentary photos by KRLS under CC BY 4.0 with per-photo source and license links. It does not redistribute betevé/Fundació photos, the official PDF, or copied long-form descriptions.
 
@@ -28,6 +29,8 @@ xcodebuild -project GraciaMap.xcodeproj -scheme GraciaMap -destination 'platform
 ```
 
 Acceptance scenarios live in `docs/user-scenarios.md`.
+
+Remote dataset protocol, cache behavior, publication, and rollback are documented in `docs/versioned-remote-dataset.md`, `docs/versioned-remote-dataset-architecture.md`, and `deployment/README.md`.
 
 ## Privacy, terms, and sources
 

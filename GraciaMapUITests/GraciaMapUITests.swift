@@ -18,6 +18,11 @@ final class GraciaMapUITests: XCTestCase {
         labels.tap()
         XCTAssertNotEqual(labels.label, initialLabelsAction)
 
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        XCTAssertNotEqual(labels.label, initialLabelsAction)
+
         search.tap()
         search.typeText("anells")
 
@@ -59,6 +64,30 @@ final class GraciaMapUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Privacy"].exists)
         XCTAssertTrue(app.staticTexts["Rights & terms"].exists)
         XCTAssertTrue(app.links["© OpenStreetMap contributors · ODbL"].exists)
+
+        let checkUpdates = app.buttons["dataUpdates.check"]
+        for _ in 0..<3 where !checkUpdates.exists { app.swipeUp() }
+        XCTAssertTrue(checkUpdates.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Data updates"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["dataUpdates.bundledVersion"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["dataUpdates.currentVersion"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["dataUpdates.status"].exists)
+        expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: checkUpdates)
+        waitForExpectations(timeout: 15)
+        checkUpdates.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["dataUpdates.status"].exists)
+        let versionsScreenshot = XCTAttachment(screenshot: app.screenshot())
+        versionsScreenshot.name = "data-updates-versions"
+        versionsScreenshot.lifetime = .keepAlways
+        add(versionsScreenshot)
+
+        app.swipeUp()
+        XCTAssertTrue(app.descendants(matching: .any)["dataUpdates.footer"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.links["legal.github"].waitForExistence(timeout: 5))
+        let footerScreenshot = XCTAttachment(screenshot: app.screenshot())
+        footerScreenshot.name = "data-updates-footer"
+        footerScreenshot.lifetime = .keepAlways
+        add(footerScreenshot)
 
         app.buttons["Done"].tap()
         let photoSearch = app.textFields["festival.search"]
