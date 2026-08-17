@@ -5,11 +5,14 @@ Feature worktree base: `843e43d76e6f8f0c7fbac1acb93c74a3cfeea7f2`
 
 ## Automated tests
 
-- iPhone 17 Pro Max Debug unit/chaos: 9 passed, 0 failed.
+- iPhone 17 Pro Max Debug unit/chaos: 9 passed, 0 failed before integration review.
 - Dedicated iPhone 17 Pro Max Debug UI/E2E: 1 passed, 0 failed.
 - Dedicated iPhone 17e Debug full run: 9 unit/chaos + 1 UI/E2E passed, 0 failed.
+- Coordinator integration review: 12 unit/chaos + 1 UI/E2E passed, 0 failed on the exclusive iPhone 17e; Release simulator build succeeded.
 - UI/E2E covers map state, background/foreground, cold relaunch, manual checking, displayed versions/provenance, GitHub, copyright, and the existing photo/legal flow.
-- Chaos coverage includes offline, timeout, truncated and partial JSON, corrupt cache, downgrade, unknown schema, unsafe URLs, out-of-Gràcia geometry, entrance-count drift, concurrent checks, repeated foreground checks, `304` with and without ETag, `404`, `500`, mid-download failure, and cancellation after atomic write before in-memory promotion.
+- Chaos coverage includes offline, timeout, truncated and partial JSON, corrupt cache, downgrade, unknown schema, unsafe URLs, out-of-Gràcia geometry, entrance-count drift, exact bundled media/source-reference binding, declared and streamed oversized bodies, concurrent checks, cancel-immediate-restart, repeated foreground checks, `304` with and without ETag, `404`, `500`, mid-download failure, and cancellation after atomic write before in-memory promotion.
+
+The coordinator review also made the observable store SwiftUI-owned, removed cache-directory setup from disabled builds, disclosed the public endpoint in-app, and made publication paths/version/digest derive from the validated manifest.
 
 The initially shared iPhone 17e result was discarded because another task launched `org.gracia2026.agenda.prototype` on the same simulator during the labels tap. The strict unchanged assertion passed on a newly created exclusive iPhone 17e, followed by a clean full-suite pass.
 

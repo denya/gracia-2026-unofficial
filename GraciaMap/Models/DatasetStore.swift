@@ -49,6 +49,7 @@ enum DatasetSource: String {
 enum DatasetError: LocalizedError {
     case invalidManifest
     case invalidResponse(Int)
+    case bodyTooLarge
     case digestMismatch
     case versionMismatch
     case missingCacheDirectory
@@ -57,6 +58,7 @@ enum DatasetError: LocalizedError {
         switch self {
         case .invalidManifest: "The update manifest is invalid."
         case .invalidResponse(let status): "The update server returned HTTP \(status)."
+        case .bodyTooLarge: "The update server returned more data than this app accepts."
         case .digestMismatch: "The downloaded data did not match its published digest."
         case .versionMismatch: "The downloaded data version did not match its manifest."
         case .missingCacheDirectory: "The app's data directory is unavailable."
@@ -66,6 +68,8 @@ enum DatasetError: LocalizedError {
 
 struct DatasetClient {
     static let productionManifestURL = URL(string: "https://data.denyamsk.ru/gracia2026/manifest.json")!
+    static let maximumManifestBytes = 16 * 1_024
+    static let maximumPayloadBytes = 1_024 * 1_024
 
     let manifestURL: URL
     let session: URLSession
@@ -87,8 +91,8 @@ struct DatasetClient {
         var request = URLRequest(url: manifestURL)
         request.cachePolicy = .reloadIgnoringLocalCacheData
         if let etag { request.setValue(etag, forHTTPHeaderField: "If-None-Match") }
-        let (data, response) = try await session.data(for: request)
-        let status = try statusCode(response)
+        let (data, response) = try await data(for: request, maximumBytes: Self.maximumManifestBytes)
+        let status = response.statusCode
         if status == 304 {
             guard etag != nil else { throw DatasetError.invalidResponse(status) }
             return .notModified
@@ -96,22 +100,36 @@ struct DatasetClient {
         guard status == 200 else { throw DatasetError.invalidResponse(status) }
         return .modified(
             try JSONDecoder().decode(DatasetManifest.self, from: data),
-            etag: (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "ETag")
+            etag: response.value(forHTTPHeaderField: "ETag")
         )
     }
 
     func payload(from url: URL) async throws -> Data {
-        let (data, response) = try await session.data(from: url)
-        let status = try statusCode(response)
+        let request = URLRequest(url: url)
+        let (data, response) = try await data(for: request, maximumBytes: Self.maximumPayloadBytes)
+        let status = response.statusCode
         guard status == 200 else { throw DatasetError.invalidResponse(status) }
         return data
     }
 
-    private func statusCode(_ response: URLResponse) throws -> Int {
+    private func data(for request: URLRequest, maximumBytes: Int) async throws -> (Data, HTTPURLResponse) {
+        let (bytes, response) = try await session.bytes(for: request)
         guard let response = response as? HTTPURLResponse else {
             throw DatasetError.invalidResponse(0)
         }
-        return response.statusCode
+        if response.expectedContentLength > maximumBytes {
+            throw DatasetError.bodyTooLarge
+        }
+
+        var data = Data()
+        if response.expectedContentLength > 0 {
+            data.reserveCapacity(min(Int(response.expectedContentLength), maximumBytes))
+        }
+        for try await byte in bytes {
+            guard data.count < maximumBytes else { throw DatasetError.bodyTooLarge }
+            data.append(byte)
+        }
+        return (data, response)
     }
 }
 
@@ -133,7 +151,7 @@ final class DatasetStore {
 
     @ObservationIgnored private let enabled: Bool
     @ObservationIgnored private let client: DatasetClient
-    @ObservationIgnored private let cacheURL: URL
+    @ObservationIgnored private let cacheURL: URL?
     @ObservationIgnored private let allowedPhotoNames: Set<String>
     @ObservationIgnored private let afterWrite: () async throws -> Void
     @ObservationIgnored private var checkTask: Task<Void, Never>?
@@ -152,17 +170,17 @@ final class DatasetStore {
         catalog = bundledCatalog
         self.enabled = enabled
         self.client = client
-        self.cacheURL = try cacheURL ?? Self.defaultCacheURL()
+        self.cacheURL = enabled ? try cacheURL ?? Self.defaultCacheURL() : nil
         self.afterWrite = afterWrite
         allowedPhotoNames = Set(bundledCatalog.places.flatMap(\.licensedPhotos).map(\.fileName))
 
-        guard enabled, let cachedData = try? Data(contentsOf: self.cacheURL) else { return }
+        guard enabled, let cacheURL = self.cacheURL, let cachedData = try? Data(contentsOf: cacheURL) else { return }
         if let cached = try? FestivalCatalog.decode(cachedData, allowedPhotoNames: allowedPhotoNames),
            cached.dataVersion >= bundledCatalog.dataVersion {
             catalog = cached
             source = .downloaded
         } else {
-            try? FileManager.default.removeItem(at: self.cacheURL)
+            try? FileManager.default.removeItem(at: cacheURL)
         }
     }
 
@@ -181,7 +199,7 @@ final class DatasetStore {
         checkID = id
         let task = Task { [weak self] in
             guard let self else { return }
-            await self.performCheck()
+            await self.performCheck(id: id)
         }
         checkTask = task
         await task.value
@@ -198,22 +216,22 @@ final class DatasetStore {
         if isChecking { status = .idle }
     }
 
-    private func performCheck() async {
-        status = .checking
+    private func performCheck(id: UUID) async {
+        setStatus(.checking, for: id)
         do {
             let response = try await client.manifest(ifNoneMatch: manifestETag)
             guard case .modified(let manifest, let etag) = response else {
-                status = .upToDate
+                setStatus(.upToDate, for: id)
                 return
             }
             let payloadURL = try manifest.payloadURL(relativeTo: client.manifestURL)
             guard manifest.dataVersion > catalog.dataVersion else {
                 manifestETag = etag
-                status = .upToDate
+                setStatus(.upToDate, for: id)
                 return
             }
 
-            status = .updateAvailable
+            setStatus(.updateAvailable, for: id)
             let data = try await client.payload(from: payloadURL)
             try Task.checkCancellation()
             guard Self.sha256(data) == manifest.sha256 else {
@@ -221,10 +239,12 @@ final class DatasetStore {
             }
             let candidate = try FestivalCatalog.decode(data, allowedPhotoNames: allowedPhotoNames)
             guard candidate.schemaVersion == manifest.schemaVersion,
-                  candidate.dataVersion == manifest.dataVersion else {
+                  candidate.dataVersion == manifest.dataVersion,
+                  candidate.hasTrustedReferences(matching: bundledCatalog) else {
                 throw DatasetError.versionMismatch
             }
 
+            guard let cacheURL else { throw DatasetError.missingCacheDirectory }
             try FileManager.default.createDirectory(
                 at: cacheURL.deletingLastPathComponent(),
                 withIntermediateDirectories: true
@@ -232,15 +252,21 @@ final class DatasetStore {
             try data.write(to: cacheURL, options: .atomic)
             try await afterWrite()
             try Task.checkCancellation()
+            guard checkID == id else { throw CancellationError() }
             catalog = candidate
             source = .downloaded
             manifestETag = etag
-            status = .upToDate
+            setStatus(.upToDate, for: id)
         } catch is CancellationError {
-            status = .idle
+            setStatus(.idle, for: id)
         } catch {
-            status = .failed
+            setStatus(.failed, for: id)
         }
+    }
+
+    private func setStatus(_ newStatus: DatasetUpdateStatus, for id: UUID) {
+        guard checkID == id else { return }
+        status = newStatus
     }
 
     nonisolated static func sha256(_ data: Data) -> String {

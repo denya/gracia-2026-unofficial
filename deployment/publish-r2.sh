@@ -6,18 +6,31 @@ bucket="denyamsk-public-bucket"
 prefix="gracia2026"
 payload="$root/GraciaMap/Resources/FestivalData.json"
 manifest="$root/deployment/manifest.json"
-expected_sha="89f5695a36bd943d3614cd164ebc07c34b38941299c67cf42d96c9dab7725d98"
+validate_manifest() {
+    jq -e '.schemaVersion == 1
+        and (.dataVersion | type == "number" and . > 0 and floor == .)
+        and (.payload == ("datasets/" + (.dataVersion | tostring) + ".json"))
+        and (.sha256 | test("^[0-9a-f]{64}$"))' "$1" >/dev/null
+}
+
+validate_manifest "$manifest"
+manifest_schema=$(jq -r '.schemaVersion' "$manifest")
+data_version=$(jq -r '.dataVersion' "$manifest")
+payload_path=$(jq -r '.payload' "$manifest")
+expected_sha=$(jq -r '.sha256' "$manifest")
+test "$(jq -r '.schemaVersion' "$payload")" = "$manifest_schema"
+test "$(jq -r '.dataVersion' "$payload")" = "$data_version"
 actual_sha=$(shasum -a 256 "$payload" | awk '{print $1}')
 
 test "$actual_sha" = "$expected_sha" || {
-    echo "Payload digest changed; update deployment/manifest.json and this script." >&2
+    echo "Payload digest changed; update deployment/manifest.json." >&2
     exit 1
 }
 
 if test "${1:-}" = "--dry-run"; then
     dry_dir=$(mktemp -d)
     trap 'rm -rf "$dry_dir"' EXIT
-    wrangler r2 object put "$bucket/$prefix/datasets/1.json" --file "$payload" --content-type application/json --cache-control "public, max-age=31536000, immutable, no-transform" --local --persist-to "$dry_dir"
+    wrangler r2 object put "$bucket/$prefix/$payload_path" --file "$payload" --content-type application/json --cache-control "public, max-age=31536000, immutable, no-transform" --local --persist-to "$dry_dir"
     wrangler r2 object put "$bucket/$prefix/manifest.json" --file "$manifest" --content-type application/json --cache-control "public, max-age=0, must-revalidate, no-transform" --local --persist-to "$dry_dir"
     echo "R2 dry run passed for $bucket/$prefix."
     exit 0
@@ -33,7 +46,7 @@ trap cleanup_files EXIT
 
 publish_manifest() {
     manifest_file=$1
-    jq -e '.schemaVersion == 1 and (.dataVersion | type == "number") and (.payload | test("^datasets/[1-9][0-9]*\\.json$")) and (.sha256 | test("^[0-9a-f]{64}$"))' "$manifest_file" >/dev/null
+    validate_manifest "$manifest_file"
     rollback_payload=$(jq -r '.payload' "$manifest_file")
     rollback_sha=$(jq -r '.sha256' "$manifest_file")
     manifest_probe=$(mktemp)
@@ -57,7 +70,7 @@ test "${1:-}" = "--publish" || {
     exit 2
 }
 
-payload_url="https://data.denyamsk.ru/$prefix/datasets/1.json"
+payload_url="https://data.denyamsk.ru/$prefix/$payload_path"
 payload_probe=$(mktemp)
 payload_status=$(curl --silent --show-error --output "$payload_probe" --write-out '%{http_code}' "$payload_url" || true)
 case "$payload_status" in
@@ -69,7 +82,7 @@ case "$payload_status" in
         }
         ;;
     404)
-        wrangler r2 object put "$bucket/$prefix/datasets/1.json" --file "$payload" --content-type application/json --cache-control "public, max-age=31536000, immutable, no-transform" --remote
+        wrangler r2 object put "$bucket/$prefix/$payload_path" --file "$payload" --content-type application/json --cache-control "public, max-age=31536000, immutable, no-transform" --remote
         ;;
     *)
         echo "Could not safely verify immutable $payload_url (HTTP $payload_status)." >&2

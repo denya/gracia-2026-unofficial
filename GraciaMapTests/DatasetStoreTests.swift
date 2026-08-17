@@ -226,6 +226,64 @@ final class DatasetStoreTests: XCTestCase {
         }
     }
 
+    func testRemoteTrustBoundaryRejectsReferenceAndAttributionRewrites() throws {
+        let bundled = try FestivalCatalog.load(bundle: .main)
+        let mutations: [(String, (inout [String: Any]) -> Void)] = [
+            ("catalog coverage host", { $0["sourceURL"] = "https://example.com/not-beteve" }),
+            ("official page host", { json in
+                var places = json["places"] as! [[String: Any]]
+                places[0]["officialURL"] = "https://example.com/not-official"
+                json["places"] = places
+            }),
+            ("community page host", { json in
+                var places = json["places"] as! [[String: Any]]
+                let index = places.firstIndex { $0["communityURL"] != nil }!
+                places[index]["communityURL"] = "https://example.com/not-reddit"
+                json["places"] = places
+            }),
+            ("bundled photo attribution", { json in
+                var places = json["places"] as! [[String: Any]]
+                let index = places.firstIndex { $0["photos"] != nil }!
+                var photos = places[index]["photos"] as! [[String: Any]]
+                photos[0]["author"] = "Someone else"
+                photos[0]["licenseURL"] = "https://example.com/fake-license"
+                places[index]["photos"] = photos
+                json["places"] = places
+            })
+        ]
+
+        for (name, mutation) in mutations {
+            let candidate = try FestivalCatalog.decode(catalogData(version: 2, mutate: mutation))
+            XCTAssertFalse(candidate.hasTrustedReferences(matching: bundled), name)
+        }
+    }
+
+    func testResponseSizeCeilingsRejectDeclaredAndStreamingBodies() async throws {
+        let client = testClient()
+        let validManifest = manifestData(version: 1, payload: try catalogData(version: 1))
+
+        MockURLProtocol.install { _ in
+            .http(
+                200,
+                validManifest,
+                headers: ["Content-Length": "\(DatasetClient.maximumManifestBytes + 1)"]
+            )
+        }
+        do {
+            _ = try await client.manifest(ifNoneMatch: nil)
+            XCTFail("declared oversized manifest must fail")
+        } catch DatasetError.bodyTooLarge {
+        }
+
+        let oversizedPayload = Data(repeating: 0x20, count: DatasetClient.maximumPayloadBytes + 1)
+        MockURLProtocol.install { _ in .http(200, oversizedPayload) }
+        do {
+            _ = try await client.payload(from: URL(string: "https://updates.example/gracia2026/datasets/2.json")!)
+            XCTFail("streaming oversized payload must fail")
+        } catch DatasetError.bodyTooLarge {
+        }
+    }
+
     @MainActor
     func testConcurrentChecksAndRepeatedForegroundingCoalesce() async throws {
         let cacheURL = temporaryCacheURL()
@@ -243,6 +301,46 @@ final class DatasetStoreTests: XCTestCase {
         XCTAssertEqual(MockURLProtocol.requestCount, 1)
         XCTAssertEqual(store.status, .upToDate)
         XCTAssertEqual(store.catalog.dataVersion, 1)
+    }
+
+    @MainActor
+    func testCancelThenImmediateRestartCannotClobberNewCheck() async throws {
+        let cacheURL = temporaryCacheURL()
+        defer { try? FileManager.default.removeItem(at: cacheURL.deletingLastPathComponent()) }
+        let payload = try catalogData(version: 2)
+        let manifest = manifestData(version: 2, payload: payload)
+        let firstWrite = expectation(description: "first atomic write")
+        var writeCount = 0
+
+        MockURLProtocol.install { request in
+            request.url?.lastPathComponent == "manifest.json"
+                ? .http(200, manifest)
+                : .http(200, payload)
+        }
+        let store = try DatasetStore(
+            enabled: true,
+            client: testClient(),
+            cacheURL: cacheURL,
+            afterWrite: {
+                writeCount += 1
+                if writeCount == 1 {
+                    firstWrite.fulfill()
+                    try await Task.sleep(nanoseconds: 5_000_000_000)
+                }
+            }
+        )
+
+        let oldCheck = Task { await store.checkForUpdates() }
+        await fulfillment(of: [firstWrite], timeout: 2)
+        store.cancelCheck()
+        let newCheck = Task { await store.checkForUpdates() }
+        await newCheck.value
+        await oldCheck.value
+
+        XCTAssertEqual(store.catalog.dataVersion, 2)
+        XCTAssertEqual(store.source, .downloaded)
+        XCTAssertEqual(store.status, .upToDate)
+        XCTAssertEqual(writeCount, 2)
     }
 
     private func testClient() -> DatasetClient {

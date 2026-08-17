@@ -63,7 +63,9 @@ final class GraciaMapUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Gràcia 2026 Map"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Privacy"].exists)
         XCTAssertTrue(app.staticTexts["Rights & terms"].exists)
-        XCTAssertTrue(app.links["© OpenStreetMap contributors · ODbL"].exists)
+        let osmAttribution = app.links["© OpenStreetMap contributors · ODbL"]
+        for _ in 0..<3 where !osmAttribution.exists { app.swipeUp() }
+        XCTAssertTrue(osmAttribution.waitForExistence(timeout: 5))
 
         let checkUpdates = app.buttons["dataUpdates.check"]
         for _ in 0..<3 where !checkUpdates.exists { app.swipeUp() }

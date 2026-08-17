@@ -28,12 +28,12 @@ private enum LabelTier: Equatable {
 struct FestivalMapView: View {
     @State private var state: FestivalAppState
     @State private var location = LocationController()
-    private let datasetResult: Result<DatasetStore, Error>
+    @State private var datasetResult: Result<DatasetStore, Error>
 
     init() {
         let arguments = ProcessInfo.processInfo.arguments
         _state = State(initialValue: FestivalAppState(reset: arguments.contains("-reset-state")))
-        datasetResult = Result { try DatasetStore() }
+        _datasetResult = State(initialValue: Result { try DatasetStore() })
     }
 
     var body: some View {
@@ -794,7 +794,10 @@ private struct LegalNotice: View {
                     Text("Information, routes, and entrances may change. Verify important details with the linked sources.")
                 }
                 Section("Privacy") {
-                    Text("No accounts, analytics, ads, tracking, or developer server. When location permission is granted, location is used only on your device. Revoke it in Settings. Favorites, visits, and map state stay on your device; deleting the app erases them.")
+                    Text("No accounts, analytics, ads, or tracking. When location permission is granted, location is used only on your device. Revoke it in Settings. Favorites, visits, and map state stay on your device; deleting the app erases them.")
+                    #if REMOTE_DATASET_UPDATES
+                    Text("While the app is open, this build may fetch public JSON from data.denyamsk.ru. The request has no account or app-specific identifier; the hosting provider can receive ordinary connection metadata such as IP address and user agent. Downloaded map data stays on your device.")
+                    #endif
                 }
                 Section("Rights & terms") {
                     Text("The code is open source under MIT. Third-party names, marks, maps, photos, and linked pages remain their owners' property. Bundled photos are used under their listed licenses and attribution. This app contains factual summaries, not copied long-form descriptions. Provided without warranty.")

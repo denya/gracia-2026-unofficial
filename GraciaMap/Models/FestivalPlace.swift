@@ -129,6 +129,17 @@ struct FestivalCatalog: Codable {
         return catalog
     }
 
+    func hasTrustedReferences(matching bundled: FestivalCatalog) -> Bool {
+        guard sourceURL == bundled.sourceURL else { return false }
+        let trustedPlaces = Dictionary(uniqueKeysWithValues: bundled.places.map { ($0.id, $0) })
+        return places.allSatisfy { place in
+            guard let trusted = trustedPlaces[place.id] else { return false }
+            return place.officialURL == trusted.officialURL
+                && place.communityURL == trusted.communityURL
+                && place.licensedPhotos == trusted.licensedPhotos
+        }
+    }
+
     enum CatalogError: LocalizedError {
         case missingResource, invalidData
 
