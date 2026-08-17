@@ -136,6 +136,8 @@ struct DatasetClient {
 @MainActor
 @Observable
 final class DatasetStore {
+    nonisolated static let automaticCheckInterval: TimeInterval = 8 * 60 * 60
+    private nonisolated static let lastAutomaticCheckKey = "gracia.dataset.lastAutomaticCheck"
     nonisolated static let featureEnabled: Bool = {
         #if REMOTE_DATASET_UPDATES
         true
@@ -153,6 +155,7 @@ final class DatasetStore {
     @ObservationIgnored private let client: DatasetClient
     @ObservationIgnored private let cacheURL: URL?
     @ObservationIgnored private let allowedPhotoNames: Set<String>
+    @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let afterWrite: () async throws -> Void
     @ObservationIgnored private var checkTask: Task<Void, Never>?
     @ObservationIgnored private var checkID: UUID?
@@ -163,6 +166,7 @@ final class DatasetStore {
         enabled: Bool = DatasetStore.featureEnabled,
         client: DatasetClient = .live(),
         cacheURL: URL? = nil,
+        defaults: UserDefaults = .standard,
         afterWrite: @escaping () async throws -> Void = {}
     ) throws {
         let bundledCatalog = try FestivalCatalog.load(bundle: bundle)
@@ -171,6 +175,7 @@ final class DatasetStore {
         self.enabled = enabled
         self.client = client
         self.cacheURL = enabled ? try cacheURL ?? Self.defaultCacheURL() : nil
+        self.defaults = defaults
         self.afterWrite = afterWrite
         allowedPhotoNames = Set(bundledCatalog.places.flatMap(\.licensedPhotos).map(\.fileName))
 
@@ -188,12 +193,18 @@ final class DatasetStore {
         status == .checking || status == .updateAvailable
     }
 
-    func checkForUpdates() async {
+    func checkForUpdates(force: Bool = false, now: Date = .now) async {
         guard enabled else { return }
         if let checkTask {
             await checkTask.value
             return
         }
+        if !force,
+           let lastCheck = defaults.object(forKey: Self.lastAutomaticCheckKey) as? Date {
+            let elapsed = now.timeIntervalSince(lastCheck)
+            if elapsed >= 0 && elapsed < Self.automaticCheckInterval { return }
+        }
+        if !force { defaults.set(now, forKey: Self.lastAutomaticCheckKey) }
 
         let id = UUID()
         checkID = id

@@ -8,9 +8,9 @@ Feature worktree base: `843e43d76e6f8f0c7fbac1acb93c74a3cfeea7f2`
 - iPhone 17 Pro Max Debug unit/chaos: 9 passed, 0 failed before integration review.
 - Dedicated iPhone 17 Pro Max Debug UI/E2E: 1 passed, 0 failed.
 - Dedicated iPhone 17e Debug full run: 9 unit/chaos + 1 UI/E2E passed, 0 failed.
-- Coordinator integration review: 12 unit/chaos + 1 UI/E2E passed, 0 failed on the exclusive iPhone 17e; Release simulator build succeeded.
+- Coordinator integration review: 13 unit/chaos + 1 UI/E2E passed, 0 failed on the exclusive iPhone 17e; Release simulator build succeeded.
 - UI/E2E covers map state, background/foreground, cold relaunch, manual checking, displayed versions/provenance, GitHub, copyright, and the existing photo/legal flow.
-- Chaos coverage includes offline, timeout, truncated and partial JSON, corrupt cache, downgrade, unknown schema, unsafe URLs, out-of-Gràcia geometry, entrance-count drift, exact bundled media/source-reference binding, declared and streamed oversized bodies, concurrent checks, cancel-immediate-restart, repeated foreground checks, `304` with and without ETag, `404`, `500`, mid-download failure, and cancellation after atomic write before in-memory promotion.
+- Chaos coverage includes offline, timeout, truncated and partial JSON, corrupt cache, downgrade, unknown schema, unsafe URLs, out-of-Gràcia geometry, entrance-count drift, exact bundled media/source-reference binding, declared and streamed oversized bodies, concurrent checks, cancel-immediate-restart, eight-hour automatic throttling with manual bypass, repeated foreground checks, `304` with and without ETag, `404`, `500`, mid-download failure, and cancellation after atomic write before in-memory promotion.
 
 The coordinator review also made the observable store SwiftUI-owned, removed cache-directory setup from disabled builds, disclosed the public endpoint in-app, and made publication paths/version/digest derive from the validated manifest.
 
@@ -54,8 +54,7 @@ Propagation/rollback was verified without a fake dataset or extra final resource
 
 ## Visual review
 
-- [iPhone 17 Pro Max live versions/status](update-screenshots/iphone-17-pro-max-versions.png)
-- [iPhone 17 Pro Max live footer/GitHub](update-screenshots/iphone-17-pro-max-footer.png)
+- [iPhone 17 Pro Max live versions/status/footer/GitHub](update-screenshots/iphone-17-pro-max-versions.png)
 - [iPhone 17e recoverable error layout](update-screenshots/iphone-17e-versions.png)
 - [iPhone 17e footer/GitHub layout](update-screenshots/iphone-17e-footer.png)
 

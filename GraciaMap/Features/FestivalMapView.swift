@@ -815,7 +815,7 @@ private struct LegalNotice: View {
                     DatasetStatusRow(status: dataset.status)
                         .accessibilityIdentifier("dataUpdates.status")
                     Button("Check for Updates") {
-                        Task { await dataset.checkForUpdates() }
+                        Task { await dataset.checkForUpdates(force: true) }
                     }
                     .disabled(dataset.isChecking)
                     .accessibilityIdentifier("dataUpdates.check")

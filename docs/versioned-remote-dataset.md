@@ -17,7 +17,7 @@ The existing information sheet gains a compact **Data updates** section. It disp
 - the existing GitHub repository link; and
 - `© 2026 Denis Moskalets`.
 
-Automatic checks run without covering or delaying the map. A valid newer payload is applied atomically and the map keeps its camera, filters, favorites, visited streets, and any still-valid selected street. The UI never promises background downloading.
+Automatic checks run at most once every eight hours while the app is active, without covering or delaying the map. The manual button bypasses that throttle. A valid newer payload is applied atomically and the map keeps its camera, filters, favorites, visited streets, and any still-valid selected street. The UI never promises background downloading.
 
 ## Delivery protocol
 

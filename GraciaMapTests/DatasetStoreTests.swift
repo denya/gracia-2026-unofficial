@@ -17,7 +17,7 @@ final class DatasetStoreTests: XCTestCase {
         }
         let store = try DatasetStore(enabled: true, client: testClient(), cacheURL: cacheURL)
         XCTAssertEqual(store.catalog.dataVersion, 1)
-        await store.checkForUpdates()
+        await store.checkForUpdates(force: true)
         XCTAssertEqual(store.catalog.dataVersion, 2)
         XCTAssertEqual(store.source, .downloaded)
         XCTAssertEqual(store.status, .upToDate)
@@ -27,12 +27,12 @@ final class DatasetStoreTests: XCTestCase {
         let relaunched = try DatasetStore(enabled: true, client: testClient(), cacheURL: cacheURL)
         XCTAssertEqual(relaunched.catalog.dataVersion, 2)
         XCTAssertEqual(relaunched.source, .downloaded)
-        await relaunched.checkForUpdates()
+        await relaunched.checkForUpdates(force: true)
         XCTAssertEqual(relaunched.status, .failed)
         XCTAssertEqual(relaunched.catalog.dataVersion, 2, "network failure must retain last-known-good")
 
         MockURLProtocol.install { _ in .http(500) }
-        await relaunched.checkForUpdates()
+        await relaunched.checkForUpdates(force: true)
         XCTAssertEqual(relaunched.catalog.dataVersion, 2, "server failure must retain last-known-good")
     }
 
@@ -54,7 +54,7 @@ final class DatasetStoreTests: XCTestCase {
         XCTAssertEqual(store.catalog.dataVersion, 1)
         XCTAssertEqual(store.source, .bundled)
         XCTAssertFalse(FileManager.default.fileExists(atPath: cacheURL.path))
-        await store.checkForUpdates()
+        await store.checkForUpdates(force: true)
         XCTAssertEqual(store.catalog.dataVersion, 2)
     }
 
@@ -88,7 +88,7 @@ final class DatasetStoreTests: XCTestCase {
                 request.url?.lastPathComponent == "manifest.json" ? manifest : payload
             }
             let store = try DatasetStore(enabled: true, client: testClient(), cacheURL: cacheURL)
-            await store.checkForUpdates()
+            await store.checkForUpdates(force: true)
             XCTAssertEqual(store.catalog.dataVersion, 1, name)
             XCTAssertEqual(store.source, .bundled, name)
             XCTAssertEqual(store.status, .failed, name)
@@ -114,7 +114,7 @@ final class DatasetStoreTests: XCTestCase {
                 return .http(500)
             }
             let store = try DatasetStore(enabled: true, client: testClient(), cacheURL: cacheURL)
-            await store.checkForUpdates()
+            await store.checkForUpdates(force: true)
             XCTAssertEqual(store.catalog.dataVersion, 1, name)
             XCTAssertEqual(store.status, expectedStatus, name)
             XCTAssertEqual(payloadRequests, 0, name)
@@ -135,7 +135,7 @@ final class DatasetStoreTests: XCTestCase {
             return .http(500)
         }
         let downloaded = try DatasetStore(enabled: true, client: testClient(), cacheURL: cacheURL)
-        await downloaded.checkForUpdates()
+        await downloaded.checkForUpdates(force: true)
         XCTAssertEqual(downloaded.catalog.dataVersion, 2, "downgrade must retain last-known-good")
         XCTAssertEqual(downloaded.status, .upToDate)
         XCTAssertEqual(payloadRequests, 0)
@@ -158,8 +158,8 @@ final class DatasetStoreTests: XCTestCase {
             return .http(304)
         }
         let store = try DatasetStore(enabled: true, client: testClient(), cacheURL: cacheURL)
-        await store.checkForUpdates()
-        await store.checkForUpdates()
+        await store.checkForUpdates(force: true)
+        await store.checkForUpdates(force: true)
         XCTAssertEqual(requests, 2)
         XCTAssertEqual(store.status, .upToDate)
     }
@@ -185,7 +185,7 @@ final class DatasetStoreTests: XCTestCase {
                 try await Task.sleep(nanoseconds: 5_000_000_000)
             }
         )
-        let check = Task { await store.checkForUpdates() }
+        let check = Task { await store.checkForUpdates(force: true) }
         await fulfillment(of: [wrote], timeout: 2)
         store.cancelCheck()
         await check.value
@@ -295,7 +295,7 @@ final class DatasetStoreTests: XCTestCase {
         }
         let store = try DatasetStore(enabled: true, client: testClient(), cacheURL: cacheURL)
 
-        let checks = (0..<12).map { _ in Task { await store.checkForUpdates() } }
+        let checks = (0..<12).map { _ in Task { await store.checkForUpdates(force: true) } }
         for check in checks { await check.value }
 
         XCTAssertEqual(MockURLProtocol.requestCount, 1)
@@ -330,10 +330,10 @@ final class DatasetStoreTests: XCTestCase {
             }
         )
 
-        let oldCheck = Task { await store.checkForUpdates() }
+        let oldCheck = Task { await store.checkForUpdates(force: true) }
         await fulfillment(of: [firstWrite], timeout: 2)
         store.cancelCheck()
-        let newCheck = Task { await store.checkForUpdates() }
+        let newCheck = Task { await store.checkForUpdates(force: true) }
         await newCheck.value
         await oldCheck.value
 
@@ -341,6 +341,37 @@ final class DatasetStoreTests: XCTestCase {
         XCTAssertEqual(store.source, .downloaded)
         XCTAssertEqual(store.status, .upToDate)
         XCTAssertEqual(writeCount, 2)
+    }
+
+    @MainActor
+    func testAutomaticChecksThrottleForEightHoursAndManualBypasses() async throws {
+        let cacheURL = temporaryCacheURL()
+        defer { try? FileManager.default.removeItem(at: cacheURL.deletingLastPathComponent()) }
+        let suiteName = "DatasetStoreTests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let payload = try catalogData(version: 1)
+        let manifest = manifestData(version: 1, payload: payload)
+        MockURLProtocol.install { _ in
+            .http(200, manifest, headers: ["ETag": "\"manifest-v1\""])
+        }
+        let store = try DatasetStore(
+            enabled: true,
+            client: testClient(),
+            cacheURL: cacheURL,
+            defaults: defaults
+        )
+        let start = Date(timeIntervalSince1970: 1_787_000_000)
+
+        await store.checkForUpdates(now: start)
+        await store.checkForUpdates(now: start.addingTimeInterval(60 * 60))
+        XCTAssertEqual(MockURLProtocol.requestCount, 1)
+
+        await store.checkForUpdates(force: true, now: start.addingTimeInterval(2 * 60 * 60))
+        XCTAssertEqual(MockURLProtocol.requestCount, 2)
+
+        await store.checkForUpdates(now: start.addingTimeInterval(DatasetStore.automaticCheckInterval))
+        XCTAssertEqual(MockURLProtocol.requestCount, 3)
     }
 
     private func testClient() -> DatasetClient {

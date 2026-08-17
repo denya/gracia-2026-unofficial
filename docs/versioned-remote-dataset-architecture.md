@@ -37,7 +37,7 @@ Load and validate bundled/last-known-good files synchronously because they are l
 
 Use an ephemeral session, explicit request/resource timeouts, and `reloadIgnoringLocalCacheData` for the small manifest so every check reaches the custom domain. After a valid `200`, keep its ETag in memory and send `If-None-Match` on later checks; accept `304` only for that path. Cold launches intentionally have no stored ETag and receive the full manifest. An immutable payload is fetched only when the manifest version is newer.
 
-Observe `scenePhase` and request a coalesced check when the app becomes active. Do not declare background modes or create a background session. Apple documents data tasks as short interactive requests, background sessions as the mechanism for transfers while suspended/not running, and that an app entering background may terminate soon. Atomic local persistence makes suspension or termination before commit harmless; a later foreground can retry.
+Observe `scenePhase` and request a coalesced check when the app becomes active, throttled to one automatic attempt per eight hours. A manual check bypasses the throttle. Do not declare background modes or create a background session. Apple documents data tasks as short interactive requests, background sessions as the mechanism for transfers while suspended/not running, and that an app entering background may terminate soon. Atomic local persistence makes suspension or termination before commit harmless; a later foreground can retry.
 
 Official Apple sources:
 
