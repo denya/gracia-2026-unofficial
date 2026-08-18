@@ -3,6 +3,15 @@ import MapKit
 import Observation
 import SwiftUI
 
+enum AppDestination: String, CaseIterable, Identifiable {
+    case map
+    #if AGENDA_DESTINATION
+    case agenda
+    #endif
+
+    var id: Self { self }
+}
+
 enum FestivalFilter: String, CaseIterable, Identifiable {
     case all
     case lordOfTheRings
@@ -33,6 +42,7 @@ enum FestivalFilter: String, CaseIterable, Identifiable {
 @MainActor
 @Observable
 final class FestivalAppState {
+    var selectedDestination: AppDestination { didSet { defaults.set(selectedDestination.rawValue, forKey: Keys.destination) } }
     var searchText: String { didSet { defaults.set(searchText, forKey: Keys.search) } }
     var filter: FestivalFilter { didSet { defaults.set(filter.rawValue, forKey: Keys.filter) } }
     var selectedPlaceID: String? { didSet { defaults.set(selectedPlaceID, forKey: Keys.selected) } }
@@ -47,6 +57,7 @@ final class FestivalAppState {
         self.defaults = defaults
         if reset { Self.clear(defaults) }
 
+        selectedDestination = AppDestination(rawValue: defaults.string(forKey: Keys.destination) ?? "") ?? .map
         searchText = defaults.string(forKey: Keys.search) ?? ""
         filter = FestivalFilter(rawValue: defaults.string(forKey: Keys.filter) ?? "") ?? .all
         selectedPlaceID = defaults.string(forKey: Keys.selected)
@@ -121,6 +132,7 @@ final class FestivalAppState {
     }
 
     private enum Keys {
+        static let destination = "festival.destination"
         static let search = "festival.search"
         static let filter = "festival.filter"
         static let selected = "festival.selected"
@@ -130,6 +142,6 @@ final class FestivalAppState {
         static let latitude = "festival.camera.latitude"
         static let longitude = "festival.camera.longitude"
         static let distance = "festival.camera.distance"
-        static let all = [search, filter, selected, favorites, visited, showLabels, latitude, longitude, distance]
+        static let all = [destination, search, filter, selected, favorites, visited, showLabels, latitude, longitude, distance]
     }
 }

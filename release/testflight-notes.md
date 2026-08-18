@@ -11,4 +11,4 @@ Please try the app while walking around Gràcia or with a simulated location:
 
 7. Open **Unofficial, privacy & terms** from the filter menu and verify the GitHub links.
 
-Build 3 adopts the Fable map-first UI, true GPS-aligned vector entrance arrows, zoom-aware MapKit-native name labels, original descriptions, a privacy manifest, and licensed offline photos. The app is independent, open source, and contains no accounts, analytics, ads, tracking, or developer backend.
+Build 3 adopts the Fable map-first UI, true GPS-aligned vector entrance arrows, zoom-aware MapKit-native name labels, original descriptions, a privacy manifest, and licensed offline photos. The app is independent and open source, with no account/application server, ads, tracking, location upload, or in-app behavioral analytics. Optional later builds may use static public data hosting; Build 3 Release has those update flags disabled.

@@ -26,14 +26,25 @@ private enum LabelTier: Equatable {
 
 @MainActor
 struct FestivalMapView: View {
-    @State private var state: FestivalAppState
-    @State private var location = LocationController()
-    @State private var datasetResult: Result<DatasetStore, Error>
+    let state: FestivalAppState
+    let location: LocationController
+    let datasetResult: Result<DatasetStore, Error>
 
     init() {
         let arguments = ProcessInfo.processInfo.arguments
-        _state = State(initialValue: FestivalAppState(reset: arguments.contains("-reset-state")))
-        _datasetResult = State(initialValue: Result { try DatasetStore() })
+        state = FestivalAppState(reset: arguments.contains("-reset-state"))
+        location = LocationController()
+        datasetResult = Result { try DatasetStore() }
+    }
+
+    init(
+        state: FestivalAppState,
+        location: LocationController,
+        datasetResult: Result<DatasetStore, Error>
+    ) {
+        self.state = state
+        self.location = location
+        self.datasetResult = datasetResult
     }
 
     var body: some View {
@@ -709,6 +720,7 @@ private struct StreetDetail: View {
                 }
                 .padding(16)
             }
+            .accessibilityIdentifier("streetDetail.scroll")
             .navigationTitle(place.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -769,8 +781,10 @@ private struct LicensedPhotoCard: View {
             HStack(spacing: 4) {
                 Text("Photo by")
                 Link(photo.author, destination: photo.sourceURL)
+                    .accessibilityIdentifier("photo.author.\(photo.fileName)")
                 Text("·")
                 Link(photo.licenseName, destination: photo.licenseURL)
+                    .accessibilityIdentifier("photo.license.\(photo.fileName)")
                 Text("· \(photo.modification)")
             }
             .font(.caption)
@@ -794,14 +808,15 @@ private struct LegalNotice: View {
                     Text("Information, routes, and entrances may change. Verify important details with the linked sources.")
                 }
                 Section("Privacy") {
-                    Text("No accounts, analytics, ads, or tracking. When location permission is granted, location is used only on your device. Revoke it in Settings. Favorites, visits, and map state stay on your device; deleting the app erases them.")
+                    Text("No accounts, ads, tracking, location upload, or in-app behavioral analytics. When location permission is granted, location is used only on your device. Favorites, visits, agenda state, and map state stay on your device; deleting the app erases them.")
                     #if REMOTE_DATASET_UPDATES
-                    Text("While the app is open, this build may fetch public JSON from data.denyamsk.ru. The request has no account or app-specific identifier; the hosting provider can receive ordinary connection metadata such as IP address and user agent. Downloaded map data stays on your device.")
+                    Text("While the app is open, this build may fetch static public JSON from data.denyamsk.ru through Cloudflare R2. The request has no account or app-specific identifier. Cloudflare and the hosting account receive ordinary connection/operation data and expose aggregate request metrics retained up to 31 days for app functionality and operations. Downloaded map data stays on your device.")
                     #endif
                 }
                 Section("Rights & terms") {
                     Text("The code is open source under MIT. Third-party names, marks, maps, photos, and linked pages remain their owners' property. Bundled photos are used under their listed licenses and attribution. This app contains factual summaries, not copied long-form descriptions. Provided without warranty.")
                     Link("© OpenStreetMap contributors · ODbL", destination: URL(string: "https://www.openstreetmap.org/copyright")!)
+                        .accessibilityIdentifier("legal.osm")
                 }
                 #if REMOTE_DATASET_UPDATES
                 Section {
@@ -832,6 +847,7 @@ private struct LegalNotice: View {
                     Link("Full short terms", destination: URL(string: "https://github.com/denya/gracia-2026-unofficial/blob/main/PRIVACY_AND_TERMS.md")!)
                 }
             }
+            .accessibilityIdentifier("legal.list")
             .navigationTitle("Gràcia 2026 Map")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

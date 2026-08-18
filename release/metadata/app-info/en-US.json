@@ -2,5 +2,5 @@
   "name": "Gràcia 2026: Unofficial Map",
   "subtitle": "Decor, themes & entrances",
   "privacyPolicyUrl": "https://github.com/denya/gracia-2026-unofficial/blob/main/PRIVACY_AND_TERMS.md",
-  "privacyPolicyText": "No accounts, analytics, advertising, tracking, or developer server. When location permission is granted, location is used only on-device and can be revoked in Settings. Favorites, visited streets, filters, and map position stay on-device. The developer receives no server-side data. Deleting the app erases saved state."
+  "privacyPolicyText": "No accounts, advertising, tracking, location upload, or in-app behavioral analytics. Location and saved state remain on-device. Optional map/agenda updates use static public JSON through Cloudflare R2; Cloudflare and the hosting account expose aggregate request/operation metrics retained up to 31 days for app functionality and operations. Detailed HTTP logging is not enabled. Build 3 has remote updates disabled and remains Data Not Collected."
 }

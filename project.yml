@@ -17,6 +17,8 @@ targets:
     resources:
       - GraciaMap/Resources/Assets.xcassets
       - GraciaMap/Resources/FestivalData.json
+      - GraciaMap/Resources/Agenda2026.json
+      - GraciaMap/Resources/AgendaSchema.json
       - GraciaMap/Resources/PrivacyInfo.xcprivacy
       - GraciaMap/Resources/Photos
     dependencies:
@@ -33,7 +35,7 @@ targets:
         SUPPORTS_MACCATALYST: NO
       configs:
         Debug:
-          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) REMOTE_DATASET_UPDATES"
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) REMOTE_DATASET_UPDATES AGENDA_DESTINATION AGENDA_REMOTE_UPDATES"
 
   GraciaMapTests:
     type: bundle.unit-test
