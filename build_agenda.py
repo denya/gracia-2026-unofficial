@@ -14,8 +14,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
-GENERATED_AT = "2026-08-18T01:25:00+02:00"
+GENERATED_AT = "2026-08-18T03:12:00+02:00"
 DEFAULT_RETRIEVED_AT = "2026-08-18T00:51:26+02:00"
+DAY_OF_CHECKED_AT = "2026-08-18T03:11:00+02:00"
 TZ = ZoneInfo("Europe/Madrid")
 
 
@@ -77,8 +78,8 @@ SOURCES = [
         "https://beteve.cat/agenda/festes-gracia-programa/",
         "Current guide; corroboration and discovery only",
         FACTS_ONLY,
-        "2035e1227b65643bcf65eb6d13a6d2e1d79a2fed265cff30ea49feebf2fb6fa0",
-        retrieved="2026-08-18T01:07:32+02:00",
+        "a5274a1e59d03abfcb2a9cfdf8d8b0e6a9d4f867b0be41ca21b6736ceda954bc",
+        retrieved=DAY_OF_CHECKED_AT,
     ),
     source(
         "heliogabal-festigabal",
@@ -115,8 +116,87 @@ SOURCES = [
         "commission-social",
         1,
         "https://www.instagram.com/p/Da-47Z0thVO/",
-        "Public post link only; manual visual review still required",
+        "Public post metadata: 18 August edition and Roko Banana, Sotabosc, Obaga, Bóveda del Sol lineup; no time or venue",
         rights("facts-only", "Manual review only; no scraping, caption reuse, artwork, or access-control bypass."),
+        "df008e0d63dd24a0f133b4573e5253f630d75c7b6cebe8ef7c1e955de3c64d88",
+        retrieved=DAY_OF_CHECKED_AT,
+    ),
+    source(
+        "fundacio-agenda-2026",
+        "Fundació Festa Major de Gràcia",
+        "official-web",
+        2,
+        "https://festamajordegracia.cat/agenda/",
+        "August 2026 public calendar returned Sense esdeveniments for 18 August; absence is not cancellation evidence",
+        FACTS_ONLY,
+        "71e2b372f411208f41e4b16354de99502657ece27dc1c99a65c0b3acab22375b",
+        retrieved=DAY_OF_CHECKED_AT,
+    ),
+    source(
+        "llibertat-commission-page",
+        "Comissió del Carrer de la Llibertat - Fundació Festa Major de Gràcia",
+        "organizer-web",
+        2,
+        "https://festamajordegracia.cat/comission/llibertat/",
+        "Current 2026 commission/theme page; no event timetable or accessible-visit change notice exposed",
+        FACTS_ONLY,
+        "857ed655a5ec706b28e4b0a4ce8e366429847998941eec881f20c0716331c540",
+        retrieved=DAY_OF_CHECKED_AT,
+    ),
+    source(
+        "gegants-passejada",
+        "Gegants de Gràcia",
+        "organizer-web",
+        2,
+        "https://gegantsdegracia.cat/festa-major-de-gracia/passejada-dels-gegantons-pels-carrers-guarnits/",
+        "Organizer tradition page says the annual route varies and is published in the official programme; no 2026 day-of change notice",
+        FACTS_ONLY,
+        "df6779303cee65ff38d9e84d9b14c5933cc32d65a185a831d4ad315b76bd3468",
+        retrieved=DAY_OF_CHECKED_AT,
+    ),
+    source(
+        "cvg-home-2026",
+        "Castellers de la Vila de Gràcia",
+        "organizer-web",
+        2,
+        "https://cvg.cat/",
+        "Organizer homepage reviewed for the 18 August plaça rehearsal; no event-grain listing or day-of change notice exposed",
+        FACTS_ONLY,
+        "68acd6a1f4988ccccd1b5a9dfe326d539d5d23d86854613591217550fdf0bca3",
+        retrieved=DAY_OF_CHECKED_AT,
+    ),
+    source(
+        "radio-gracia-festa-major",
+        "Ràdio Gràcia",
+        "organizer-web",
+        2,
+        "https://radiogracia.net/artist/festa-major-de-gracia/",
+        "Official Festa Major programme archive reviewed; no 2026 Rovira event-grain page or day-of change notice exposed",
+        FACTS_ONLY,
+        "4d855c86853eb9cfa364075dd8c9798b4e648799b10cc5e24940d0b11f78c80f",
+        retrieved=DAY_OF_CHECKED_AT,
+    ),
+    source(
+        "biblioteca-narracio-2026",
+        "Biblioteca Virtual - Diputació de Barcelona",
+        "venue-web",
+        2,
+        "https://bibliotecavirtual.diba.cat/ca/detall-esdeveniment/-/contingut/347228/festa-major-de-gr%C3%A0cia-2026-1",
+        "Event detail: Narració per correspondència, 18 August 2026 at 11:30, one-hour duration, Biblioteca Vila de Gràcia",
+        FACTS_ONLY,
+        "d685f77fe59a444a2af033d7dfbb25120890572a2c155f21ae000961d9431fc1",
+        retrieved=DAY_OF_CHECKED_AT,
+    ),
+    source(
+        "biblioteca-vila-status",
+        "Biblioteca Virtual - Diputació de Barcelona",
+        "venue-web",
+        2,
+        "https://bibliotecavirtual.diba.cat/ca/barcelona-gracia-biblioteca-vila-de-gracia-rosa-m-arquimbau",
+        "Venue page lists the event and warns generally that opening may be affected by an indefinite strike; it does not cancel this event",
+        FACTS_ONLY,
+        "f91909f5d9fbf67ceac7256b77b791fdb811073d9cc2da703b42577f559b8da4",
+        retrieved=DAY_OF_CHECKED_AT,
     ),
     source(
         "existing-map-places",
@@ -124,7 +204,7 @@ SOURCES = [
         "map-data",
         2,
         "https://github.com/denya/gracia-2026-unofficial/blob/719484389d5d530ea346d7cf79b71dd2cfdf77c5/GraciaMap/Resources/FestivalData.json",
-        "Existing placeId and OSM-derived labelCoordinate join; blob bccb4486adb986a2e980648312da44481b56c547",
+        "Pinned existing-map OSM geometry: labelCoordinate generally; Sant Roc uses Llibertat path[0] at the capelleta intersection",
         OSM_RIGHTS,
         "944e28729a9846cfa39f9175114f2fbdf62c876ae5fc45897ef154b649027a86",
         retrieved="2026-08-18T01:03:00+02:00",
@@ -135,8 +215,9 @@ CAT_IDS = {15: 2086, 16: 2087, 17: 2089, 18: 2090, 19: 2091, 20: 2092, 21: 2093}
 CAT_HASHES = {
     16: "fea7326450e02928eb67a5d7511c106e4761d7a461a86f6f973ee5c406cfbd68",
     17: "ea9fe43bea89305c59574dbc1175866e731bb72a006fc2afc0490b40e83dfa80",
+    18: "6367df5aa79aae4629717cec1de81668d1fb85e3081a0a825a8dd1a801e3fca0",
 }
-CAT_RETRIEVED = {16: "2026-08-18T01:06:39+02:00", 17: "2026-08-18T01:06:40+02:00"}
+CAT_RETRIEVED = {16: "2026-08-18T01:06:39+02:00", 17: "2026-08-18T01:06:40+02:00", 18: DAY_OF_CHECKED_AT}
 for day, page_id in CAT_IDS.items():
     SOURCES.append(
         source(
@@ -584,8 +665,118 @@ for day in range(15, 22):
 # Organizer-backed additions outside the District PDF.
 add_event("2026-08-15", "20:00", "Festigàbal 2026 — dissabte", "sedeta", "music", "Heliogàbal homepage: 15 August entry", primary="heliogabal-festigabal", primary_observed={"title": "Festigàbal 2026", "venueName": "Jardins de La Sedeta"}, corroborating=(("beteve-guide", {"title": "Festigàbal 2026", "venueName": "Jardins de La Sedeta"}),), performers=("Ouineta", "Irieix", "Partiperes", "Habla de mi en Presente", "DJ Cobo"), tags=("festival",))
 add_event("2026-08-16", "20:00", "Festigàbal 2026 — diumenge", "sedeta", "music", "Heliogàbal homepage: 16 August entry", primary="heliogabal-festigabal", primary_observed={"title": "Festigàbal 2026", "venueName": "Jardins de La Sedeta"}, corroborating=(("beteve-guide", {"title": "Festigàbal 2026", "venueName": "Jardins de La Sedeta"}),), performers=("Fades", "Gigi Ros", "Ypnosi", "Balma", "Ryna DJ"), tags=("festival",))
-sorollada = add_event("2026-08-18", "21:00", "VIII Sorollada de Gràcia", "raspall", "music", "AgendaConcerts listing 12849; organizer post not manually opened", primary="sorollada-listing", verification="provisional", verification_note="Current specialist listing names the slot and lineup; the linked organizer post still needs manual visual review.", performers=("Roko Banana", "Sotabosc", "Obaga", "Bóveda del Sol"), tags=("rock", "metal"))
+sorollada = add_event("2026-08-18", "21:00", "VIII Sorollada de Gràcia", "raspall", "music", "AgendaConcerts listing 12849", primary="sorollada-listing", verification="provisional", verification_note="Current specialist listing names the slot and lineup; controlling evidence still needs review.", performers=("Roko Banana", "Sotabosc", "Obaga", "Bóveda del Sol"), tags=("rock", "metal"))
 sorollada["sourceIds"].append("sorollada-instagram")
+
+
+def apply_day_of_reviews() -> dict[str, dict]:
+    """Apply reviewed event evidence and retain an explicit audit result for every 18 August row."""
+    reviews: dict[str, dict] = {}
+    for event in EVENTS:
+        if festival_day(event["schedule"]["start"]) != "2026-08-18":
+            continue
+
+        event["verification"]["lastVerifiedAt"] = DAY_OF_CHECKED_AT
+        title = event["title"]
+        if "cat-folk-18" in event["sourceIds"]:
+            event["verification"]["note"] = (
+                "The CAT organizer page was re-read on 18 August and still lists this exact time, title, date, and Plaça del Sol; "
+                "no controlling change notice was exposed at the snapshot."
+            )
+            reviews[event["id"]] = {
+                "result": "confirmed-current",
+                "checkedSourceIds": ("cat-folk-18",),
+                "evidence": "Current CAT organizer page still lists the exact 18 August slot at Plaça del Sol; no change notice was exposed.",
+            }
+        elif title == "Narració per correspondència":
+            end = local("2026-08-18", "12:30").isoformat()
+            event["revision"] = 2
+            event["schedule"]["end"] = end
+            event["schedule"]["endStatus"] = "source-provided"
+            event["sourceIds"].extend(["biblioteca-narracio-2026", "biblioteca-vila-status"])
+            event["claims"].append(
+                {
+                    "sourceId": "biblioteca-narracio-2026",
+                    "outcome": "accepted",
+                    "observed": {
+                        "title": event["title"],
+                        "start": event["schedule"]["start"],
+                        "end": end,
+                        "venueName": event["venue"]["name"],
+                        "status": "scheduled",
+                    },
+                    "note": "Current venue event detail gives 18 August 2026, 11:30, one-hour duration, the library venue, and organizer.",
+                }
+            )
+            event["verification"] = {
+                "status": "verified",
+                "lastVerifiedAt": DAY_OF_CHECKED_AT,
+                "note": (
+                    "Current venue event detail confirms the canonical slot and one-hour duration. The venue page carries a general "
+                    "indefinite-strike warning, but it does not cancel this event; recheck immediately before travel."
+                ),
+            }
+            reviews[event["id"]] = {
+                "result": "confirmed-current-with-operational-caveat",
+                "checkedSourceIds": ("biblioteca-narracio-2026", "biblioteca-vila-status"),
+                "evidence": "Venue event detail confirms 18 August at 11:30 for one hour; venue page has a general strike-impact warning but no event cancellation.",
+            }
+        elif title == "VIII Sorollada de Gràcia":
+            event["claims"].append(
+                {
+                    "sourceId": "sorollada-instagram",
+                    "outcome": "corroborating",
+                    "observed": {"title": "VIII Sorollada"},
+                    "note": "Public organizer-post metadata confirms the 18 August edition and the four performers, but does not state the time or venue.",
+                }
+            )
+            event["verification"]["note"] = (
+                "The organizer post confirms the 18 August edition and lineup, but 21:00 and Plaça del Raspall remain supported only "
+                "by a specialist listing; the event therefore remains provisional."
+            )
+            reviews[event["id"]] = {
+                "result": "partial-current-evidence",
+                "checkedSourceIds": ("sorollada-instagram", "sorollada-listing"),
+                "evidence": "Organizer post confirms 18 August and lineup, not time or venue; exact slot remains specialist-listing-only.",
+            }
+        else:
+            checked = ["fundacio-agenda-2026", "beteve-guide"]
+            reason = (
+                "Fundació's August calendar exposes no event rows for 18 August, and the current Betevé guide does not provide an "
+                "event-level controlling confirmation or change notice; absence is not cancellation evidence."
+            )
+            if "gegantons" in title.lower():
+                checked = ["fundacio-agenda-2026", "gegants-passejada"]
+                reason = (
+                    "The Gegants organizer page confirms the recurring tradition but says each year's route comes from the official "
+                    "programme; it exposes no 2026 day-of schedule or change notice."
+                )
+            elif title == "Assaig dels Castellers de la Vila de Gràcia":
+                checked = ["fundacio-agenda-2026", "cvg-home-2026"]
+                reason = "The Castellers organizer site exposes no event-grain 18 August rehearsal listing or day-of change notice."
+            elif title.startswith("Ràdio Gràcia"):
+                checked = ["fundacio-agenda-2026", "radio-gracia-festa-major"]
+                reason = "Ràdio Gràcia's official Festa Major archive exposes no 2026 Rovira event page or day-of change notice."
+            elif title == "Visita cognitivament accessible als carrers guarnits":
+                checked = ["fundacio-agenda-2026", "llibertat-commission-page"]
+                reason = "The current Llibertat commission page exposes no event timetable or accessible-visit change notice."
+            short_note = "No rank-1/2 event listing or change notice was found in the day-of review; the District PDF remains sole canonical evidence, so this row stays provisional."
+            if "gegantons" in title.lower():
+                short_note = "The organizer confirms the recurring gegantons tradition, but exposes no 2026 day-of schedule or change notice; the District PDF remains sole slot evidence."
+            elif title == "Assaig dels Castellers de la Vila de Gràcia":
+                short_note = "The Castellers site exposes no 18 August event listing or change notice; the District PDF remains sole canonical evidence, so this row stays provisional."
+            elif title.startswith("Ràdio Gràcia"):
+                short_note = "Ràdio Gràcia exposes no 2026 Rovira event page or change notice; the District PDF remains sole canonical evidence, so this row stays provisional."
+            event["verification"]["note"] = short_note
+            reviews[event["id"]] = {
+                "result": "unresolved-provisional",
+                "checkedSourceIds": tuple(checked),
+                "evidence": reason,
+            }
+
+    if len(reviews) != 40:
+        raise RuntimeError(f"day-of review must cover exactly 40 rows, got {len(reviews)}")
+    return reviews
 
 
 def festival_day(start: str) -> str:
@@ -593,6 +784,9 @@ def festival_day(start: str) -> str:
     if value.time() < time(6):
         value -= timedelta(days=1)
     return value.date().isoformat()
+
+
+DAY_OF_REVIEWS = apply_day_of_reviews()
 
 
 def write_outputs() -> None:
@@ -626,7 +820,7 @@ def write_outputs() -> None:
 
     with (ROOT / "source-ledger.csv").open("w", encoding="utf-8", newline="") as handle:
         fields = ["id", "publisher", "kind", "authorityRank", "url", "retrievedAt", "updatedAt", "contentSha256", "etag", "locator", "rightsBasis", "rightsLicense", "rightsNote"]
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for item in sources:
             writer.writerow({
@@ -638,6 +832,7 @@ def write_outputs() -> None:
     venue_counts = Counter(item["venue"]["name"] for item in events)
     source_counts = Counter(sid for item in events for sid in item["sourceIds"])
     verification_counts = Counter(item["verification"]["status"] for item in events)
+    review_counts = Counter(item["result"] for item in DAY_OF_REVIEWS.values())
     place_join_count = sum(1 for item in events if item["venue"]["placeId"])
     commission_names = ["Berga", "Ciudad Real", "Fraternitat de Baix", "Fraternitat de Dalt", "Joan Blanques de Baix", "Joan Blanques de Baix de Tot", "La Perla", "Llibertat", "Lluís Vives", "Mozart", "Perill", "Plaça del Poble Gitano", "Plaça de la Vila", "Plaça del Nord", "Plaça Rovira i Trias", "Placeta de Sant Miquel", "Progrés", "Providència", "Puigmartí", "Jesús / Sant Pere Màrtir", "Tordera", "Travessia de Sant Antoni", "Verdi"]
     lines = [
@@ -649,6 +844,10 @@ def write_outputs() -> None:
         "## By venue", "", "| Venue | Events |", "|---|---:|", *[f"| {key} | {value} |" for key, value in venue_counts.most_common()], "",
         "## By event source", "", "| Source | Event references |", "|---|---:|", *[f"| {key} | {value} |" for key, value in source_counts.most_common()], "",
         "## Verification and map joins", "", *[f"- `{key}`: {value}" for key, value in sorted(verification_counts.items())], f"- Events joined to an existing decorated-space `placeId`: {place_join_count}.", f"- Events using source-backed non-map venue coordinates: {len(events) - place_join_count}.", "",
+        "## 18 August day-of review", "",
+        f"All **{len(DAY_OF_REVIEWS)}** queue rows were reviewed at `{DAY_OF_CHECKED_AT}`. The exact checked sources and result for each row are in `day-of-review-queue.csv`; an empty calendar or missing post is never treated as cancellation evidence.", "",
+        *[f"- `{key}`: {value}" for key, value in sorted(review_counts.items())], "",
+        "The current CAT organizer page confirms six Plaça del Sol slots. The Biblioteca Virtual event detail confirms Narració per correspondència at 11:30 with a one-hour duration; its venue page carries a general warning that opening may be affected by an indefinite strike, so the row is verified with an operational recheck caveat. The Sorollada organizer post confirms the 18 August edition and lineup but not its exact time or venue, so that row remains provisional. No current controlling cancellation or reschedule was found for the other rows, but no event-grain rank-1/2 confirmation was accessible either.", "",
         "## Commission coverage gaps", "", "No commission page exposed a commission-specific 2026 timetable during this review. An event merely located on a decorated street is not counted as commission-programme coverage. The following **23 commission schedules remain unverified**:", "", *[f"- {name}" for name in commission_names], "",
         "## Explicit exclusions and unresolved time ranges", "",
         "- Culture-popular exhibition at Oratori Sant Felip Neri (17–21 August): no source-backed opening time.",
@@ -659,20 +858,39 @@ def write_outputs() -> None:
         "- Fundació official app runtime programme: not captured; the public web agenda was incomplete and app-backend rights/lineage were not established.",
         "- Tasta Gràcia and other Betevé-discovered street activities: media-only leads without event-level primary confirmation in the reviewed sources.",
         "- S’Temple Bar and Cap Quadrat prior-chat leads: no verifiable current 2026 primary source.",
-        "- Public Instagram/Facebook cancellation and commission posts: no automated collection; manual day-of review remains required.", "",
+        "- Other public Instagram/Facebook cancellation and commission posts: no access-control bypass or bulk collection; unresolved rows require another manual check immediately before travel.", "",
         "## Rights and freshness caveats", "",
-        "Only facts, short project-authored summaries, source URLs, hashes/ETags and names are stored. The District PDF, CAT, Heliogàbal, Fundació, Betevé and social content is not redistributed. OSM-derived coordinates require ODbL attribution. The PDF was closed on 29 July; `day-of-review-queue.csv` is mandatory before any live or push-notification claim.", "",
+        "Only facts, short project-authored summaries, source URLs, hashes/ETags and names are stored. The District PDF, CAT, Heliogàbal, Fundació, Betevé, Biblioteca Virtual, organizer sites and social content are not redistributed. OSM-derived coordinates require ODbL attribution. The PDF was closed on 29 July; `day-of-review-queue.csv` now records the 18 August pass, but unresolved rows must not support definitely-live or push-notification claims.", "",
         "## Schema limitation", "", "Schema 1.0.0 cannot represent a tombstone or structured delta-review marker. This first snapshot has no removals. The validator therefore fails large deltas closed; a future schema revision is required before publishing true tombstones or approving exceptional time/venue moves.", "",
     ]
     (ROOT / "coverage-report.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
     with (ROOT / "day-of-review-queue.csv").open("w", encoding="utf-8", newline="") as handle:
-        fields = ["festivalDay", "eventId", "start", "title", "venue", "verification", "sourceIds", "reviewAction"]
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        fields = ["festivalDay", "eventId", "start", "title", "venue", "verification", "sourceIds", "checkedAt", "reviewResult", "checkedSourceIds", "evidenceNote", "nextAction"]
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for item in events:
             if festival_day(item["schedule"]["start"]) == "2026-08-18":
-                writer.writerow({"festivalDay": "2026-08-18", "eventId": item["id"], "start": item["schedule"]["start"], "title": item["title"], "venue": item["venue"]["name"], "verification": item["verification"]["status"], "sourceIds": ";".join(item["sourceIds"]), "reviewAction": "Check controlling organizer/venue/commission source for cancellation, reschedule, or venue change; record a new claim before changing canonical fields."})
+                review = DAY_OF_REVIEWS[item["id"]]
+                next_action = (
+                    "Recheck the controlling organizer or venue immediately before travel; do not notify as definitely live."
+                    if item["verification"]["status"] != "verified" or review["result"] == "confirmed-current-with-operational-caveat"
+                    else "No further action unless a newer controlling change notice appears."
+                )
+                writer.writerow({
+                    "festivalDay": "2026-08-18",
+                    "eventId": item["id"],
+                    "start": item["schedule"]["start"],
+                    "title": item["title"],
+                    "venue": item["venue"]["name"],
+                    "verification": item["verification"]["status"],
+                    "sourceIds": ";".join(item["sourceIds"]),
+                    "checkedAt": DAY_OF_CHECKED_AT,
+                    "reviewResult": review["result"],
+                    "checkedSourceIds": ";".join(review["checkedSourceIds"]),
+                    "evidenceNote": review["evidence"],
+                    "nextAction": next_action,
+                })
 
     digest = hashlib.sha256((ROOT / "agenda.2026.json").read_bytes()).hexdigest()
     print(f"built {len(events)} events, {len(sources)} sources, sha256={digest}")

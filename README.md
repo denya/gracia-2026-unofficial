@@ -7,7 +7,7 @@ Isolated data-ingestion package. It does not edit the production Swift app, Clou
 - `agenda.2026.json` is the only canonical agenda payload.
 - `source-ledger.csv` is the flattened source audit; field-level accepted, corroborating, conflicting, and rejected observations remain in each event's `claims` array.
 - `coverage-report.md` gives counts and exact gaps.
-- `day-of-review-queue.csv` is the 18 August manual cancellation/reschedule queue.
+- `day-of-review-queue.csv` is the completed 18 August source-review ledger: all 40 rows carry a checked timestamp, exact checked source IDs, result, evidence note, and next action.
 - Coverage is deliberately `partial`: every explicitly timed District event-grain item was ingested, but the 23 street-commission timetables and the Fundació app runtime programme were not available as approved event-level sources. Operational service windows are separately excluded in the coverage report.
 
 ## Reproduce
@@ -23,7 +23,7 @@ python3 /Users/denya/code/relocation_agency-vibe-coding/ai-relocant-agent/script
 python3 build_agenda.py
 uv run --with 'jsonschema[format]>=4.23,<5' python validate_agenda.py --self-test
 uv run --with 'jsonschema[format]>=4.23,<5' python validate_agenda.py \
-  --previous agenda.2026.json --check-urls
+  --previous /path/to/previous/agenda.2026.json --check-urls
 ```
 
 `build_agenda.py` verifies the PDF SHA-256 and required text locators before normalizing the reviewed factual observations. Output bytes are deterministic: UTF-8, LF, sorted keys, and stable source/event ordering.
@@ -51,6 +51,17 @@ Specification reconciliation: `agenda.example.json` labels the District PDF `aut
 - Festival-day grouping subtracts one day for civil times before 06:00. Soumeya at `2026-08-19T00:00:00+02:00` therefore belongs to festival day 18 while keeping the correct civil timestamp.
 - Before live publication, work `day-of-review-queue.csv` against controlling sources and add a new claim; do not overwrite old evidence.
 
+## 18 August day-of review
+
+The pass at `2026-08-18T03:11:00+02:00` covered every one of the 40 festival-day rows:
+
+- Six CAT Plaça del Sol events remain verified from the current organizer schedule.
+- Biblioteca Virtual's event detail verifies `Narració per correspondència` at 11:30 and supplies its one-hour duration. Its venue page has a general indefinite-strike warning but no event cancellation, so the queue requires an immediate operational recheck before travel.
+- The Sorollada organizer post confirms the 18 August edition and four performers, but not 21:00 or Plaça del Raspall. The exact slot remains specialist-listing-only and provisional.
+- The other 32 rows remain provisional. The current Fundació calendar exposes no events for 18 August; relevant organizer pages exposed no current event-grain schedule or change notice. Absence is not cancellation evidence.
+
+No searched current controlling source reported a cancellation or reschedule. This is not proof that every provisional event is live: provisional rows cannot drive a definitely-live label or push notification.
+
 Schema 1.0.0 cannot represent a tombstone or structured exceptional-delta approval. This initial snapshot has no removals. Until a reviewed schema revision adds those fields, deletions and large moves fail closed rather than being silently encoded as cancellations.
 
 Proposed, **not applied**, for a future schema 1.1.0:
@@ -60,7 +71,7 @@ Proposed, **not applied**, for a future schema 1.1.0:
 
 ## Coordinate provenance
 
-Decorated spaces reuse the existing production-map `placeId` and its frozen OSM-derived coordinate. Other venues use direct OpenStreetMap element coordinates. Two route/street anchors that are only mapped in the District programme cite the official PDF map and are explicitly venue anchors, not surveyed geometry.
+Decorated spaces reuse the existing production-map `placeId` and pinned OSM-derived geometry. Most use the frozen `labelCoordinate`; the Capelleta de Sant Roc venue intentionally uses `Llibertat.path[0]`, the pinned Llibertat/Fraternitat intersection vertex, rather than the street-label coordinate. Other venues use direct OpenStreetMap element coordinates. Two route/street anchors that are only mapped in the District programme cite the official PDF map and are explicitly venue anchors, not surveyed geometry.
 
 ## Rights
 

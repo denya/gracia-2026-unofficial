@@ -1,6 +1,6 @@
 # Gràcia 2026 agenda coverage report
 
-Generated: `2026-08-18T01:25:00+02:00`. Latest event verification: `2026-08-18T01:12:00+02:00`. Canonical events: **300**. Sources: **31**. Coverage status: **partial**.
+Generated: `2026-08-18T03:12:00+02:00`. Latest event verification: `2026-08-18T03:11:00+02:00`. Canonical events: **300**. Sources: **38**. Coverage status: **partial**.
 
 The dataset includes every explicitly timed event-grain item found in the reviewed 52-page District programme, with repeated daily sessions expanded, plus seven CAT day schedules, two Heliogàbal Festigàbal nights, and one provisional Sorollada listing. Duplicate accessibility listings were reconciled to the original event rather than double-counted; timed operational service windows are listed as exclusions below.
 
@@ -81,15 +81,28 @@ The dataset includes every explicitly timed event-grain item found in the review
 | heliogabal-festigabal | 2 |
 | beteve-guide | 2 |
 | cat-folk-15 | 2 |
+| biblioteca-narracio-2026 | 1 |
+| biblioteca-vila-status | 1 |
 | sorollada-listing | 1 |
 | sorollada-instagram | 1 |
 
 ## Verification and map joins
 
-- `provisional`: 267
-- `verified`: 33
+- `provisional`: 266
+- `verified`: 34
 - Events joined to an existing decorated-space `placeId`: 98.
 - Events using source-backed non-map venue coordinates: 202.
+
+## 18 August day-of review
+
+All **40** queue rows were reviewed at `2026-08-18T03:11:00+02:00`. The exact checked sources and result for each row are in `day-of-review-queue.csv`; an empty calendar or missing post is never treated as cancellation evidence.
+
+- `confirmed-current`: 6
+- `confirmed-current-with-operational-caveat`: 1
+- `partial-current-evidence`: 1
+- `unresolved-provisional`: 32
+
+The current CAT organizer page confirms six Plaça del Sol slots. The Biblioteca Virtual event detail confirms Narració per correspondència at 11:30 with a one-hour duration; its venue page carries a general warning that opening may be affected by an indefinite strike, so the row is verified with an operational recheck caveat. The Sorollada organizer post confirms the 18 August edition and lineup but not its exact time or venue, so that row remains provisional. No current controlling cancellation or reschedule was found for the other rows, but no event-grain rank-1/2 confirmation was accessible either.
 
 ## Commission coverage gaps
 
@@ -129,11 +142,11 @@ No commission page exposed a commission-specific 2026 timetable during this revi
 - Fundació official app runtime programme: not captured; the public web agenda was incomplete and app-backend rights/lineage were not established.
 - Tasta Gràcia and other Betevé-discovered street activities: media-only leads without event-level primary confirmation in the reviewed sources.
 - S’Temple Bar and Cap Quadrat prior-chat leads: no verifiable current 2026 primary source.
-- Public Instagram/Facebook cancellation and commission posts: no automated collection; manual day-of review remains required.
+- Other public Instagram/Facebook cancellation and commission posts: no access-control bypass or bulk collection; unresolved rows require another manual check immediately before travel.
 
 ## Rights and freshness caveats
 
-Only facts, short project-authored summaries, source URLs, hashes/ETags and names are stored. The District PDF, CAT, Heliogàbal, Fundació, Betevé and social content is not redistributed. OSM-derived coordinates require ODbL attribution. The PDF was closed on 29 July; `day-of-review-queue.csv` is mandatory before any live or push-notification claim.
+Only facts, short project-authored summaries, source URLs, hashes/ETags and names are stored. The District PDF, CAT, Heliogàbal, Fundació, Betevé, Biblioteca Virtual, organizer sites and social content are not redistributed. OSM-derived coordinates require ODbL attribution. The PDF was closed on 29 July; `day-of-review-queue.csv` now records the 18 August pass, but unresolved rows must not support definitely-live or push-notification claims.
 
 ## Schema limitation
 

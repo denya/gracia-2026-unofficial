@@ -336,7 +336,7 @@ def main() -> int:
     if args.check_urls:
         results = url_results(data["sources"])
         with Path(args.liveness_report).open("w", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=["sourceId", "url", "status", "result", "detail"])
+            writer = csv.DictWriter(handle, fieldnames=["sourceId", "url", "status", "result", "detail"], lineterminator="\n")
             writer.writeheader()
             writer.writerows(results)
         failures = [item for item in results if item["result"] == "failed"]
