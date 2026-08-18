@@ -2,15 +2,15 @@
 
 Review date: 2026-08-18.
 
-## Current Release baseline
+## Build 3 external baseline
 
 Build 3 Release has `AGENDA_DESTINATION`, `AGENDA_REMOTE_UPDATES`, and `REMOTE_DATASET_UPDATES` disabled. It does not construct or parse the agenda store and does not request developer-hosted JSON. The existing App Privacy answer `Data Not Collected` remains accurate for that attached build.
 
-## Later remote-enabled build
+## Build 4 local App Privacy declaration
 
 The app has no accounts, ads, tracking, location upload, or in-app behavioral analytics. Optional map/agenda updates are static public JSON delivered through Cloudflare R2. Requests have no account or app-specific identifier, but Cloudflare and the hosting account expose aggregate R2 request/operation metrics retained for up to 31 days for app functionality and operations. Detailed HTTP, Logpush, and Log Explorer logging is not enabled.
 
-Before uploading a remote-enabled build, update App Store Connect to disclose `Product Interaction`, `not linked to identity`, purpose `App Functionality`, and `no tracking`. Add `Analytics` purpose only if aggregate metrics are actually used to evaluate behavior. Do not declare `Coarse Location` unless detailed server-side IP/path logging is enabled.
+Build 4 enables static map and agenda updates. Before upload, App Store Connect must disclose `Usage Data / Product Interaction`, `not linked to identity`, purpose `App Functionality`, and `no tracking`. Do not select `Analytics`: the aggregate metrics are not used to evaluate behavior. Do not declare `Coarse Location`: detailed server-side IP/path logging is not enabled.
 
 Downloaded last-known-good map and agenda caches stay in app-local storage and are removed when the app is deleted. User location remains on-device.
 
@@ -28,4 +28,4 @@ The live payload and schema remain 1.0.0. An unshipped forward-only 1.1 client/s
 
 Notification calendar components always carry a Gregorian `Europe/Madrid` time zone. Daily summaries use 09:00, outside Madrid's repeated/nonexistent 02:00 DST hour; tests separately exercise explicit spring-gap and autumn-repeat components through `nextTriggerDate()`.
 
-Release keeps `AGENDA_PLANNER`, `AGENDA_NOTIFICATIONS`, and `AGENDA_FOUNDATION_MODELS` absent until their gates pass. Foundation Models remains absent without final eligible physical-device proof. Before any later remote-enabled upload, reconcile App Privacy with the existing aggregate Cloudflare R2 metrics disclosure above; do not claim Data Not Collected for a binary whose audited network behavior requires Product Interaction disclosure.
+Build 4 Release enables `REMOTE_DATASET_UPDATES`, `AGENDA_DESTINATION`, `AGENDA_REMOTE_UPDATES`, `AGENDA_PLANNER`, and `AGENDA_NOTIFICATIONS` after local gates. `AGENDA_FOUNDATION_MODELS` remains absent unless an eligible physical device proves a usable, deterministic, non-fallback experience. Do not claim Data Not Collected for Build 4.

@@ -31,6 +31,7 @@ struct AgendaView: View {
     #endif
     @State private var now: Date
     @State private var presentedSheet: AgendaSheet?
+    @State private var mapFocusedEventID: String?
 
     #if AGENDA_NOTIFICATIONS
     init(
@@ -366,6 +367,7 @@ struct AgendaView: View {
                     ? "Nearby needs a fresh location. Clear filters or use current location."
                     : "No events match this day, search, and filters.",
                 clearFilters: state.clearFilters,
+                focusedEventID: mapFocusedEventID,
                 selectedEventID: $state.selectedEventID
             )
         }
@@ -409,7 +411,8 @@ struct AgendaView: View {
 
     private func showOnMap(_ event: AgendaEvent) {
         state.presentation = .map
-        state.selectedEventID = event.id
+        state.selectedEventID = nil
+        mapFocusedEventID = event.id
         let coordinate = AgendaMap.coordinate(for: event, in: festivalCatalog)
         festivalState.mapPosition = .camera(MapCamera(centerCoordinate: coordinate, distance: 650, heading: 0, pitch: 0))
     }
@@ -837,6 +840,7 @@ private struct AgendaMap: View {
     let showsUserLocation: Bool
     let emptyMessage: String
     let clearFilters: () -> Void
+    let focusedEventID: String?
     @Binding var selectedEventID: String?
 
     var body: some View {
@@ -847,7 +851,7 @@ private struct AgendaMap: View {
                     AgendaMapPin(
                         event: event,
                         phase: event.phase(at: now),
-                        selected: selectedEventID == event.id,
+                        highlighted: focusedEventID == event.id,
                         action: { selectedEventID = event.id }
                     )
                 }
@@ -894,14 +898,28 @@ private struct AgendaMap: View {
 private struct AgendaMapPin: View {
     let event: AgendaEvent
     let phase: AgendaPhase
-    let selected: Bool
+    let highlighted: Bool
     let action: () -> Void
 
     var body: some View {
-        if #available(iOS 26, *) {
-            button.glassEffect(.regular.tint(tint).interactive(), in: .circle)
-        } else {
-            button.background(.regularMaterial, in: Circle())
+        ZStack {
+            if #available(iOS 26, *) {
+                button.glassEffect(.regular.tint(tint).interactive(), in: .circle)
+            } else {
+                button.background(.regularMaterial, in: Circle())
+            }
+            if highlighted {
+                Text([event.schedule.startDate.map(AgendaTime.time), event.title].compactMap { $0 }.joined(separator: " · "))
+                    .font(.caption2.weight(.semibold))
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 5)
+                    .frame(width: 180)
+                    .background(.regularMaterial, in: Capsule())
+                    .offset(y: 43)
+                    .allowsHitTesting(false)
+            }
         }
     }
 
@@ -909,9 +927,10 @@ private struct AgendaMapPin: View {
         Button(action: action) {
             Image(systemName: phase.icon)
                 .frame(width: 44, height: 44)
-                .overlay(Circle().stroke(selected ? Color.accentColor : .clear, lineWidth: 3))
+                .overlay(Circle().stroke(highlighted ? Color.accentColor : .clear, lineWidth: 3))
         }
         .accessibilityLabel("\(event.title), \(event.schedule.startDate.map(AgendaTime.time) ?? ""), \(event.venue.name), \(event.verification.status.title)")
+        .accessibilityIdentifier("agenda.map.event.\(event.id)")
     }
 
     private var tint: Color {

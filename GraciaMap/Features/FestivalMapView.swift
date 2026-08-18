@@ -368,7 +368,7 @@ private struct StatsBadge: View {
         .overlay(Capsule().strokeBorder(Festa.hairline))
         .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(total) streets, \(favorites) favorites, \(visited) visited")
+        .accessibilityLabel("\(total) \(total == 1 ? "street" : "streets"), \(favorites) favorites, \(visited) visited")
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
@@ -539,7 +539,7 @@ private struct ResultsPanel: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
-                Text("\(places.count) streets")
+                Text("\(places.count) \(places.count == 1 ? "street" : "streets")")
                     .font(.system(.subheadline, design: .rounded, weight: .heavy))
                 if state.filter != .all {
                     Text(state.filter.title)

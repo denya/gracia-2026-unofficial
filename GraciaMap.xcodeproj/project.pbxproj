@@ -448,7 +448,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.gracia2026.unofficial.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap.tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GraciaMap.app/GraciaMap";
@@ -467,7 +467,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.gracia2026.unofficial;
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) REMOTE_DATASET_UPDATES AGENDA_DESTINATION AGENDA_REMOTE_UPDATES AGENDA_PLANNER AGENDA_NOTIFICATIONS";
@@ -543,9 +543,10 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.gracia2026.unofficial;
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) REMOTE_DATASET_UPDATES AGENDA_DESTINATION AGENDA_REMOTE_UPDATES AGENDA_PLANNER AGENDA_NOTIFICATIONS";
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
@@ -560,7 +561,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.gracia2026.unofficial.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap.tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GraciaMap.app/GraciaMap";
@@ -640,7 +641,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.gracia2026.unofficial.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap.uitests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = GraciaMap;
@@ -657,7 +658,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.gracia2026.unofficial.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.denis.graciamap.uitests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = GraciaMap;

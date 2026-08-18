@@ -13,8 +13,8 @@ This project is unofficial and is not affiliated with the Fundació Festa Major 
 - Favorites, visited streets, and complete map-state restoration
 - Dynamic Type, increased contrast, light/dark mode, and VoiceOver labels
 - No accounts, ads, tracking, location upload, in-app behavioral analytics, background location, or background transfer
-- Optional feature-gated static JSON updates use Cloudflare R2; the current Release keeps those flags disabled
-- Optional versioned public dataset checks in Debug; Release remains bundled-only behind `REMOTE_DATASET_UPDATES`
+- Versioned static map and agenda JSON updates use Cloudflare R2 in Release, with bundled data as the offline fallback
+- Updates are checked only while the app is open; there is no background transfer
 
 The app bundles factual festival data, independent short summaries, and nine documentary photos by KRLS under CC BY 4.0 with per-photo source and license links. It does not redistribute betevé/Fundació photos, the official PDF, or copied long-form descriptions.
 

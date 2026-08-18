@@ -26,7 +26,7 @@ targets:
       - sdk: CoreLocation.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.gracia2026.unofficial
+        PRODUCT_BUNDLE_IDENTIFIER: com.denis.graciamap
         CODE_SIGN_STYLE: Automatic
         INFOPLIST_FILE: GraciaMap/App/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -35,6 +35,8 @@ targets:
         SUPPORTS_MACCATALYST: NO
       configs:
         Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) REMOTE_DATASET_UPDATES AGENDA_DESTINATION AGENDA_REMOTE_UPDATES AGENDA_PLANNER AGENDA_NOTIFICATIONS"
+        Release:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) REMOTE_DATASET_UPDATES AGENDA_DESTINATION AGENDA_REMOTE_UPDATES AGENDA_PLANNER AGENDA_NOTIFICATIONS"
 
   GraciaMapTests:
@@ -46,7 +48,7 @@ targets:
       - target: GraciaMap
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.gracia2026.unofficial.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.denis.graciamap.tests
         GENERATE_INFOPLIST_FILE: YES
 
   GraciaMapUITests:
@@ -58,5 +60,5 @@ targets:
       - target: GraciaMap
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.gracia2026.unofficial.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.denis.graciamap.uitests
         GENERATE_INFOPLIST_FILE: YES

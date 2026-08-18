@@ -1,6 +1,6 @@
 {
   "name": "Gràcia 2026: Unofficial Map",
-  "subtitle": "Decoración, temas y accesos",
+  "subtitle": "Calles decoradas y agenda",
   "privacyPolicyUrl": "https://github.com/denya/gracia-2026-unofficial/blob/main/PRIVACY_AND_TERMS.md",
-  "privacyPolicyText": "Sin cuentas, analítica, publicidad, seguimiento ni servidor propio. Con permiso, la ubicación solo se usa en el dispositivo y puede revocarse en Ajustes. Favoritos, calles visitadas, filtros y posición permanecen en el dispositivo. El desarrollador no recibe datos. Al borrar la app se borra el estado guardado."
+  "privacyPolicyText": "Sin cuentas, publicidad, seguimiento, carga de ubicación ni analítica de comportamiento dentro de la app. La ubicación, los favoritos, las consultas del planificador y las preferencias de notificación permanecen en el dispositivo. Las actualizaciones obtienen JSON público del mapa y la agenda mediante Cloudflare R2. Cloudflare y la cuenta de alojamiento muestran métricas agregadas de solicitudes y operaciones durante 31 días, solo para la funcionalidad y las operaciones de la app; no se vinculan a la identidad ni se usan para seguimiento. No hay registro HTTP detallado."
 }

@@ -1,6 +1,6 @@
 {
   "name": "Gràcia 2026: Unofficial Map",
-  "subtitle": "Guarniments, temes i accessos",
+  "subtitle": "Carrers guarnits i agenda",
   "privacyPolicyUrl": "https://github.com/denya/gracia-2026-unofficial/blob/main/PRIVACY_AND_TERMS.md",
-  "privacyPolicyText": "Sense comptes, analítica, publicitat, seguiment ni servidor propi. Amb permís, la ubicació només s'utilitza al dispositiu i es pot revocar a Configuració. Favorits, carrers visitats, filtres i posició romanen al dispositiu. El desenvolupador no rep dades. En esborrar l'app s'esborra l'estat desat."
+  "privacyPolicyText": "Sense comptes, publicitat, seguiment, càrrega d'ubicació ni analítica de comportament dins l'app. La ubicació, els favorits, les consultes del planificador i les preferències de notificació romanen al dispositiu. Les actualitzacions obtenen JSON públic del mapa i l'agenda mitjançant Cloudflare R2. Cloudflare i el compte d'allotjament mostren mètriques agregades de peticions i operacions durant 31 dies, només per a la funcionalitat i les operacions de l'app; no es vinculen a la identitat ni s'usen per fer seguiment. No hi ha registre HTTP detallat."
 }

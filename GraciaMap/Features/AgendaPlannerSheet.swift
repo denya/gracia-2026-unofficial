@@ -16,6 +16,7 @@ struct AgendaPlannerSheet: View {
     @State private var fallbackUsed = false
     @State private var modelTask: Task<Void, Never>?
     @State private var submissions = PlannerSubmissionState()
+    @FocusState private var queryFocused: Bool
 
     init(
         catalog: AgendaCatalog,
@@ -49,6 +50,7 @@ struct AgendaPlannerSheet: View {
                         .lineLimit(1...3)
                         .textInputAutocapitalization(.sentences)
                         .submitLabel(.search)
+                        .focused($queryFocused)
                         .onSubmit(run)
                         .accessibilityIdentifier("agenda.planner.query")
                         Button("Run", action: run)
@@ -71,7 +73,7 @@ struct AgendaPlannerSheet: View {
                                     }
                                         .font(.subheadline.weight(.medium))
                                         .padding(.horizontal, 12)
-                                        .frame(minHeight: 44)
+                                        .frame(minHeight: 46)
                                         .background(.quaternary, in: Capsule())
                                 }
                                 .buttonStyle(.plain)
@@ -170,6 +172,7 @@ struct AgendaPlannerSheet: View {
     }
 
     private func run() {
+        queryFocused = false
         modelTask?.cancel()
         fallbackUsed = false
         let planner = DeterministicAgendaPlanner(catalog: catalog)

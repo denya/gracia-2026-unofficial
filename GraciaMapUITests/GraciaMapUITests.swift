@@ -263,6 +263,38 @@ final class GraciaMapUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["agenda.map"].waitForExistence(timeout: 5), "presentation must restore")
     }
 
+    func testAgendaDetailShowOnMapDismissesAndKeepsEventVisible() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-reset-state", "-disable-network",
+            "-agenda-now", "2026-08-18T20:00:00+02:00"
+        ]
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["Agenda"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["Agenda"].tap()
+
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("Derrumband")
+        dismissSearchKeyboard(app)
+
+        let eventID = "fmg26-20260818-2200-placa-sol-concert-amb-derrumband"
+        let event = app.descendants(matching: .any)["agenda.event.\(eventID)"]
+        reveal(event, in: app.windows.firstMatch, requireHittable: true)
+        event.tap()
+
+        let detail = app.navigationBars["Concert amb Derrumband"]
+        XCTAssertTrue(detail.waitForExistence(timeout: 5))
+        let showOnMap = app.buttons["Show in agenda map"]
+        reveal(showOnMap, in: app.windows.firstMatch, requireHittable: true)
+        showOnMap.tap()
+
+        XCTAssertTrue(detail.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["agenda.map"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["agenda.map.event.\(eventID)"].waitForExistence(timeout: 5))
+    }
+
     func testAgendaCalendarAnchorRestores() {
         let app = XCUIApplication()
         app.launchArguments = [
@@ -337,6 +369,7 @@ final class GraciaMapUITests: XCTestCase {
         query.tap()
         query.typeText("18 August after 20:00 music Plaça del Sol")
         app.buttons["agenda.planner.run"].tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["agenda.planner.resultCount"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["agenda.planner.constraint.day"].exists)
         XCTAssertTrue(app.descendants(matching: .any)["agenda.planner.constraint.time"].exists)
@@ -447,7 +480,7 @@ final class GraciaMapUITests: XCTestCase {
         let window = windowElement.frame
         XCTAssertTrue(query.frame.intersects(window))
         for element in chips + [explanation, provenance, resultCount] {
-            reveal(element, in: windowElement)
+            reveal(element, in: windowElement, requireHittable: true)
             XCTAssertTrue(element.frame.intersects(window))
         }
         for chip in chips {
