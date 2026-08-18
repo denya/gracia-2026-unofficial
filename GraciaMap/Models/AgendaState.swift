@@ -30,6 +30,12 @@ enum AgendaScope: String, CaseIterable, Identifiable {
     var title: String { rawValue.capitalized }
 }
 
+struct AgendaRemovedEventNotice: Equatable {
+    let festivalDay: String
+    let reason: String?
+    let replacementEventID: String?
+}
+
 @MainActor
 @Observable
 final class AgendaState {
@@ -41,9 +47,16 @@ final class AgendaState {
     var scope: AgendaScope { didSet { defaults.set(scope.rawValue, forKey: Keys.scope) } }
     var selectedEventID: String? { didSet { defaults.set(selectedEventID, forKey: Keys.selectedEvent) } }
     var listAnchorEventID: String? { didSet { defaults.set(listAnchorEventID, forKey: Keys.anchor) } }
+    var removedEventNotice: AgendaRemovedEventNotice?
     private(set) var selectedTypes: Set<AgendaEventType>
     private(set) var favoriteIDs: Set<String>
     private(set) var missingFavoriteIDs: Set<String> = []
+    #if AGENDA_NOTIFICATIONS
+    var favoriteRemindersEnabled: Bool { didSet { defaults.set(favoriteRemindersEnabled, forKey: Keys.favoriteReminders) } }
+    var dailyAgendaEnabled: Bool { didSet { defaults.set(dailyAgendaEnabled, forKey: Keys.dailyAgenda) } }
+    private(set) var notificationReport: AgendaNotificationReport?
+    @ObservationIgnored private var notificationPreferenceGeneration: UInt64 = 0
+    #endif
 
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -58,8 +71,14 @@ final class AgendaState {
         scope = AgendaScope(rawValue: defaults.string(forKey: Keys.scope) ?? "") ?? .all
         selectedEventID = defaults.string(forKey: Keys.selectedEvent)
         listAnchorEventID = defaults.string(forKey: Keys.anchor)
+        removedEventNotice = nil
         selectedTypes = Set((defaults.stringArray(forKey: Keys.types) ?? []).compactMap(AgendaEventType.init(rawValue:)))
         favoriteIDs = Set(defaults.stringArray(forKey: Keys.favorites) ?? [])
+        #if AGENDA_NOTIFICATIONS
+        favoriteRemindersEnabled = defaults.bool(forKey: Keys.favoriteReminders)
+        dailyAgendaEnabled = defaults.bool(forKey: Keys.dailyAgenda)
+        notificationReport = nil
+        #endif
     }
 
     var activeFilterCount: Int {
@@ -141,6 +160,116 @@ final class AgendaState {
         defaults.set(Array(favoriteIDs).sorted(), forKey: Keys.favorites)
     }
 
+    #if AGENDA_NOTIFICATIONS
+    var notificationPreferences: AgendaNotificationPreferences {
+        AgendaNotificationPreferences(
+            favoriteReminders: favoriteRemindersEnabled,
+            dailyAgenda: dailyAgendaEnabled
+        )
+    }
+
+    func beginNotificationPreferenceIntent(
+        _ preference: AgendaNotificationPreference,
+        enabled: Bool
+    ) -> UInt64 {
+        notificationPreferenceGeneration &+= 1
+        setNotificationPreference(preference, enabled: enabled)
+        return notificationPreferenceGeneration
+    }
+
+    func completeNotificationPreferenceIntent(
+        _ preference: AgendaNotificationPreference,
+        enabled: Bool,
+        generation: UInt64,
+        catalog: AgendaCatalog,
+        scheduler: LocalNotificationScheduler,
+        gate: AgendaNotificationReconcileGate,
+        now: Date
+    ) async {
+        guard notificationPreferenceGeneration == generation else { return }
+        if !enabled {
+            await reconcileNotifications(
+                catalog: catalog,
+                scheduler: scheduler,
+                gate: gate,
+                now: now,
+                intentGeneration: generation
+            )
+            return
+        }
+        if notificationReport == nil {
+            await reconcileNotifications(
+                catalog: catalog,
+                scheduler: scheduler,
+                gate: gate,
+                now: now,
+                intentGeneration: generation
+            )
+            guard notificationPreferenceGeneration == generation else { return }
+        }
+        let authorization = notificationReport?.permission.authorization ?? .notDetermined
+        if authorization == .denied {
+            guard notificationPreferenceGeneration == generation else { return }
+            setNotificationPreference(preference, enabled: false)
+            await reconcileNotifications(
+                catalog: catalog,
+                scheduler: scheduler,
+                gate: gate,
+                now: now,
+                intentGeneration: generation
+            )
+            return
+        }
+        let permission = authorization == .notDetermined
+            ? await scheduler.requestAuthorization()
+            : notificationReport!.permission
+        guard notificationPreferenceGeneration == generation else { return }
+        setNotificationPreference(preference, enabled: permission.authorization.allowsScheduling)
+        await reconcileNotifications(
+            catalog: catalog,
+            scheduler: scheduler,
+            gate: gate,
+            now: now,
+            intentGeneration: generation
+        )
+    }
+
+    func reconcileNotifications(
+        catalog: AgendaCatalog,
+        scheduler: LocalNotificationScheduler,
+        gate: AgendaNotificationReconcileGate,
+        now: Date,
+        intentGeneration: UInt64? = nil
+    ) async {
+        guard intentGeneration.map({ $0 == notificationPreferenceGeneration }) ?? true else { return }
+        let generation = gate.next()
+        guard let report = await scheduler.reconcile(
+            catalog: catalog,
+            favoriteIDs: favoriteIDs,
+            preferences: notificationPreferences,
+            now: now,
+            generation: generation,
+            isCurrent: gate.isCurrent
+        ) else { return }
+        guard gate.isCurrent(generation),
+              intentGeneration.map({ $0 == notificationPreferenceGeneration }) ?? true else { return }
+        notificationReport = report
+        if report.permission.authorization == .denied {
+            notificationPreferenceGeneration &+= 1
+            favoriteRemindersEnabled = false
+            dailyAgendaEnabled = false
+        }
+    }
+
+    private func setNotificationPreference(_ preference: AgendaNotificationPreference, enabled: Bool) {
+        switch preference {
+        case .favoriteReminders: favoriteRemindersEnabled = enabled
+        case .dailyAgenda: dailyAgendaEnabled = enabled
+        }
+    }
+
+    #endif
+
     func clearFilters() {
         searchText = ""
         scope = .all
@@ -152,6 +281,47 @@ final class AgendaState {
         missingFavoriteIDs = favoriteIDs.subtracting(validIDs)
         if let selectedEventID, !validIDs.contains(selectedEventID) { self.selectedEventID = nil }
         if let listAnchorEventID, !validIDs.contains(listAnchorEventID) { self.listAnchorEventID = nil }
+    }
+
+    func reconcile(in catalog: AgendaCatalog) {
+        let validIDs = Set(catalog.events.map(\.id))
+        let selected = selectedEventID
+        let externalNotice = selected == nil ? removedEventNotice : nil
+        removedEventNotice = nil
+        reconcile(validIDs: validIDs)
+        if let externalNotice {
+            removedEventNotice = externalNotice
+            return
+        }
+        guard let selected,
+              let tombstone = catalog.tombstones?.first(where: { $0.id == selected }) else { return }
+        selectedDay = tombstone.festivalDay
+        removedEventNotice = AgendaRemovedEventNotice(
+            festivalDay: tombstone.festivalDay,
+            reason: tombstone.reason,
+            replacementEventID: tombstone.replacementEventId
+        )
+    }
+
+    func open(eventID: String?, festivalDay: String, in catalog: AgendaCatalog) {
+        removedEventNotice = nil
+        autoDay = false
+        selectedDay = festivalDay
+        guard let eventID else {
+            selectedEventID = nil
+            return
+        }
+        if catalog.events.contains(where: { $0.id == eventID }) {
+            selectedEventID = eventID
+            return
+        }
+        selectedEventID = nil
+        let tombstone = catalog.tombstones?.first { $0.id == eventID }
+        removedEventNotice = AgendaRemovedEventNotice(
+            festivalDay: tombstone?.festivalDay ?? festivalDay,
+            reason: tombstone?.reason,
+            replacementEventID: tombstone?.replacementEventId
+        )
     }
 
     static func clear(_ defaults: UserDefaults = .standard) {
@@ -169,7 +339,9 @@ final class AgendaState {
         static let favorites = "agenda.favoriteIDs"
         static let types = "agenda.types"
         static let anchor = "agenda.listAnchorEventID"
-        static let all = [day, autoDay, presentation, grouping, search, scope, selectedEvent, favorites, types, anchor]
+        static let favoriteReminders = "agenda.notifications.favoriteReminders"
+        static let dailyAgenda = "agenda.notifications.dailyAgenda"
+        static let all = [day, autoDay, presentation, grouping, search, scope, selectedEvent, favorites, types, anchor, favoriteReminders, dailyAgenda]
     }
 }
 #endif

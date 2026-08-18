@@ -30,8 +30,8 @@ struct AgendaManifest: Codable, Equatable {
               sha256.range(of: #"^[a-f0-9]{64}$"#, options: .regularExpression) != nil,
               size > 0,
               size <= AgendaClient.maximumPayloadBytes,
-              payloadSchemaVersion == AgendaCatalog.supportedSchemaVersion,
-              minimumSupportedSchemaVersion == AgendaCatalog.supportedSchemaVersion,
+              AgendaCatalog.supportedSchemaVersions.contains(payloadSchemaVersion),
+              minimumSupportedSchemaVersion == payloadSchemaVersion,
               AgendaTime.parseInstant(publishedAt) != nil,
               let url = URL(string: payload, relativeTo: manifestURL.deletingLastPathComponent())?.absoluteURL,
               url.scheme?.lowercased() == "https",
@@ -350,8 +350,51 @@ final class AgendaStore {
     nonisolated static func validateDelta(from old: AgendaCatalog, to new: AgendaCatalog) throws {
         let oldEvents = Dictionary(uniqueKeysWithValues: old.events.map { ($0.id, $0) })
         let newEvents = Dictionary(uniqueKeysWithValues: new.events.map { ($0.id, $0) })
-        guard Set(oldEvents.keys).isSubset(of: Set(newEvents.keys)) else { throw AgendaError.unsafeDelta }
-        for id in oldEvents.keys {
+        let oldTombstones = Dictionary(uniqueKeysWithValues: (old.tombstones ?? []).map { ($0.id, $0) })
+        let newTombstones = Dictionary(uniqueKeysWithValues: (new.tombstones ?? []).map { ($0.id, $0) })
+        let missingIDs = Set(oldEvents.keys).subtracting(newEvents.keys)
+        let removalLimit = min(25, max(1, oldEvents.count / 10))
+        guard missingIDs.count <= removalLimit else { throw AgendaError.unsafeDelta }
+
+        if old.schemaVersion == AgendaCatalog.forwardSchemaVersion {
+            guard new.schemaVersion == AgendaCatalog.forwardSchemaVersion else { throw AgendaError.unsafeDelta }
+        }
+        if new.schemaVersion == AgendaCatalog.supportedSchemaVersion {
+            guard missingIDs.isEmpty else { throw AgendaError.unsafeDelta }
+        } else {
+            guard Set(newTombstones.keys) == missingIDs.union(oldTombstones.keys) else { throw AgendaError.unsafeDelta }
+        }
+        for (id, prior) in oldTombstones {
+            guard newTombstones[id] == prior else { throw AgendaError.unsafeDelta }
+        }
+        for id in missingIDs {
+            let before = oldEvents[id]!
+            guard let tombstone = newTombstones[id],
+                  tombstone.revision > before.revision,
+                  tombstone.formerTitle == before.title,
+                  tombstone.formerStart == before.schedule.start,
+                  tombstone.festivalDay == before.schedule.startDate.map(AgendaTime.festivalDayString),
+                  tombstone.formerVenueId == before.venue.id,
+                  tombstone.formerVenueName == before.venue.name else {
+                throw AgendaError.unsafeDelta
+            }
+            let tombstoneSources = controllingSources(for: tombstone, in: new)
+            guard !tombstoneSources.isEmpty,
+                  tombstoneSources.contains(where: { sourceEvidenceAdvanced($0, from: old, to: new) }) else {
+                throw AgendaError.unsafeDelta
+            }
+            if tombstone.status == .superseded {
+                guard let replacementID = tombstone.replacementEventId,
+                      oldEvents[replacementID] == nil,
+                      let replacement = newEvents[replacementID],
+                      replacement.status == .rescheduled,
+                      replacement.supersedesEventId == tombstone.id,
+                      !tombstoneSources.isDisjoint(with: controllingSources(for: replacement, in: new)) else {
+                    throw AgendaError.unsafeDelta
+                }
+            }
+        }
+        for id in Set(oldEvents.keys).intersection(newEvents.keys) {
             let before = oldEvents[id]!
             let after = newEvents[id]!
             guard after.revision >= before.revision else { throw AgendaError.unsafeDelta }
@@ -381,6 +424,56 @@ final class AgendaStore {
     }
 
     private nonisolated static let lastAutomaticCheckKey = "gracia.agenda.lastAutomaticCheck"
+
+    private nonisolated static func controllingSources(
+        for tombstone: AgendaTombstone,
+        in catalog: AgendaCatalog
+    ) -> Set<String> {
+        let expectedStatus = tombstone.status == .superseded
+            ? AgendaEventStatus.rescheduled.rawValue
+            : tombstone.status.rawValue
+        return Set(tombstone.claims.compactMap { claim in
+            guard claim.outcome == "accepted",
+                  let source = catalog.sourceByID[claim.sourceId],
+                  source.authorityRank <= 2,
+                  source.kind != "map-data",
+                  claim.observed.title?.agendaSearchKey == tombstone.formerTitle.agendaSearchKey,
+                  claim.observed.start == tombstone.formerStart,
+                  claim.observed.venueName?.agendaSearchKey == tombstone.formerVenueName.agendaSearchKey,
+                  claim.observed.status == expectedStatus else { return nil }
+            return claim.sourceId
+        })
+    }
+
+    private nonisolated static func controllingSources(
+        for event: AgendaEvent,
+        in catalog: AgendaCatalog
+    ) -> Set<String> {
+        Set(event.claims.compactMap { claim in
+            guard claim.outcome == "accepted",
+                  let source = catalog.sourceByID[claim.sourceId],
+                  source.authorityRank <= 2,
+                  source.kind != "map-data",
+                  claim.observed.title?.agendaSearchKey == event.title.agendaSearchKey,
+                  claim.observed.start == event.schedule.start,
+                  claim.observed.venueName?.agendaSearchKey == event.venue.name.agendaSearchKey,
+                  claim.observed.status == event.status.rawValue else { return nil }
+            return claim.sourceId
+        })
+    }
+
+    private nonisolated static func sourceEvidenceAdvanced(
+        _ sourceID: String,
+        from old: AgendaCatalog,
+        to new: AgendaCatalog
+    ) -> Bool {
+        guard let before = old.sourceByID[sourceID],
+              let after = new.sourceByID[sourceID],
+              let beforeDate = AgendaTime.parseInstant(before.retrievedAt),
+              let afterDate = AgendaTime.parseInstant(after.retrievedAt),
+              afterDate > beforeDate else { return false }
+        return before.contentSha256 != after.contentSha256 || before.etag != after.etag
+    }
 
     private static func defaultCacheURL() throws -> URL {
         guard let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {

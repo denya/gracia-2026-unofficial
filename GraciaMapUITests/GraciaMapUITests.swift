@@ -319,6 +319,241 @@ final class GraciaMapUITests: XCTestCase {
         XCTAssertTrue(restored.isHittable)
     }
 
+    func testAgendaPlannerFallbackConstraintsAndNestedDetail() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-reset-state", "-disable-network",
+            "-agenda-now", "2026-08-18T20:00:00+02:00",
+            "-agenda-model-fixture", "malformed"
+        ]
+        app.launch()
+        app.tabBars.buttons["Agenda"].tap()
+        let plan = app.buttons["agenda.plan"]
+        XCTAssertTrue(plan.waitForExistence(timeout: 10))
+        plan.tap()
+
+        let query = app.descendants(matching: .any)["agenda.planner.query"]
+        XCTAssertTrue(query.waitForExistence(timeout: 5))
+        query.tap()
+        query.typeText("18 August after 20:00 music Plaça del Sol")
+        app.buttons["agenda.planner.run"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["agenda.planner.resultCount"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["agenda.planner.constraint.day"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["agenda.planner.constraint.time"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["agenda.planner.constraint.category"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["agenda.planner.constraint.venue"].exists)
+        let provenance = app.descendants(matching: .any)["agenda.planner.provenance"]
+        XCTAssertTrue(provenance.waitForExistence(timeout: 5))
+        XCTAssertEqual(provenance.label, "Parser: Standard search")
+        XCTAssertTrue(app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "On-device interpretation couldn't use the whole request")
+        ).firstMatch.waitForExistence(timeout: 5))
+        dismissSearchKeyboard(app)
+
+        let eventID = "fmg26-20260818-2200-placa-sol-concert-amb-derrumband"
+        let event = app.descendants(matching: .any)["agenda.event.\(eventID)"]
+        reveal(event, in: app.windows.firstMatch)
+        event.tap()
+        let detailBar = app.navigationBars["Concert amb Derrumband"]
+        XCTAssertTrue(detailBar.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Show in agenda map"].exists)
+        detailBar.buttons["Done"].tap()
+        XCTAssertTrue(app.navigationBars["Plan"].waitForExistence(timeout: 5), "nested detail dismissal must preserve planner state")
+
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "agenda-planner-standard-fallback"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    func testAgendaPlannerClearInvalidatesDelayedModel() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-reset-state", "-disable-network",
+            "-agenda-now", "2026-08-18T20:00:00+02:00",
+            "-agenda-model-fixture", "delay"
+        ]
+        app.launch()
+        app.tabBars.buttons["Agenda"].tap()
+        app.buttons["agenda.plan"].tap()
+        let query = app.descendants(matching: .any)["agenda.planner.query"]
+        XCTAssertTrue(query.waitForExistence(timeout: 5))
+        query.tap()
+        query.typeText("18 August after 20:00 music")
+        app.buttons["agenda.planner.run"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["agenda.planner.resultCount"].waitForExistence(timeout: 5))
+        app.navigationBars["Plan"].buttons["Clear"].tap()
+        let fallback = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "On-device interpretation couldn't use the whole request")
+        ).firstMatch
+        XCTAssertFalse(fallback.waitForExistence(timeout: 2), "cleared state must not be overwritten by timeout or late model output")
+        XCTAssertFalse(app.descendants(matching: .any)["agenda.planner.constraint.time"].exists)
+    }
+
+    func testAgendaNotificationsDeniedResetsWithoutReprompt() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-reset-state", "-disable-network", "-agenda-notification-fixture", "denied",
+            "-agenda-now", "2026-08-18T20:00:00+02:00"
+        ]
+        app.launch()
+        app.tabBars.buttons["Agenda"].tap()
+        let settings = app.buttons["agenda.notifications"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        settings.tap()
+        XCTAssertTrue(app.navigationBars["Notifications"].waitForExistence(timeout: 5))
+        let form = app.descendants(matching: .any)["agenda.notifications.form"]
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
+        let openSettings = app.buttons["agenda.notifications.openSettings"]
+        let favoriteToggle = app.switches["agenda.notifications.favorites"]
+        for _ in 0..<6 where !favoriteToggle.exists { form.swipeUp() }
+        reveal(favoriteToggle, in: form, requireHittable: true)
+        favoriteToggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        expectation(for: NSPredicate(format: "value == '0'"), evaluatedWith: favoriteToggle)
+        waitForExpectations(timeout: 5)
+        favoriteToggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertFalse(app.alerts.firstMatch.waitForExistence(timeout: 2), "denied state must not invoke the system prompt again")
+        XCTAssertEqual(favoriteToggle.value as? String, "0")
+        for _ in 0..<6 where !openSettings.exists { form.swipeDown() }
+        XCTAssertTrue(openSettings.waitForExistence(timeout: 5))
+        let deniedScreenshot = XCTAttachment(screenshot: app.screenshot())
+        deniedScreenshot.name = "agenda-notifications-denied"
+        deniedScreenshot.lifetime = .keepAlways
+        add(deniedScreenshot)
+    }
+
+    func testAgendaPlannerAX5SEWrappingAndOrder() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-reset-state", "-disable-network",
+            "-agenda-now", "2026-08-18T20:00:00+02:00",
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityExtraExtraExtraLarge"
+        ]
+        app.launch()
+        app.tabBars.buttons["Agenda"].tap()
+        app.buttons["agenda.plan"].tap()
+        let query = app.descendants(matching: .any)["agenda.planner.query"]
+        XCTAssertTrue(query.waitForExistence(timeout: 5))
+        query.tap()
+        query.typeText("18 August after 20:00 music extraordinarilylongsinglewordconstraintforaccessibility")
+        app.buttons["agenda.planner.run"].tap()
+
+        let ids = ["day", "time", "category", "search"]
+        let chips = ids.map { app.descendants(matching: .any)["agenda.planner.constraint.\($0)"] }
+        let explanation = app.descendants(matching: .any)["agenda.planner.explanation"]
+        let provenance = app.descendants(matching: .any)["agenda.planner.provenance"]
+        let resultCount = app.descendants(matching: .any)["agenda.planner.resultCount"]
+        let windowElement = app.windows.firstMatch
+        let window = windowElement.frame
+        XCTAssertTrue(query.frame.intersects(window))
+        for element in chips + [explanation, provenance, resultCount] {
+            reveal(element, in: windowElement)
+            XCTAssertTrue(element.frame.intersects(window))
+        }
+        for chip in chips {
+            XCTAssertGreaterThanOrEqual(chip.frame.height, 43.5, "44pt controls can round just below 44 in XCUI coordinates")
+            XCTAssertLessThanOrEqual(chip.frame.width, window.width - 20)
+        }
+        for pair in zip(chips, chips.dropFirst()) where pair.0.frame.intersects(window) && pair.1.frame.intersects(window) {
+            XCTAssertFalse(pair.0.frame.intersects(pair.1.frame))
+        }
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "agenda-planner-se-ax5"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    func testAgendaNotificationsContextualAllowAndDailyDatePreview() {
+        let eventID = "fmg26-20260818-2100-placa-raspall-viii-sorollada-de-gracia"
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-reset-state", "-disable-network", "-agenda-notification-fixture", "notDetermined",
+            "-agenda-seed-day", "2026-08-18",
+            "-agenda-seed-favorite", eventID,
+            "-agenda-now", "2026-08-17T20:00:00+02:00"
+        ]
+        app.launch()
+        app.tabBars.buttons["Agenda"].tap()
+        app.buttons["agenda.notifications"].tap()
+        let form = app.descendants(matching: .any)["agenda.notifications.form"]
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
+        let permission = app.descendants(matching: .any)["agenda.notifications.permission"]
+        XCTAssertTrue(permission.waitForExistence(timeout: 5))
+        let favoriteToggle = app.switches["agenda.notifications.favorites"]
+        reveal(favoriteToggle, in: form, requireHittable: true)
+        XCTAssertTrue(favoriteToggle.label.contains("Reminds you 30 minutes before each favorite starts"))
+        favoriteToggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        let favoriteScheduled = app.descendants(matching: .any)["agenda.notifications.favoriteScheduled"]
+        expectation(for: NSPredicate(format: "value == %@", "1"), evaluatedWith: favoriteToggle)
+        waitForExpectations(timeout: 5)
+        reveal(favoriteScheduled, in: form)
+        expectation(for: NSPredicate(format: "label == %@", "Scheduled, 1 event"), evaluatedWith: favoriteScheduled)
+        waitForExpectations(timeout: 5)
+        let fixtureRequests = app.descendants(matching: .any)["agenda.notifications.fixtureRequests"]
+        for _ in 0..<6 where !fixtureRequests.exists { form.swipeUp() }
+        XCTAssertTrue(fixtureRequests.waitForExistence(timeout: 5))
+        XCTAssertEqual(fixtureRequests.label, "Fixture permission requests: 1")
+        let fixtureReadback = app.descendants(matching: .any)["agenda.notifications.fixtureReadback"]
+        for _ in 0..<6 where !fixtureReadback.exists { form.swipeUp() }
+        XCTAssertTrue(fixtureReadback.waitForExistence(timeout: 5))
+        XCTAssertTrue(fixtureReadback.label.contains("favorites 1"))
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+
+        app.navigationBars["Notifications"].buttons["Done"].tap()
+        app.terminate()
+        app.launchArguments = [
+            "-reset-state", "-disable-network", "-agenda-notification-fixture", "authorized",
+            "-agenda-seed-favorite", eventID, "-agenda-seed-daily",
+            "-agenda-now", "2026-08-17T20:00:00+02:00"
+        ]
+        app.launch()
+        app.tabBars.buttons["Agenda"].tap()
+        app.buttons["agenda.notifications"].tap()
+        let seededForm = app.descendants(matching: .any)["agenda.notifications.form"]
+        XCTAssertTrue(seededForm.waitForExistence(timeout: 5))
+        let dates = app.descendants(matching: .any)["agenda.notifications.dailyDates"]
+        let readback = app.descendants(matching: .any)["agenda.notifications.fixtureReadback"]
+        for _ in 0..<6 where !readback.exists { seededForm.swipeUp() }
+        XCTAssertTrue(readback.waitForExistence(timeout: 5))
+        XCTAssertTrue(readback.label.contains("daily 1"))
+        reveal(dates, in: seededForm)
+        XCTAssertTrue(dates.label.contains("2026-08-18"))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "agenda-notifications-authorized"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    func testAgendaColdDeepLinkAndMissingEventNotice() {
+        let eventID = "fmg26-20260818-2100-placa-raspall-viii-sorollada-de-gracia"
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-reset-state", "-disable-network",
+            "-agenda-deep-link-event", eventID,
+            "-agenda-deep-link-day", "2026-08-18",
+            "-agenda-now", "2026-08-18T20:00:00+02:00"
+        ]
+        app.launch()
+        let detail = app.navigationBars["VIII Sorollada de Gràcia"]
+        XCTAssertTrue(detail.waitForExistence(timeout: 10))
+        detail.buttons["Done"].tap()
+        app.terminate()
+        app.launchArguments = ["-disable-network", "-agenda-now", "2026-08-18T20:00:00+02:00"]
+        app.launch()
+        XCTAssertFalse(detail.waitForExistence(timeout: 2), "consumed cold link must not replay")
+
+        app.terminate()
+        app.launchArguments = [
+            "-disable-network",
+            "-agenda-deep-link-event", "fmg26-20260818-1200-removed-event",
+            "-agenda-deep-link-day", "2026-08-18",
+            "-agenda-now", "2026-08-18T20:00:00+02:00"
+        ]
+        app.launch()
+        XCTAssertTrue(app.alerts["Event no longer listed"].waitForExistence(timeout: 10))
+        app.alerts["Event no longer listed"].buttons["OK"].tap()
+    }
+
     private func dismissSearchKeyboard(_ app: XCUIApplication) {
         let searchKey = app.keyboards.buttons.matching(NSPredicate(format: "label ==[c] 'search'")).firstMatch
         if searchKey.waitForExistence(timeout: 2) { searchKey.tap() }

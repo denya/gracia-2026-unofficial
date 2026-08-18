@@ -13,8 +13,40 @@ final class AgendaStoreTests: XCTestCase {
         XCTAssertEqual(payloadURL.absoluteString, "https://data.denyamsk.ru/gracia2026/agenda/datasets/1.json")
         XCTAssertEqual(manifest.sha256, "2d8d65b5a451707322a13b20b5e30313bf6362df8c6b4b826263137a7bf9aa36")
         XCTAssertEqual(manifest.size, 570_531)
+        XCTAssertEqual(manifest.payloadSchemaVersion, AgendaCatalog.supportedSchemaVersion)
+        XCTAssertEqual(manifest.minimumSupportedSchemaVersion, AgendaCatalog.supportedSchemaVersion)
         XCTAssertNotNil(AgendaTime.parseInstant(manifest.publishedAt))
         XCTAssertNil(AgendaTime.parse(manifest.publishedAt), "manifest UTC is not an event-local Madrid timestamp")
+    }
+
+    func testForwardManifestRequiresMatchingMinimumReaderSchema() throws {
+        let payload = try bundledData()
+        let incompatible = AgendaManifest(
+            schemaVersion: 1,
+            dataVersion: 2,
+            payload: "datasets/2.json",
+            sha256: AgendaStore.sha256(payload),
+            size: payload.count,
+            payloadSchemaVersion: AgendaCatalog.forwardSchemaVersion,
+            minimumSupportedSchemaVersion: AgendaCatalog.supportedSchemaVersion,
+            publishedAt: "2026-08-18T02:00:00Z"
+        )
+        XCTAssertThrowsError(try incompatible.payloadURL(relativeTo: AgendaClient.productionManifestURL))
+
+        let compatible = AgendaManifest(
+            schemaVersion: 1,
+            dataVersion: 2,
+            payload: "datasets/2.json",
+            sha256: AgendaStore.sha256(payload),
+            size: payload.count,
+            payloadSchemaVersion: AgendaCatalog.forwardSchemaVersion,
+            minimumSupportedSchemaVersion: AgendaCatalog.forwardSchemaVersion,
+            publishedAt: "2026-08-18T02:00:00Z"
+        )
+        XCTAssertEqual(
+            try compatible.payloadURL(relativeTo: AgendaClient.productionManifestURL).lastPathComponent,
+            "2.json"
+        )
     }
 
     @MainActor
@@ -42,6 +74,31 @@ final class AgendaStoreTests: XCTestCase {
         await relaunched.checkForUpdates(force: true)
         XCTAssertEqual(relaunched.status, .failed)
         XCTAssertEqual(relaunched.dataVersion, 2)
+    }
+
+    @MainActor
+    func testPointerRollbackCannotDowngradeCachedClientAndForwardCorrectionRecovers() async throws {
+        let cache = temporaryCacheURL()
+        defer { try? FileManager.default.removeItem(at: cache.deletingLastPathComponent()) }
+        let payload = try bundledData()
+        let transport = AgendaTestTransport()
+        var manifestVersion = 2
+        transport.install { request in
+            request.url?.lastPathComponent == "manifest.json"
+                ? .http(200, self.manifestData(version: manifestVersion, payload: payload))
+                : .http(200, payload)
+        }
+        let store = try AgendaStore(enabled: true, client: transport.client, cacheURL: cache)
+        await store.checkForUpdates(force: true)
+        XCTAssertEqual(store.dataVersion, 2)
+
+        manifestVersion = 1
+        await store.checkForUpdates(force: true)
+        XCTAssertEqual(store.dataVersion, 2, "a pointer rollback protects only clients that did not cache v2")
+
+        manifestVersion = 3
+        await store.checkForUpdates(force: true)
+        XCTAssertEqual(store.dataVersion, 3, "affected clients recover only through a reviewed forward version")
     }
 
     @MainActor

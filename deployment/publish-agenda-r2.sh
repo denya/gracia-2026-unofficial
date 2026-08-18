@@ -4,11 +4,22 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 bucket="denyamsk-public-bucket"
 prefix="gracia2026/agenda"
-payload="$root/GraciaMap/Resources/Agenda2026.json"
-schema="$root/GraciaMap/Resources/AgendaSchema.json"
+payload=${AGENDA_PAYLOAD:-"$root/GraciaMap/Resources/Agenda2026.json"}
+schema=${AGENDA_SCHEMA:-"$root/GraciaMap/Resources/AgendaSchema.json"}
 validator="$root/deployment/agenda/validate.py"
-manifest="$root/deployment/agenda/manifest.json"
+manifest=${AGENDA_MANIFEST:-"$root/deployment/agenda/manifest.json"}
 manifest_dir="$root/deployment/agenda/manifests"
+mode=${1:-}
+
+if test -n "${AGENDA_PREVIOUS_PAYLOAD:-}"; then
+    case "$mode" in
+        --dry-run|--self-test) ;;
+        *)
+            echo "AGENDA_PREVIOUS_PAYLOAD is allowed only for dry-run or self-test; publish must verify the live manifest and payload." >&2
+            exit 2
+            ;;
+    esac
+fi
 
 validate_manifest() {
     jq -e '
@@ -18,10 +29,46 @@ validate_manifest() {
         and .payload == ("datasets/" + (.dataVersion | tostring) + ".json")
         and (.sha256 | test("^[0-9a-f]{64}$"))
         and (.size | type == "number" and . > 0 and . <= 8388608 and floor == .)
-        and .payloadSchemaVersion == "1.0.0"
-        and .minimumSupportedSchemaVersion == "1.0.0"
+        and (.payloadSchemaVersion == "1.0.0" or .payloadSchemaVersion == "1.1.0")
+        and .minimumSupportedSchemaVersion == .payloadSchemaVersion
         and (.publishedAt | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"))
     ' "$1" >/dev/null
+}
+
+validate_payload() {
+    candidate=$1
+    candidate_schema=$2
+    previous=$3
+    uv run --with 'jsonschema[format]>=4.23,<5' python "$validator" "$candidate" --schema "$candidate_schema" --previous "$previous"
+}
+
+prepare_previous_payload() {
+    destination=$1
+    if test -n "${AGENDA_PREVIOUS_PAYLOAD:-}"; then
+        test -f "$AGENDA_PREVIOUS_PAYLOAD" && test ! -L "$AGENDA_PREVIOUS_PAYLOAD" || {
+            echo "AGENDA_PREVIOUS_PAYLOAD must be an explicit regular file." >&2
+            return 1
+        }
+        previous_schema=${AGENDA_PREVIOUS_SCHEMA:-"$root/GraciaMap/Resources/AgendaSchema.json"}
+        uv run --with 'jsonschema[format]>=4.23,<5' python "$validator" "$AGENDA_PREVIOUS_PAYLOAD" --schema "$previous_schema"
+        cp "$AGENDA_PREVIOUS_PAYLOAD" "$destination"
+        return
+    fi
+
+    live_manifest="$destination.manifest"
+    curl --fail --silent --show-error --output "$live_manifest" "https://data.denyamsk.ru/$prefix/manifest.json"
+    validate_manifest "$live_manifest"
+    live_payload=$(jq -r '.payload' "$live_manifest")
+    curl --fail --silent --show-error --output "$destination" "https://data.denyamsk.ru/$prefix/$live_payload"
+    test "$(stat -f '%z' "$destination")" = "$(jq -r '.size' "$live_manifest")"
+    test "$(shasum -a 256 "$destination" | awk '{print $1}')" = "$(jq -r '.sha256' "$live_manifest")"
+    test "$(jq -r '.schemaVersion' "$destination")" = "$(jq -r '.payloadSchemaVersion' "$live_manifest")"
+    case "$(jq -r '.schemaVersion' "$destination")" in
+        1.0.0) previous_schema="$root/GraciaMap/Resources/AgendaSchema.json" ;;
+        1.1.0) previous_schema="$root/deployment/agenda/AgendaSchema-1.1.0.unshipped.json" ;;
+        *) echo "Unsupported live agenda schema." >&2; return 1 ;;
+    esac
+    uv run --with 'jsonschema[format]>=4.23,<5' python "$validator" "$destination" --schema "$previous_schema"
 }
 
 validate_manifest "$manifest"
@@ -31,7 +78,12 @@ expected_size=$(jq -r '.size' "$manifest")
 test "$(jq -r '.schemaVersion' "$payload")" = "$(jq -r '.payloadSchemaVersion' "$manifest")"
 test "$(stat -f '%z' "$payload")" = "$expected_size"
 test "$(shasum -a 256 "$payload" | awk '{print $1}')" = "$expected_sha"
-uv run --with 'jsonschema[format]>=4.23,<5' python "$validator" "$payload" --schema "$schema"
+previous_dir=$(mktemp -d)
+previous_payload="$previous_dir/previous.json"
+prepare_previous_payload "$previous_payload"
+validate_payload "$payload" "$schema" "$previous_payload"
+uv run --with 'jsonschema[format]>=4.23,<5' python "$validator" "$root/GraciaMap/Resources/Agenda2026.json" --schema "$root/GraciaMap/Resources/AgendaSchema.json" --self-test
+rm -rf "$previous_dir"
 wrangler --version | grep -E '^([Ww]rangler )?4\.' >/dev/null
 
 if test "$#" -ge 1 && test "$1" = "--dry-run"; then
@@ -88,7 +140,16 @@ if test "$#" -eq 1 && test "$1" = "--self-test"; then
     ! resolve_rollback_manifest "$manifest_dir/.publisher-self-test.json" >/dev/null 2>&1
     ! resolve_rollback_manifest "$manifest_dir/.publisher-self-test-link.json" >/dev/null 2>&1
     ! resolve_rollback_manifest "$manifest_dir/../manifest.json" >/dev/null 2>&1
-    echo "Agenda publisher rollback-path self-test passed."
+    contract_dir=$(mktemp -d)
+    jq '.payloadSchemaVersion = "1.1.0" | .minimumSupportedSchemaVersion = "1.1.0"' "$manifest" > "$contract_dir/valid-1.1.json"
+    jq '.payloadSchemaVersion = "1.1.0" | .minimumSupportedSchemaVersion = "1.0.0"' "$manifest" > "$contract_dir/invalid-1.1.json"
+    validate_manifest "$contract_dir/valid-1.1.json"
+    ! validate_manifest "$contract_dir/invalid-1.1.json"
+    ! AGENDA_PREVIOUS_PAYLOAD="$payload" "$root/deployment/publish-agenda-r2.sh" --publish >"$contract_dir/publish-override.log" 2>&1
+    grep -F "publish must verify the live manifest and payload" "$contract_dir/publish-override.log" >/dev/null
+    uv run --with 'jsonschema[format]>=4.23,<5' python "$validator" "$payload" --schema "$schema" --self-test
+    rm -rf "$contract_dir"
+    echo "Agenda publisher path, manifest 1.0/1.1, and validator self-tests passed."
     exit 0
 fi
 
@@ -105,6 +166,7 @@ fi
 
 test "$#" -eq 1 && test "$1" = "--publish" || {
     echo "Usage: $0 --dry-run | --publish | --rollback <committed-manifest.json> | --self-test" >&2
+    echo "Future unshipped inputs may be supplied with AGENDA_PAYLOAD, AGENDA_SCHEMA, and AGENDA_MANIFEST." >&2
     exit 2
 }
 

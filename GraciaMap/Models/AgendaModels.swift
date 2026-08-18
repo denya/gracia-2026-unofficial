@@ -35,6 +35,12 @@ enum AgendaEventStatus: String, Codable {
     case postponed
 }
 
+enum AgendaTombstoneStatus: String, Codable {
+    case cancelled
+    case postponed
+    case superseded
+}
+
 enum AgendaVerificationStatus: String, Codable {
     case verified
     case provisional
@@ -203,8 +209,26 @@ struct AgendaEvent: Codable, Hashable, Identifiable {
     }
 }
 
+struct AgendaTombstone: Codable, Hashable, Identifiable {
+    let id: String
+    let revision: Int
+    let festivalDay: String
+    let formerTitle: String
+    let formerStart: String
+    let formerVenueId: String
+    let formerVenueName: String
+    let status: AgendaTombstoneStatus
+    let reason: String
+    let replacementEventId: String?
+    let sourceIds: [String]
+    let claims: [AgendaClaim]
+}
+
 struct AgendaCatalog: Codable, Hashable {
     static let supportedSchemaVersion = "1.0.0"
+    static let forwardSchemaVersion = "1.1.0"
+    static let maximumTombstones = 100
+    static let supportedSchemaVersions: Set<String> = [supportedSchemaVersion, forwardSchemaVersion]
     static let allowedTags: Set<String> = [
         "accessible", "blues", "circus", "comedy", "community", "dance",
         "digital-fabrication", "electronic", "fair", "festival", "folk",
@@ -228,6 +252,7 @@ struct AgendaCatalog: Codable, Hashable {
     let coverage: AgendaCoverage
     let sources: [AgendaSource]
     let events: [AgendaEvent]
+    let tombstones: [AgendaTombstone]?
 
     static func load(bundle: Bundle = .main) throws -> (AgendaCatalog, Data) {
         guard let url = bundle.url(forResource: "Agenda2026", withExtension: "json") else {
@@ -253,7 +278,10 @@ struct AgendaCatalog: Codable, Hashable {
     }
 
     func festivalDays() -> [String] {
-        Array(Set(events.compactMap { $0.schedule.startDate.map(AgendaTime.festivalDayString) })).sorted()
+        Array(Set(
+            events.compactMap { $0.schedule.startDate.map(AgendaTime.festivalDayString) }
+                + (tombstones ?? []).map(\.festivalDay)
+        )).sorted()
     }
 
     func isStale(at now: Date, maximumAge: TimeInterval = 8 * 60 * 60) -> Bool {
@@ -274,7 +302,7 @@ struct AgendaCatalog: Codable, Hashable {
     }
 
     private func validate() throws {
-        guard schemaVersion == Self.supportedSchemaVersion,
+        guard Self.supportedSchemaVersions.contains(schemaVersion),
               edition == 2026,
               timezone == AgendaTime.zone.identifier,
               coverage.status == "partial" || coverage.status == "complete",
@@ -287,8 +315,19 @@ struct AgendaCatalog: Codable, Hashable {
               Set(events.map(\.id)).count == events.count else {
             throw AgendaError.invalidData
         }
+        if schemaVersion == Self.supportedSchemaVersion {
+            guard tombstones == nil else { throw AgendaError.invalidData }
+        } else {
+            guard let tombstones,
+                  tombstones.count <= Self.maximumTombstones,
+                  Set(tombstones.map(\.id)).count == tombstones.count,
+                  Set(tombstones.map(\.id)).isDisjoint(with: Set(events.map(\.id))) else {
+                throw AgendaError.invalidData
+            }
+        }
         let sourceByID = sourceByID
         let eventIDs = Set(events.map(\.id))
+        let tombstoneIDs = Set((tombstones ?? []).map(\.id))
         var fingerprints: Set<String> = []
         var venues: [String: AgendaVenue] = [:]
         for source in sources {
@@ -328,7 +367,7 @@ struct AgendaCatalog: Codable, Hashable {
                   Set(event.tags).count == event.tags.count,
                   event.tags.count <= 8,
                   event.status == .scheduled || event.statusNote?.isEmpty == false,
-                  event.supersedesEventId.map(eventIDs.contains) ?? true,
+                  event.supersedesEventId.map({ eventIDs.contains($0) || tombstoneIDs.contains($0) }) ?? true,
                   AgendaTime.parse(event.verification.lastVerifiedAt) != nil else {
                 throw AgendaError.invalidData
             }
@@ -374,6 +413,53 @@ struct AgendaCatalog: Codable, Hashable {
                 guard controllingClaim else { throw AgendaError.invalidData }
             }
         }
+        for tombstone in tombstones ?? [] {
+            guard tombstone.id.range(of: #"^fmg26-[0-9]{8}-[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*$"#, options: .regularExpression) != nil,
+                  tombstone.revision > 1,
+                  tombstone.festivalDay.range(of: #"^2026-08-[0-9]{2}$"#, options: .regularExpression) != nil,
+                  (1...120).contains(tombstone.formerTitle.count),
+                  let formerStart = AgendaTime.parse(tombstone.formerStart),
+                  AgendaTime.festivalDayString(for: formerStart) == tombstone.festivalDay,
+                  !tombstone.formerVenueId.isEmpty,
+                  (1...120).contains(tombstone.formerVenueName.count),
+                  (1...240).contains(tombstone.reason.count),
+                  Set(tombstone.sourceIds).count == tombstone.sourceIds.count,
+                  !tombstone.sourceIds.isEmpty,
+                  tombstone.sourceIds.allSatisfy({ sourceByID[$0] != nil }),
+                  tombstone.claims.allSatisfy({ tombstone.sourceIds.contains($0.sourceId) }),
+                  tombstone.claims.allSatisfy({ claim in
+                      Self.allowedClaimOutcomes.contains(claim.outcome)
+                          && claim.observed.status.map(Self.allowedObservedStatuses.contains) ?? true
+                  }),
+                  tombstone.status == .superseded
+                    ? tombstone.replacementEventId.flatMap({ replacementID in
+                        events.first(where: { $0.id == replacementID })?.supersedesEventId
+                    }) == tombstone.id
+                    : tombstone.replacementEventId == nil else {
+                throw AgendaError.invalidData
+            }
+            let controllingStatus = tombstone.status == .superseded
+                ? AgendaEventStatus.rescheduled.rawValue
+                : tombstone.status.rawValue
+            let controllingClaim = tombstone.claims.contains { claim in
+                guard claim.outcome == "accepted",
+                      let source = sourceByID[claim.sourceId],
+                      source.authorityRank <= 2,
+                      source.kind != "map-data" else { return false }
+                return claim.observed.title?.agendaSearchKey == tombstone.formerTitle.agendaSearchKey
+                    && claim.observed.start == tombstone.formerStart
+                    && claim.observed.venueName?.agendaSearchKey == tombstone.formerVenueName.agendaSearchKey
+                    && claim.observed.status == controllingStatus
+            }
+            guard controllingClaim else { throw AgendaError.invalidData }
+        }
+        let tombstoneByID = Dictionary(uniqueKeysWithValues: (tombstones ?? []).map { ($0.id, $0) })
+        for event in events {
+            guard let tombstoneID = event.supersedesEventId,
+                  let tombstone = tombstoneByID[tombstoneID] else { continue }
+            guard tombstone.status == .superseded,
+                  tombstone.replacementEventId == event.id else { throw AgendaError.invalidData }
+        }
     }
 
     private static func title(_ observed: String?, supports canonical: String, performers: [String]) -> Bool {
@@ -398,7 +484,14 @@ struct AgendaCatalog: Codable, Hashable {
         guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw AgendaError.invalidData
         }
-        try keys(root, allowed: ["schemaVersion", "edition", "timezone", "generatedAt", "lastVerifiedAt", "coverage", "sources", "events"], required: ["schemaVersion", "edition", "timezone", "generatedAt", "lastVerifiedAt", "coverage", "sources", "events"])
+        guard let schemaVersion = root["schemaVersion"] as? String,
+              supportedSchemaVersions.contains(schemaVersion) else { throw AgendaError.invalidData }
+        let tombstoneKey = schemaVersion == forwardSchemaVersion ? ["tombstones"] : []
+        try keys(
+            root,
+            allowed: Set(["schemaVersion", "edition", "timezone", "generatedAt", "lastVerifiedAt", "coverage", "sources", "events"] + tombstoneKey),
+            required: Set(["schemaVersion", "edition", "timezone", "generatedAt", "lastVerifiedAt", "coverage", "sources", "events"] + tombstoneKey)
+        )
         if let coverage = root["coverage"] as? [String: Any] {
             try keys(coverage, allowed: ["status", "note"], required: ["status", "note"])
         }
@@ -426,6 +519,23 @@ struct AgendaCatalog: Codable, Hashable {
                 guard let observed = claim["observed"] as? [String: Any] else { throw AgendaError.invalidData }
                 try keys(observed, allowed: ["title", "start", "end", "venueName", "status"], required: [])
                 guard !observed.isEmpty else { throw AgendaError.invalidData }
+            }
+        }
+        if schemaVersion == forwardSchemaVersion {
+            guard let tombstones = root["tombstones"] as? [[String: Any]] else { throw AgendaError.invalidData }
+            for tombstone in tombstones {
+                try keys(
+                    tombstone,
+                    allowed: ["id", "revision", "festivalDay", "formerTitle", "formerStart", "formerVenueId", "formerVenueName", "status", "reason", "replacementEventId", "sourceIds", "claims"],
+                    required: ["id", "revision", "festivalDay", "formerTitle", "formerStart", "formerVenueId", "formerVenueName", "status", "reason", "replacementEventId", "sourceIds", "claims"]
+                )
+                guard let claims = tombstone["claims"] as? [[String: Any]] else { throw AgendaError.invalidData }
+                for claim in claims {
+                    try keys(claim, allowed: ["sourceId", "outcome", "observed", "note"], required: ["sourceId", "outcome", "observed", "note"])
+                    guard let observed = claim["observed"] as? [String: Any] else { throw AgendaError.invalidData }
+                    try keys(observed, allowed: ["title", "start", "end", "venueName", "status"], required: [])
+                    guard !observed.isEmpty else { throw AgendaError.invalidData }
+                }
             }
         }
     }

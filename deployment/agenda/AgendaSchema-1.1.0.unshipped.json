@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gracia 2026 Agenda Dataset 1.1 tombstone extension (unshipped)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "edition", "timezone", "generatedAt", "lastVerifiedAt", "coverage", "sources", "events", "tombstones"],
+  "properties": {
+    "schemaVersion": { "const": "1.1.0" },
+    "edition": { "const": 2026 },
+    "timezone": { "const": "Europe/Madrid" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "lastVerifiedAt": { "type": "string", "format": "date-time" },
+    "coverage": { "type": "object" },
+    "sources": { "type": "array", "minItems": 1 },
+    "events": { "type": "array", "minItems": 1 },
+    "tombstones": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/tombstone" }
+    }
+  },
+  "$defs": {
+    "eventId": {
+      "type": "string",
+      "pattern": "^fmg26-[0-9]{8}-[0-9]{4}-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 160
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "outcome", "observed", "note"],
+      "properties": {
+        "sourceId": { "$ref": "#/$defs/sourceId" },
+        "outcome": { "enum": ["accepted", "corroborating", "conflicting", "rejected"] },
+        "observed": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "title": { "type": ["string", "null"], "maxLength": 120 },
+            "start": { "type": ["string", "null"], "format": "date-time" },
+            "end": { "type": ["string", "null"], "format": "date-time" },
+            "venueName": { "type": ["string", "null"], "maxLength": 120 },
+            "status": { "enum": ["scheduled", "rescheduled", "cancelled", "postponed", "unknown"] }
+          }
+        },
+        "note": { "type": "string", "minLength": 1, "maxLength": 240 }
+      }
+    },
+    "tombstone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision", "festivalDay", "formerTitle", "formerStart", "formerVenueId", "formerVenueName", "status", "reason", "replacementEventId", "sourceIds", "claims"],
+      "properties": {
+        "id": { "$ref": "#/$defs/eventId" },
+        "revision": { "type": "integer", "minimum": 2 },
+        "festivalDay": { "type": "string", "pattern": "^2026-08-(?:1[4-9]|2[01])$" },
+        "formerTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "formerStart": { "type": "string", "format": "date-time" },
+        "formerVenueId": { "$ref": "#/$defs/sourceId" },
+        "formerVenueName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "enum": ["cancelled", "postponed", "superseded"] },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "replacementEventId": {
+          "anyOf": [{ "$ref": "#/$defs/eventId" }, { "type": "null" }]
+        },
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/sourceId" }
+        },
+        "claims": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/claim" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "superseded" } } },
+          "then": { "properties": { "replacementEventId": { "$ref": "#/$defs/eventId" } } },
+          "else": { "properties": { "replacementEventId": { "type": "null" } } }
+        }
+      ]
+    }
+  }
+}

@@ -8,13 +8,17 @@
 
 /* Begin PBXBuildFile section */
 		00C729DE38165B92F0B7F954 /* GraciaMapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F63347E5A1C669B18FC3AF8 /* GraciaMapApp.swift */; };
+		01B6AFE77735980D1D66B50E /* AgendaNotificationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A1B62176AAC730016A65FC4 /* AgendaNotificationSettings.swift */; };
 		0B6815B61B90BCFDBE81E1C3 /* berga.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9750CE6D1A8B997B04130761 /* berga.jpg */; };
 		136AE95A418711FFCC9C883C /* LocationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3C29DC8B28B79AC1BC8F40E /* LocationController.swift */; };
 		1A7AD936285EFFC66008BD14 /* verdi.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 34634A66A4A27B826B4685CC /* verdi.jpg */; };
 		1C36EE7E7313204691C99FF3 /* lluis-vives.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5C435B030D8BFD324CE4A936 /* lluis-vives.jpg */; };
 		20EEFBD899EFB276C3A10DFD /* FestivalMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E75A28227E0DB8D3BC4299C /* FestivalMapView.swift */; };
+		214F87C1C1654A1F020D99E5 /* AgendaPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB7943F64D8CED21CC023F3 /* AgendaPlanner.swift */; };
 		3DE4BDD29980A1EE68D0E344 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B2E119AB58ACD6DF4F19DECE /* Assets.xcassets */; };
 		3E517EA6A7CD3183D3956E49 /* AgendaCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FC32F9B3AC7EFDE72AE2977 /* AgendaCoreTests.swift */; };
+		47B1F86C1CEAF9F46C0FA342 /* FoundationModelsPlannerAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7973E229DFAF9A1A61206D66 /* FoundationModelsPlannerAdapter.swift */; };
+		47D6F90FB5F5CB400E15BAD8 /* AgendaPlannerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C90286334C5A346677D5DDB /* AgendaPlannerSheet.swift */; };
 		48DAC4C30E95427F45F84FF4 /* placa-nord.jpg in Resources */ = {isa = PBXBuildFile; fileRef = ADC49A8F7BB1F25B7C58D71A /* placa-nord.jpg */; };
 		4F0EFCE568B65F21E3AE9347 /* DatasetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C066E7CD9E177B17C13E2C /* DatasetStore.swift */; };
 		6AC115A1024CEEAD116D5DE0 /* AgendaState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422E93960A0C7257558012AA /* AgendaState.swift */; };
@@ -28,14 +32,19 @@
 		9E5AD1667CDF92E4A2CD76DC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EE25C4A42503813212BD18A0 /* PrivacyInfo.xcprivacy */; };
 		A30EEE35D272F9FE138C0635 /* AgendaSchema.json in Resources */ = {isa = PBXBuildFile; fileRef = 2EE76A7CBBE97A3AACAA0F67 /* AgendaSchema.json */; };
 		A9576E9FB71E12F1C63E14FB /* AgendaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2BA1B364DD2B03FC6F6B4F /* AgendaStore.swift */; };
+		AC6644E93BC796F68A7CBF95 /* AgendaTombstoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F81DC27772B7A1D1BCB712B /* AgendaTombstoneTests.swift */; };
 		AEFB077027C9A00D7D7F157B /* joan-blanques-baix-tot.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2254A5EA56DB304F38097731 /* joan-blanques-baix-tot.jpg */; };
 		B45BB30EDADCDB0F6DEA17D9 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2D7592220778F0AEFA0894D /* MapKit.framework */; };
+		B600D33569213DAD3B6A3349 /* AgendaNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A37484E6881D0B9C93D86A1 /* AgendaNotifications.swift */; };
+		C001103D6FE20134271A8042 /* AgendaPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A21F1AF82A0F9B15F0185134 /* AgendaPlannerTests.swift */; };
 		C7EB9F04E0A47668C10D3DC5 /* DatasetStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393823F8EDE621DB00FF9958 /* DatasetStoreTests.swift */; };
+		C9BB4D9F2A42FD84FEC94365 /* AgendaFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 177A6BD751DEB021C53C4D51 /* AgendaFeatures.swift */; };
 		CB19B5856C69F3C6B82D785C /* travessia-sant-antoni.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FF34F9DEB0DD6D8FC9120E72 /* travessia-sant-antoni.jpg */; };
 		D6DFC2B36BF70DC0B01477D9 /* GraciaMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */; };
 		DD8DB471469238524188D9F2 /* sant-miquel.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 152707940608134C33193680 /* sant-miquel.jpg */; };
 		E2D901EC16442436C022CD9D /* AgendaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF21C9DA7B88BC4983D87AED /* AgendaView.swift */; };
 		EF9D8F749C063BC00B83D101 /* AgendaStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A38542CD76525B7954FA0B /* AgendaStoreTests.swift */; };
+		F4317BDA58C76A5549D2DC5B /* AgendaNotificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 993CE1DD10A3F68CD462DD41 /* AgendaNotificationTests.swift */; };
 		F73424BF3363F49BE4C66415 /* poble-gitano.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 32999B8A2A7FDF7BA30B27F8 /* poble-gitano.jpg */; };
 		F7CB5E4FA4C21DBBB777A32E /* providencia.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A25A15A6D439212CD22E5FC0 /* providencia.jpg */; };
 /* End PBXBuildFile section */
@@ -59,6 +68,8 @@
 
 /* Begin PBXFileReference section */
 		152707940608134C33193680 /* sant-miquel.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "sant-miquel.jpg"; sourceTree = "<group>"; };
+		177A6BD751DEB021C53C4D51 /* AgendaFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaFeatures.swift; sourceTree = "<group>"; };
+		1FB7943F64D8CED21CC023F3 /* AgendaPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaPlanner.swift; sourceTree = "<group>"; };
 		2254A5EA56DB304F38097731 /* joan-blanques-baix-tot.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "joan-blanques-baix-tot.jpg"; sourceTree = "<group>"; };
 		27C066E7CD9E177B17C13E2C /* DatasetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatasetStore.swift; sourceTree = "<group>"; };
 		2D37775CF681DFACC1A01C29 /* Agenda2026.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Agenda2026.json; sourceTree = "<group>"; };
@@ -71,16 +82,23 @@
 		3FC32F9B3AC7EFDE72AE2977 /* AgendaCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaCoreTests.swift; sourceTree = "<group>"; };
 		422E93960A0C7257558012AA /* AgendaState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaState.swift; sourceTree = "<group>"; };
 		48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapTests.swift; sourceTree = "<group>"; };
+		4A37484E6881D0B9C93D86A1 /* AgendaNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaNotifications.swift; sourceTree = "<group>"; };
 		4D7E0AEAABF074A486A46EF2 /* FestivalData.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = FestivalData.json; sourceTree = "<group>"; };
 		4E24BDC348A182F12078A123 /* GraciaMap.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GraciaMap.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4F63347E5A1C669B18FC3AF8 /* GraciaMapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapApp.swift; sourceTree = "<group>"; };
 		5114BA20E14C553140FEB188 /* FestivalAppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalAppState.swift; sourceTree = "<group>"; };
 		5C435B030D8BFD324CE4A936 /* lluis-vives.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "lluis-vives.jpg"; sourceTree = "<group>"; };
 		5E75A28227E0DB8D3BC4299C /* FestivalMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalMapView.swift; sourceTree = "<group>"; };
+		6A1B62176AAC730016A65FC4 /* AgendaNotificationSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaNotificationSettings.swift; sourceTree = "<group>"; };
 		7900101D8331151168B2E593 /* GraciaMapUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraciaMapUITests.swift; sourceTree = "<group>"; };
+		7973E229DFAF9A1A61206D66 /* FoundationModelsPlannerAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationModelsPlannerAdapter.swift; sourceTree = "<group>"; };
+		7F81DC27772B7A1D1BCB712B /* AgendaTombstoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaTombstoneTests.swift; sourceTree = "<group>"; };
 		8A2BA1B364DD2B03FC6F6B4F /* AgendaStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaStore.swift; sourceTree = "<group>"; };
 		8CD6A4C385E91E2EB4F92634 /* FestivalPlace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalPlace.swift; sourceTree = "<group>"; };
 		9750CE6D1A8B997B04130761 /* berga.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = berga.jpg; sourceTree = "<group>"; };
+		993CE1DD10A3F68CD462DD41 /* AgendaNotificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaNotificationTests.swift; sourceTree = "<group>"; };
+		9C90286334C5A346677D5DDB /* AgendaPlannerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaPlannerSheet.swift; sourceTree = "<group>"; };
+		A21F1AF82A0F9B15F0185134 /* AgendaPlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaPlannerTests.swift; sourceTree = "<group>"; };
 		A25A15A6D439212CD22E5FC0 /* providencia.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = providencia.jpg; sourceTree = "<group>"; };
 		A2D7592220778F0AEFA0894D /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		ADC49A8F7BB1F25B7C58D71A /* placa-nord.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "placa-nord.jpg"; sourceTree = "<group>"; };
@@ -119,12 +137,16 @@
 		0FBA55C473F7A66E7E6B30CE /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				177A6BD751DEB021C53C4D51 /* AgendaFeatures.swift */,
 				E36277C2D2E0E90EEAC1F32A /* AgendaModels.swift */,
+				4A37484E6881D0B9C93D86A1 /* AgendaNotifications.swift */,
+				1FB7943F64D8CED21CC023F3 /* AgendaPlanner.swift */,
 				422E93960A0C7257558012AA /* AgendaState.swift */,
 				8A2BA1B364DD2B03FC6F6B4F /* AgendaStore.swift */,
 				27C066E7CD9E177B17C13E2C /* DatasetStore.swift */,
 				5114BA20E14C553140FEB188 /* FestivalAppState.swift */,
 				8CD6A4C385E91E2EB4F92634 /* FestivalPlace.swift */,
+				7973E229DFAF9A1A61206D66 /* FoundationModelsPlannerAdapter.swift */,
 				D3C29DC8B28B79AC1BC8F40E /* LocationController.swift */,
 			);
 			path = Models;
@@ -181,6 +203,8 @@
 		6054E2DE71B20A688848FE5A /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				6A1B62176AAC730016A65FC4 /* AgendaNotificationSettings.swift */,
+				9C90286334C5A346677D5DDB /* AgendaPlannerSheet.swift */,
 				CF21C9DA7B88BC4983D87AED /* AgendaView.swift */,
 				5E75A28227E0DB8D3BC4299C /* FestivalMapView.swift */,
 			);
@@ -222,7 +246,10 @@
 			isa = PBXGroup;
 			children = (
 				3FC32F9B3AC7EFDE72AE2977 /* AgendaCoreTests.swift */,
+				993CE1DD10A3F68CD462DD41 /* AgendaNotificationTests.swift */,
+				A21F1AF82A0F9B15F0185134 /* AgendaPlannerTests.swift */,
 				F6A38542CD76525B7954FA0B /* AgendaStoreTests.swift */,
+				7F81DC27772B7A1D1BCB712B /* AgendaTombstoneTests.swift */,
 				393823F8EDE621DB00FF9958 /* DatasetStoreTests.swift */,
 				48D95F28A4B74651925FD2C1 /* GraciaMapTests.swift */,
 			);
@@ -362,7 +389,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C9BB4D9F2A42FD84FEC94365 /* AgendaFeatures.swift in Sources */,
 				89A288F95D46A422FB11ADC3 /* AgendaModels.swift in Sources */,
+				01B6AFE77735980D1D66B50E /* AgendaNotificationSettings.swift in Sources */,
+				B600D33569213DAD3B6A3349 /* AgendaNotifications.swift in Sources */,
+				214F87C1C1654A1F020D99E5 /* AgendaPlanner.swift in Sources */,
+				47D6F90FB5F5CB400E15BAD8 /* AgendaPlannerSheet.swift in Sources */,
 				6AC115A1024CEEAD116D5DE0 /* AgendaState.swift in Sources */,
 				A9576E9FB71E12F1C63E14FB /* AgendaStore.swift in Sources */,
 				E2D901EC16442436C022CD9D /* AgendaView.swift in Sources */,
@@ -370,6 +402,7 @@
 				9D08B8BE15379A7519F4D4B1 /* FestivalAppState.swift in Sources */,
 				20EEFBD899EFB276C3A10DFD /* FestivalMapView.swift in Sources */,
 				7B0111C49688740BE3E24165 /* FestivalPlace.swift in Sources */,
+				47B1F86C1CEAF9F46C0FA342 /* FoundationModelsPlannerAdapter.swift in Sources */,
 				00C729DE38165B92F0B7F954 /* GraciaMapApp.swift in Sources */,
 				136AE95A418711FFCC9C883C /* LocationController.swift in Sources */,
 			);
@@ -380,7 +413,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				3E517EA6A7CD3183D3956E49 /* AgendaCoreTests.swift in Sources */,
+				F4317BDA58C76A5549D2DC5B /* AgendaNotificationTests.swift in Sources */,
+				C001103D6FE20134271A8042 /* AgendaPlannerTests.swift in Sources */,
 				EF9D8F749C063BC00B83D101 /* AgendaStoreTests.swift in Sources */,
+				AC6644E93BC796F68A7CBF95 /* AgendaTombstoneTests.swift in Sources */,
 				C7EB9F04E0A47668C10D3DC5 /* DatasetStoreTests.swift in Sources */,
 				D6DFC2B36BF70DC0B01477D9 /* GraciaMapTests.swift in Sources */,
 			);
@@ -434,7 +470,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = org.gracia2026.unofficial;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) REMOTE_DATASET_UPDATES AGENDA_DESTINATION AGENDA_REMOTE_UPDATES";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) REMOTE_DATASET_UPDATES AGENDA_DESTINATION AGENDA_REMOTE_UPDATES AGENDA_PLANNER AGENDA_NOTIFICATIONS";
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;

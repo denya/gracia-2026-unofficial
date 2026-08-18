@@ -809,6 +809,12 @@ private struct LegalNotice: View {
                 }
                 Section("Privacy") {
                     Text("No accounts, ads, tracking, location upload, or in-app behavioral analytics. When location permission is granted, location is used only on your device. Favorites, visits, agenda state, and map state stay on your device; deleting the app erases them.")
+                    #if AGENDA_PLANNER
+                    Text("Natural-language agenda requests are interpreted on this device and are not sent to the developer or a third-party AI. Standard search remains available without Apple Intelligence.")
+                    #endif
+                    #if AGENDA_NOTIFICATIONS
+                    Text("Optional agenda notifications are local to this iPhone. Preferences and prepared schedules are not uploaded; delivery and freshness are not guaranteed until the app next runs.")
+                    #endif
                     #if REMOTE_DATASET_UPDATES
                     Text("While the app is open, this build may fetch static public JSON from data.denyamsk.ru through Cloudflare R2. The request has no account or app-specific identifier. Cloudflare and the hosting account receive ordinary connection/operation data and expose aggregate request metrics retained up to 31 days for app functionality and operations. Downloaded map data stays on your device.")
                     #endif

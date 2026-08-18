@@ -4,6 +4,18 @@ import SwiftUI
 import UIKit
 
 #if AGENDA_DESTINATION
+private enum AgendaSheet: String, Identifiable {
+    case filters
+    case status
+    #if AGENDA_PLANNER
+    case planner
+    #endif
+    #if AGENDA_NOTIFICATIONS
+    case notifications
+    #endif
+    var id: Self { self }
+}
+
 @MainActor
 struct AgendaView: View {
     @Environment(\.scenePhase) private var scenePhase
@@ -13,10 +25,34 @@ struct AgendaView: View {
     @Bindable var festivalState: FestivalAppState
     let festivalCatalog: FestivalCatalog
     @Bindable var location: LocationController
+    #if AGENDA_NOTIFICATIONS
+    let scheduler: LocalNotificationScheduler
+    let notificationGate: AgendaNotificationReconcileGate
+    #endif
     @State private var now: Date
-    @State private var showsFilters = false
-    @State private var showsStatus = false
+    @State private var presentedSheet: AgendaSheet?
 
+    #if AGENDA_NOTIFICATIONS
+    init(
+        store: AgendaStore,
+        state: AgendaState,
+        festivalState: FestivalAppState,
+        festivalCatalog: FestivalCatalog,
+        location: LocationController,
+        scheduler: LocalNotificationScheduler,
+        notificationGate: AgendaNotificationReconcileGate,
+        now: Date? = nil
+    ) {
+        self.store = store
+        self.state = state
+        self.festivalState = festivalState
+        self.festivalCatalog = festivalCatalog
+        self.location = location
+        self.scheduler = scheduler
+        self.notificationGate = notificationGate
+        _now = State(initialValue: now ?? AgendaLaunch.nowOverride ?? .now)
+    }
+    #else
     init(
         store: AgendaStore,
         state: AgendaState,
@@ -32,6 +68,7 @@ struct AgendaView: View {
         self.location = location
         _now = State(initialValue: now ?? AgendaLaunch.nowOverride ?? .now)
     }
+    #endif
 
     private var events: [AgendaEvent] {
         state.filteredEvents(in: store.catalog, now: now, location: location.currentLocation(at: now))
@@ -63,8 +100,8 @@ struct AgendaView: View {
                     presentation: $state.presentation,
                     grouping: $state.grouping,
                     activeFilterCount: state.activeFilterCount,
-                    showStatus: { showsStatus = true },
-                    showFilters: { showsFilters = true }
+                    showStatus: { presentedSheet = .status },
+                    showFilters: { presentedSheet = .filters }
                 )
                 .zIndex(2)
                 presentation
@@ -76,48 +113,113 @@ struct AgendaView: View {
                     Button(
                         "Data",
                         systemImage: dynamicTypeSize.isAccessibilitySize ? "exclamationmark.triangle" : "checkmark.shield"
-                    ) { showsStatus = true }
+                    ) { presentedSheet = .status }
                         .accessibilityLabel("Agenda data")
                         .accessibilityIdentifier("agenda.status")
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    #if AGENDA_PLANNER
+                    if AgendaFeatures.planner {
+                        Button("Plan", systemImage: "text.magnifyingglass") { presentedSheet = .planner }
+                            .accessibilityIdentifier("agenda.plan")
+                    }
+                    #endif
+                    #if AGENDA_NOTIFICATIONS
+                    if AgendaFeatures.notifications {
+                        Button("Notifications", systemImage: "bell.badge") { presentedSheet = .notifications }
+                            .accessibilityLabel("Notification settings")
+                            .accessibilityIdentifier("agenda.notifications")
+                    }
+                    #endif
                     Button("Next", systemImage: "arrow.down.to.line.compact", action: focusNext)
                         .accessibilityIdentifier("agenda.next")
                 }
             }
             .searchable(text: $state.searchText, prompt: "Event, artist, tag or place")
             .sheet(item: selectedEventBinding) { event in
-                AgendaEventDetail(
-                    event: event,
-                    catalog: store.catalog,
-                    coverage: store.catalog.coverage,
-                    now: now,
-                    isFavorite: state.favoriteIDs.contains(event.id),
-                    favorite: { state.toggleFavorite(event.id) },
-                    showOnMap: { showOnMap(event) },
-                    searchTag: { tag in
-                        state.searchText = tag
-                        state.selectedEventID = nil
-                    }
+                eventDetail(event)
+            }
+            .sheet(item: $presentedSheet) { sheet in
+                switch sheet {
+                case .filters:
+                    AgendaFilters(state: state, location: location, now: now)
+                case .status:
+                    AgendaStatus(store: store)
+                #if AGENDA_PLANNER
+                case .planner:
+                    AgendaPlannerSheet(
+                        catalog: store.catalog,
+                        context: plannerContext,
+                        now: now,
+                        adapter: {
+                            #if DEBUG
+                            FoundationModelsPlannerAdapter.configured
+                            #else
+                            FoundationModelsPlannerAdapter.live
+                            #endif
+                        }(),
+                        favoriteAction: state.toggleFavorite
+                    )
+                #endif
+                #if AGENDA_NOTIFICATIONS
+                case .notifications:
+                    AgendaNotificationSettings(
+                        catalog: store.catalog,
+                        state: state,
+                        scheduler: scheduler,
+                        gate: notificationGate,
+                        now: now
+                    )
+                #endif
+                }
+            }
+            .alert(
+                "Event no longer listed",
+                isPresented: Binding(
+                    get: { state.removedEventNotice != nil },
+                    set: { if !$0 { state.removedEventNotice = nil } }
                 )
-            }
-            .sheet(isPresented: $showsFilters) {
-                AgendaFilters(state: state, location: location, now: now)
-            }
-            .sheet(isPresented: $showsStatus) {
-                AgendaStatus(store: store)
+            ) {
+                if let replacementID = state.removedEventNotice?.replacementEventID,
+                   store.catalog.events.contains(where: { $0.id == replacementID }) {
+                    Button("Open replacement") {
+                        if let replacement = store.catalog.events.first(where: { $0.id == replacementID }),
+                           let start = replacement.schedule.startDate {
+                            state.open(
+                                eventID: replacementID,
+                                festivalDay: AgendaTime.festivalDayString(for: start),
+                                in: store.catalog
+                            )
+                        }
+                    }
+                }
+                Button("OK", role: .cancel) { state.removedEventNotice = nil }
+            } message: {
+                Text(state.removedEventNotice?.reason ?? "This event is no longer in the current sourced agenda.")
             }
         }
         .task(id: store.dataVersion) {
-            state.reconcile(validIDs: Set(store.catalog.events.map(\.id)))
+            state.reconcile(in: store.catalog)
+            #if AGENDA_NOTIFICATIONS
+            consumePendingLink()
+            #endif
             state.resolveDay(in: store.catalog, now: now)
             if state.listAnchorEventID == nil { focusNext() }
+            #if AGENDA_NOTIFICATIONS
+            await reconcileNotifications()
+            #endif
         }
         .task(id: scenePhase) {
             if scenePhase == .active {
                 if AgendaLaunch.nowOverride == nil { now = .now }
                 state.resolveDay(in: store.catalog, now: now)
+                #if AGENDA_NOTIFICATIONS
+                consumePendingLink()
+                #endif
                 await store.checkForUpdates()
+                #if AGENDA_NOTIFICATIONS
+                await reconcileNotifications()
+                #endif
             } else if scenePhase == .background {
                 store.cancelCheck()
             }
@@ -140,7 +242,73 @@ struct AgendaView: View {
             }
             UIAccessibility.post(notification: .announcement, argument: message)
         }
+        #if AGENDA_NOTIFICATIONS
+        .onChange(of: state.favoriteIDs) { _, _ in Task { await reconcileNotifications() } }
+        .onChange(of: state.favoriteRemindersEnabled) { _, _ in Task { await reconcileNotifications() } }
+        .onChange(of: state.dailyAgendaEnabled) { _, _ in Task { await reconcileNotifications() } }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            Task { await reconcileNotifications() }
+        }
+        #endif
     }
+
+    #if AGENDA_PLANNER
+    private var plannerContext: PlannerContext {
+        let current = location.currentLocation(at: now)
+        return PlannerContext(
+            selectedDay: state.selectedDay,
+            selectedTypes: state.selectedTypes,
+            scope: state.scope,
+            searchText: state.searchText,
+            favoriteIDs: state.favoriteIDs,
+            location: current.map { PlannerLocation(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude) }
+        )
+    }
+    #endif
+
+    #if AGENDA_NOTIFICATIONS
+    private func consumePendingLink() {
+        guard let link = AgendaNotificationLinkStore.shared.consume(in: store.catalog) else { return }
+        festivalState.selectedDestination = .agenda
+        state.open(eventID: link.eventID, festivalDay: link.festivalDay, in: store.catalog)
+    }
+
+    private func reminderStatus(for event: AgendaEvent) -> String? {
+        guard state.favoriteIDs.contains(event.id) else { return nil }
+        if event.status == .cancelled || event.status == .postponed { return "Unavailable for changed event" }
+        guard let start = event.schedule.startDate, start.addingTimeInterval(-30 * 60) > now else {
+            return "Too late for a 30-minute reminder."
+        }
+        if state.notificationReport?.permission.authorization == .denied { return "Denied" }
+        let identifier = LocalNotificationScheduler.favoritePrefix + event.id
+        return state.notificationReport?.isScheduled(identifier) == true ? "On" : "Off"
+    }
+
+    private func toggleFavoriteReminders() {
+        let enabled = !state.favoriteRemindersEnabled
+        let generation = state.beginNotificationPreferenceIntent(.favoriteReminders, enabled: enabled)
+        Task {
+            await state.completeNotificationPreferenceIntent(
+                .favoriteReminders,
+                enabled: enabled,
+                generation: generation,
+                catalog: store.catalog,
+                scheduler: scheduler,
+                gate: notificationGate,
+                now: now
+            )
+        }
+    }
+
+    private func reconcileNotifications() async {
+        await state.reconcileNotifications(
+            catalog: store.catalog,
+            scheduler: scheduler,
+            gate: notificationGate,
+            now: now,
+        )
+    }
+    #endif
 
     @ViewBuilder
     private var coverageBanner: some View {
@@ -208,6 +376,35 @@ struct AgendaView: View {
         let day = AgendaTime.festivalDayString(for: event.schedule.startDate ?? now)
         state.selectedDay = day
         state.listAnchorEventID = event.id
+    }
+
+    @ViewBuilder
+    private func eventDetail(_ event: AgendaEvent) -> some View {
+        #if AGENDA_NOTIFICATIONS
+        AgendaEventDetail(
+            event: event,
+            catalog: store.catalog,
+            coverage: store.catalog.coverage,
+            now: now,
+            isFavorite: state.favoriteIDs.contains(event.id),
+            favorite: { state.toggleFavorite(event.id) },
+            showOnMap: { showOnMap(event) },
+            searchTag: { tag in state.searchText = tag; state.selectedEventID = nil },
+            reminderStatus: reminderStatus(for: event),
+            reminderAction: { toggleFavoriteReminders() }
+        )
+        #else
+        AgendaEventDetail(
+            event: event,
+            catalog: store.catalog,
+            coverage: store.catalog.coverage,
+            now: now,
+            isFavorite: state.favoriteIDs.contains(event.id),
+            favorite: { state.toggleFavorite(event.id) },
+            showOnMap: { showOnMap(event) },
+            searchTag: { tag in state.searchText = tag; state.selectedEventID = nil }
+        )
+        #endif
     }
 
     private func showOnMap(_ event: AgendaEvent) {
@@ -306,6 +503,7 @@ private struct AgendaDayStrip: View {
             .padding(.horizontal)
             .padding(.vertical, 8)
         }
+        .accessibilityIdentifier("agenda.days")
         .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -484,7 +682,7 @@ private struct AgendaList: View {
     }
 }
 
-private struct AgendaEventRow: View {
+struct AgendaEventRow: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let event: AgendaEvent
     let now: Date
@@ -775,16 +973,21 @@ private struct AgendaFilters: View {
     }
 }
 
-private struct AgendaEventDetail: View {
+struct AgendaEventDetail: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     let event: AgendaEvent
     let catalog: AgendaCatalog
     let coverage: AgendaCoverage
     let now: Date
     let isFavorite: Bool
     let favorite: () -> Void
-    let showOnMap: () -> Void
+    let showOnMap: (() -> Void)?
     let searchTag: (String) -> Void
+    #if AGENDA_NOTIFICATIONS
+    var reminderStatus: String? = nil
+    var reminderAction: (() -> Void)? = nil
+    #endif
 
     private var sources: [AgendaSource] {
         let byID = catalog.sourceByID
@@ -835,6 +1038,25 @@ private struct AgendaEventDetail: View {
                         Text(event.statusNote ?? "This event differs from an earlier published revision.")
                     }
                 }
+                #if AGENDA_NOTIFICATIONS
+                if isFavorite, let reminderStatus {
+                    Section {
+                        LabeledContent("30-minute reminder", value: reminderStatus)
+                        if reminderStatus == "Denied",
+                           let settings = URL(string: UIApplication.openSettingsURLString) {
+                            Button("Open Settings") { openURL(settings) }
+                        } else if reminderStatus != "Too late for a 30-minute reminder.",
+                                  !reminderStatus.hasPrefix("Unavailable"),
+                                  let reminderAction {
+                            Button(reminderStatus == "On" ? "Turn off favorite reminders" : "Enable favorite reminders", action: reminderAction)
+                        }
+                    } header: {
+                        Text("Reminder")
+                    } footer: {
+                        Text("Reminds you 30 minutes before each favorite starts, on this iPhone.")
+                    }
+                }
+                #endif
                 Section("Sources") {
                     ForEach(sources) { source in
                         Link(destination: source.url) {
@@ -845,10 +1067,12 @@ private struct AgendaEventDetail: View {
                         }
                     }
                 }
-                Section {
-                    Button("Show in agenda map", systemImage: "map") {
-                        dismiss()
-                        showOnMap()
+                if let showOnMap {
+                    Section {
+                        Button("Show in agenda map", systemImage: "map") {
+                            dismiss()
+                            showOnMap()
+                        }
                     }
                 }
             }

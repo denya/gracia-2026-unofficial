@@ -1,0 +1,27 @@
+{
+  "claims": [
+    {
+      "note": "Controlling organizer cancellation fixture.",
+      "observed": {
+        "end": null,
+        "start": "2026-08-15T20:00:00+02:00",
+        "status": "cancelled",
+        "title": "Festigàbal 2026 — dissabte",
+        "venueName": "Jardins de la Sedeta"
+      },
+      "outcome": "accepted",
+      "sourceId": "heliogabal-festigabal"
+    }
+  ],
+  "festivalDay": "2026-08-15",
+  "formerStart": "2026-08-15T20:00:00+02:00",
+  "formerTitle": "Festigàbal 2026 — dissabte",
+  "formerVenueId": "jardins-sedeta",
+  "formerVenueName": "Jardins de la Sedeta",
+  "id": "fmg26-20260815-2000-jardins-sedeta-festigabal-2026-dissabte",
+  "reason": "Removed after the controlling organizer published a cancellation.",
+  "replacementEventId": null,
+  "revision": 2,
+  "sourceIds": ["heliogabal-festigabal"],
+  "status": "cancelled"
+}
